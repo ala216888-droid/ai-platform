@@ -664,6 +664,19 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .lb-b{display:flex;gap:10px}
 .lb-b button{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font:600 14px "IBM Plex Sans Arabic",sans-serif}
 .lb-b button.go{border:0;background:linear-gradient(135deg,#1D4ED8,#2563EB 55%,#0EA5E9)}.lb-b .lu{width:17px;height:17px}
+.pk{justify-content:center;padding:18px}
+.pk-box{position:relative;width:min(760px,100%);max-height:calc(100vh - 36px);display:flex;flex-direction:column;border-radius:20px;background:#0B1328;border:1px solid rgba(148,180,255,.2);box-shadow:0 30px 80px -20px rgba(0,0,0,.9);overflow:hidden}
+.pk-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}.pk-h>b{font-size:16px}
+.pk-x{position:static;margin-inline-start:auto;width:36px;height:36px}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:14px 16px 18px;overflow-y:auto}
+.pk-it{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid rgba(96,165,250,.25);background:linear-gradient(135deg,rgba(29,78,216,.18),rgba(3,6,14,.9));cursor:pointer;padding:0;color:var(--ink);font:inherit}
+.pk-it:hover{border-color:rgba(96,165,250,.8);transform:translateY(-2px)}.pk-it{transition:transform .15s,border-color .15s}
+.pk-it img{width:100%;height:100%;object-fit:cover;display:block}
+.pk-it .pv-v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center}
+.pk-it .pv-v .lu{width:26px;height:26px;color:#C4B5FD}.pk-it .pv-v small{font-size:12px;color:#C7D7F5;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pk-it>span.cap{position:absolute;inset-inline:0;bottom:0;padding:16px 8px 6px;font-size:11.5px;text-align:start;background:linear-gradient(transparent,rgba(0,0,0,.85));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px 0;font-size:14px}
+.chip.ld .lu{animation:spinl 1s linear infinite}
 .cn-empty{color:var(--mute);text-align:center;margin:16px 0}
 .cn-note{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-size:13px;color:var(--mute)}
 .cn-note .lu{width:15px;height:15px;color:var(--teal)}
@@ -1032,9 +1045,10 @@ try { if (location.hash === "#app" && JSON.parse(localStorage.getItem("ai_early_
             <div class="vmenu pmenu" id="plusMenu" role="menu">
               <button type="button" class="vi" role="menuitem" data-pm="image"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span><b>صورة</b><small>ولّد صورة بالذكاء</small></span></button>
               <button type="button" class="vi" role="menuitem" data-pm="video"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></svg><span><b>مقطع</b><small>فيديو قصير بالذكاء</small></span></button>
-              <button type="button" class="vi" role="menuitem" data-pm="file"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg><span><b>إضافة ملف</b><small>صورة تعدّلها أو ملف نصي</small></span></button>
+              <button type="button" class="vi" role="menuitem" data-pm="gallery"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /> <circle cx="13" cy="7" r="1" fill="currentColor" /> <rect x="8" y="2" width="14" height="14" rx="2" /></svg><span><b>من أعمالك</b><small>اختر صورة أو مقطع سويته وعدّله</small></span></button>
+            <button type="button" class="vi" role="menuitem" data-pm="file"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg><span><b>إضافة ملف</b><small>صورة، PDF، Word أو ملف نصي</small></span></button>
             </div>
-            <input type="file" id="apFile" hidden multiple accept="image/png,image/jpeg,image/webp,.txt,.md,.csv,.json,.html,.css,.js,.ts,.xml,.yaml,.yml,.svg,text/*">
+            <input type="file" id="apFile" hidden multiple accept="image/*,.pdf,.docx,.txt,.md,.csv,.tsv,.json,.html,.css,.js,.ts,.py,.sql,.xml,.yaml,.yml,.svg,.log,text/*">
           </div>
           <div class="modes" role="radiogroup" aria-label="وضع المساعد">
             <button type="button" class="mdb on" data-mode="chat" role="radio" aria-checked="true"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>محادثة</span></button>
@@ -1063,6 +1077,12 @@ try { if (location.hash === "#app" && JSON.parse(localStorage.getItem("ai_early_
   <button type="button" class="lb-x" id="lbX" aria-label="إغلاق"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
   <img id="lbImg" alt="">
   <div class="lb-b"><button type="button" data-lb="dl"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>تحميل</button><button type="button" class="go" data-lb="edit"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></svg>تعديل الصورة</button></div>
+</div>
+<div class="lb pk" id="pk" hidden role="dialog" aria-modal="true" aria-label="اختر من أعمالك">
+  <div class="pk-box">
+    <div class="pk-h"><b>اختر من أعمالك</b><div class="rmini pk-tabs" role="tablist"><button type="button" data-pt="image" class="on">الصور</button><button type="button" data-pt="video">المقاطع</button></div><button type="button" class="lb-x pk-x" id="pkX" aria-label="إغلاق"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
+    <div class="pk-grid" id="pkGrid"></div>
+  </div>
 </div>
 <div class="pv cn" id="cn" hidden data-trial>
   <div class="pv-box cn-box" role="dialog" aria-modal="true" aria-labelledby="cnTitle">
@@ -1399,7 +1419,7 @@ if (CONFIG.trialEnabled) {
   let chats = [], cur = null;
   const LOGO = '<svg viewBox="0 0 80 80" fill="none"><use href="#logo"/></svg>';
   const IC = {
-    plus: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg>', clip: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg>', x: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>', wand: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></svg>',
+    images: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /> <circle cx="13" cy="7" r="1" fill="currentColor" /> <rect x="8" y="2" width="14" height="14" rx="2" /></svg>', plus: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg>', clip: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg>', x: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>', wand: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></svg>',
     up: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /> <path d="M7 10v12" /></svg>', down: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" /> <path d="M17 14V2" /></svg>', edit: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></svg>', again: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg>',
     sparkles: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>',
     dl: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>', img: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>', clap: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></svg>',
@@ -1779,18 +1799,20 @@ if (CONFIG.trialEnabled) {
     text = text.trim(); if (!text || busy || !phone || remaining <= 0) return;
     thread.querySelectorAll("form[data-ask]").forEach(f => f.classList.add("done"));
     welcome.hidden = true;
+    if (cLoading) return toast("انتظر لين يخلص تحميل الملف", "info");
     const kind = cRef ? "image" : cFiles.length ? null : cMode;
     if (kind) {
       if (text.length < 3) return toast("اكتب وصف أوضح شوي", "info");
       const h = { role: "user", content: (kind === "image" ? (cRef ? "عدّل الصورة: " : "ارسم صورة: ") : "سوّ مقطع: ") + text, shown: text };
       if (cRef && cRef.id) h.refId = cRef.id;
-      const ref = cRef, r = cRatio[kind];
+      const ref = kind === "image" ? cRef : (cVid ? { base: cVid.base } : null), r = cRatio[kind];
+      if (kind === "video" && cVid) h.content = "عدّل المقطع: " + text;
       userMsg(text, history.length, h); history.push(h); save();
-      input.value = ""; grow(); cRef = null; cMode = null; drawChips();
+      input.value = ""; grow(); cRef = null; cVid = null; cMode = null; drawChips();
       return mediaReq(text, kind, r, ref);
     }
     const h = { role: "user", content: text };
-    if (cFiles.length) { h.files = cFiles.map(f => f.name); cur.files = (cur.files || []).concat(cFiles).slice(-6); cFiles = []; drawChips(); }
+    if (cFiles.length) { h.files = cFiles.map(f => f.name); cur.files = (cur.files || []).concat(cFiles).slice(-3); cFiles = []; drawChips(); }
     userMsg(text, history.length, h); history.push(h); save();
     input.value = ""; grow();
     request();
@@ -1953,14 +1975,14 @@ if (CONFIG.trialEnabled) {
   thread.addEventListener("click", onDl); $("studio").addEventListener("click", onDl);
   const mediaReq = async (prompt, kind, ratio, ref) => {
     busy = true; updateSend();
-    const d = aiShell(); d.querySelector(".thinking").firstChild.textContent = kind === "image" ? (ref ? "يعدّل الصورة" : "يرسم") : "يجهّز المقطع"; toBottom();
+    const d = aiShell(); d.querySelector(".thinking").firstChild.textContent = kind === "image" ? (ref ? "يعدّل الصورة" : "يرسم") : (ref ? "يعدّل المقطع" : "يجهّز المقطع"); toBottom();
     const body = { action: kind, prompt, ratio };
-    if (ref) { body.ref = ref.data; if (ref.base) body.base = ref.base; }
+    if (ref) { if (ref.data) body.ref = ref.data; if (ref.base) body.base = ref.base; }
     const { ok, j } = await mediaFetch(body).catch(() => ({ ok: false, j: {} }));
     d.classList.remove("busy");
     if (ok && (j.data || j.job)) {
       const base = ref && ref.base ? (ref.base + "، " + prompt).slice(-900) : prompt;
-      const media = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt, base, approx: !!ref && j.ref_used === false } : { type: "video", job: j.job, status: "pending", ratio, prompt };
+      const media = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt, base, approx: !!(ref && ref.data) && j.ref_used === false } : { type: "video", job: j.job, status: "pending", ratio, prompt, base };
       if (media.type === "image") await idb.put(media.id, j.data);
       const h = { role: "assistant", content: (kind === "image" ? "🖼️ صورة: " : "🎬 فيديو: ") + prompt, media };
       history.push(h); save();
@@ -1973,23 +1995,26 @@ if (CONFIG.trialEnabled) {
     busy = false; updateSend(); if (atBottom()) toBottom();
   };
   /* ---------- قائمة + (صورة / مقطع / ملف) والمرفقات ---------- */
-  let cMode = null, cRef = null, cFiles = [];
+  let cMode = null, cRef = null, cFiles = [], cVid = null, cLoading = 0;
   const cRatio = { image: "1:1", video: "9:16" };
   const chips = $("apChips");
   const RL = { "1:1": "مربع", "9:16": "طولي", "16:9": "عرضي" };
   const drawChips = () => {
     const kind = cRef ? "image" : cMode, parts = [];
-    if (kind) parts.push(`<span class="chip${kind === "video" ? " v" : ""}">${kind === "image" ? (cRef ? IC.wand : IC.img) : IC.clap}${kind === "image" ? (cRef ? "تعديل صورة" : "صورة") : "مقطع"}<button type="button" data-chip="mode" aria-label="إلغاء">${IC.x}</button></span>`,
+    if (kind) parts.push(`<span class="chip${kind === "video" ? " v" : ""}">${kind === "image" ? (cRef ? IC.wand : IC.img) : IC.clap}${kind === "image" ? (cRef ? "تعديل صورة" : "صورة") : (cVid ? "تعديل مقطع" : "مقطع")}<button type="button" data-chip="mode" aria-label="إلغاء">${IC.x}</button></span>`,
       `<span class="rmini" role="radiogroup" aria-label="المقاس">${Object.keys(RL).map(k => `<button type="button" data-cr="${k}" class="${cRatio[kind] === k ? "on" : ""}" role="radio" aria-checked="${cRatio[kind] === k}">${RL[k]}</button>`).join("")}</span>`);
     if (cRef) parts.push(`<span class="chip att"><img src="${cRef.data}" alt=""><span>الصورة المرفقة</span><button type="button" data-chip="ref" aria-label="إزالة الصورة">${IC.x}</button></span>`);
+    if (cVid && kind === "video") parts.push(`<span class="chip f">${IC.clap}<span>${esc(cVid.prompt)}</span><button type="button" data-chip="vid" aria-label="إزالة">${IC.x}</button></span>`);
+    if (cLoading) parts.push(`<span class="chip f ld">${IC.loader}<span>يتحمّل الملف…</span></span>`);
     cFiles.forEach((f, i) => parts.push(`<span class="chip f">${IC.clip}<span>${esc(f.name)}</span><button type="button" data-chip="f" data-k="${i}" aria-label="إزالة الملف">${IC.x}</button></span>`));
     chips.innerHTML = parts.join(""); chips.hidden = !parts.length;
-    input.placeholder = kind === "image" ? (cRef ? "اكتب التعديل اللي تبيه… مثال: خلّ الخلفية سوداء وزيد الإضاءة الذهبية" : PH.image) : kind === "video" ? PH.video : PH[mode];
+    input.placeholder = kind === "image" ? (cRef ? "اكتب التعديل اللي تبيه… مثال: خلّ الخلفية سوداء وزيد الإضاءة الذهبية" : PH.image) : kind === "video" ? (cVid ? "اكتب التعديل على المقطع… مثال: خلّه وقت الليل وأبطأ" : PH.video) : PH[mode];
   };
   chips.addEventListener("click", e => {
     const r = e.target.closest("[data-cr]"); if (r) { cRatio[cRef ? "image" : cMode] = r.dataset.cr; drawChips(); return; }
     const c = e.target.closest("[data-chip]"); if (!c) return;
-    if (c.dataset.chip === "mode") { cMode = null; cRef = null; }
+    if (c.dataset.chip === "mode") { cMode = null; cRef = null; cVid = null; }
+    else if (c.dataset.chip === "vid") { cVid = null; }
     else if (c.dataset.chip === "ref") { cRef = null; }
     else cFiles.splice(+c.dataset.k, 1);
     drawChips(); input.focus();
@@ -2001,7 +2026,8 @@ if (CONFIG.trialEnabled) {
   pMenu.addEventListener("click", e => {
     const b = e.target.closest("[data-pm]"); if (!b) return; pClose();
     if (b.dataset.pm === "file") return fileIn.click();
-    cMode = b.dataset.pm; if (cMode === "video") cRef = null;
+    if (b.dataset.pm === "gallery") return pkOpen(cMode === "video" ? "video" : "image");
+    cMode = b.dataset.pm; if (cMode === "video") cRef = null; else cVid = null;
     drawChips(); input.focus();
   });
   const shrink = (src, max = 1024) => new Promise(res => {
@@ -2009,27 +2035,54 @@ if (CONFIG.trialEnabled) {
     im.onerror = () => res(null); im.src = src;
   });
   const readAs = (f, how) => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); how === "url" ? r.readAsDataURL(f) : r.readAsText(f); });
+  const loadScript = src => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  const FILE_MAX = 20000;   // أقصى عدد أحرف نحفظه من كل ملف
+  const pdfText = async f => {
+    const lib = await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs");
+    lib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs";
+    const doc = await lib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
+    let out = "";
+    for (let i = 1; i <= doc.numPages && out.length < FILE_MAX; i++) { const c = await (await doc.getPage(i)).getTextContent(); out += c.items.map(x => x.str).join(" ") + "\n\n"; }
+    return out;
+  };
+  const docxText = async f => {
+    if (!window.mammoth) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js");
+    return (await window.mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() })).value;
+  };
+  const textOf = async f => {
+    const n = f.name.toLowerCase();
+    if (f.type === "application/pdf" || n.endsWith(".pdf")) return pdfText(f);
+    if (n.endsWith(".docx")) return docxText(f);
+    const head = await f.slice(0, 4000).text(); if (/\u0000/.test(head)) return null;
+    return f.slice(0, FILE_MAX * 4).text();   // نقرأ أول جزء بس حتى لو الملف ضخم
+  };
   fileIn.addEventListener("change", async () => {
-    for (const f of [...fileIn.files]) {
-      if (/^image\/(png|jpe?g|webp)$/.test(f.type)) {
-        if (f.size > 15e6) { toast("الصورة كبيرة، اختر صورة أصغر من 15MB", "info"); continue; }
-        const data = await shrink(await readAs(f, "url")); if (!data) continue;
-        const id = "u" + Date.now().toString(36); await idb.put(id, data);
-        cRef = { id, data, base: "" }; cMode = "image";
-      } else {
-        if (f.size > 300e3) { toast(`الملف ${f.name} كبير — الحد 300KB للملفات النصية`, "info"); continue; }
-        const body = await readAs(f, "text"); if (body == null || /\u0000/.test(body.slice(0, 2000))) { toast(`ما نقدر نقرأ ${f.name} — ارفع ملف نصي أو صورة`, "info"); continue; }
-        if (cFiles.length >= 3) { toast("بحد أقصى 3 ملفات بالرسالة", "info"); break; }
-        cFiles.push({ name: f.name.slice(0, 80), body: body.slice(0, 6000) });
-      }
+    const list = [...fileIn.files]; fileIn.value = ""; if (!list.length) return;
+    cLoading++; drawChips();
+    for (const f of list) {
+      try {
+        if (/^image\//.test(f.type)) {
+          const url = URL.createObjectURL(f); const data = await shrink(url, 1280); URL.revokeObjectURL(url);
+          if (!data) { toast(`ما قدرنا نفتح الصورة ${f.name}`, "info"); continue; }
+          const id = "u" + Date.now().toString(36); await idb.put(id, data);
+          cRef = { id, data, base: "" }; cMode = "image"; cVid = null;
+        } else {
+          if (cFiles.length >= 3) { toast("بحد أقصى 3 ملفات بالرسالة", "info"); break; }
+          const body = await textOf(f);
+          if (body == null || !body.trim()) { toast(`ما لقينا نص نقدر نقرأه في ${f.name}`, "info"); continue; }
+          const cut = body.length > FILE_MAX;
+          cFiles.push({ name: f.name.slice(0, 80), body: body.slice(0, FILE_MAX) });
+          if (cut) toast(`${f.name} كبير — المساعد بيقرأ أول ${FILE_MAX.toLocaleString("en")} حرف منه`, "info");
+        }
+      } catch (er) { toast(`تعذّر تحميل ${f.name}، جرّب مرة ثانية`, "info"); }
     }
-    fileIn.value = ""; drawChips(); input.focus();
+    cLoading--; drawChips(); input.focus();
   });
   const fullKnow = () => {
     let k = knText();
     const fs = (cur && cur.files) || [];
     if (fs.length) k = (k ? k + "\n\n" : "") + "## ملفات أرفقها المستخدم في هذه المحادثة\n" + fs.map(f => `### ${f.name}\n${f.body}`).join("\n\n");
-    return k.slice(0, KN_MAX);
+    return k.slice(0, 24000);
   };
   // تعديل صورة: ينقلك للمحادثة والصورة مرفقة
   const startEdit = async fig => {
@@ -2051,7 +2104,33 @@ if (CONFIG.trialEnabled) {
     if (b.dataset.lb === "dl") { const a = document.createElement("a"); a.href = $("lbImg").src; a.download = "suhaylai-" + (lbFig?.dataset.mid || "image") + ".png"; a.click(); }
     else if (lbFig) startEdit(lbFig);
   });
-  addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) { e.stopImmediatePropagation(); lbClose(); } }, true);
+  addEventListener("keydown", e => { if (e.key === "Escape" && !pk.hidden) { e.stopImmediatePropagation(); pkClose(); return; } if (e.key === "Escape" && !lb.hidden) { e.stopImmediatePropagation(); lbClose(); } }, true);
+  // اختيار من أعمالك
+  const pk = $("pk"); let pkKind = "image";
+  const pkDraw = () => {
+    pk.querySelectorAll("[data-pt]").forEach(b => b.classList.toggle("on", b.dataset.pt === pkKind));
+    const items = GAL.filter(g => g.type === pkKind && (g.type === "image" || g.status !== "failed"));
+    const grid = $("pkGrid");
+    grid.innerHTML = items.length ? items.map((g, i) => g.type === "image"
+      ? `<button type="button" class="pk-it" data-pi="${GAL.indexOf(g)}"><img data-mid="${esc(g.id)}" alt=""><span class="cap">${esc(g.prompt)}</span></button>`
+      : `<button type="button" class="pk-it" data-pi="${GAL.indexOf(g)}"><span class="pv-v">${IC.clap}<small>${esc(g.prompt)}</small></span></button>`).join("")
+      : `<p class="pk-empty">${pkKind === "image" ? "ما سويت صور للحين — جرّب «صورة» من قائمة ＋" : "ما سويت مقاطع للحين"}</p>`;
+    grid.querySelectorAll("img[data-mid]").forEach(im => idb.get(im.dataset.mid).then(s => { if (s) im.src = s; else im.closest(".pk-it").remove(); }));
+  };
+  const pkOpen = k => { pkKind = k; pkDraw(); pk.hidden = false; };
+  const pkClose = () => { pk.hidden = true; };
+  $("pkX").addEventListener("click", pkClose);
+  pk.addEventListener("click", async e => {
+    if (e.target === pk) return pkClose();
+    const tb = e.target.closest("[data-pt]"); if (tb) { pkKind = tb.dataset.pt; return pkDraw(); }
+    const it = e.target.closest("[data-pi]"); if (!it) return;
+    const g = GAL[+it.dataset.pi]; if (!g) return;
+    if (g.type === "image") {
+      const data = await idb.get(g.id); if (!data) return toast("الصورة مو محفوظة على هذا الجهاز", "info");
+      cRef = { id: g.id, data, base: g.base || g.prompt }; cMode = "image"; cVid = null; cRatio.image = g.ratio || "1:1";
+    } else { cVid = { prompt: g.prompt, base: g.base || g.prompt }; cRef = null; cMode = "video"; cRatio.video = g.ratio || "9:16"; }
+    pkClose(); closeStudio(); drawChips(); input.focus();
+  });
   document.addEventListener("click", e => {
     const ed = e.target.closest("[data-medit]"); if (ed) { const f = ed.closest(".mcard"); if (f) startEdit(f); return; }
     const im = e.target.closest(".mcard[data-mid] .mframe img"); if (im) lbOpen(im.closest(".mcard"));
@@ -2096,7 +2175,7 @@ if (CONFIG.trialEnabled) {
     const { ok, j } = await mediaFetch({ action: kind, prompt, ratio }).catch(() => ({ ok: false, j: {} }));
     go.disabled = false; go.querySelector("span").textContent = "أنشئ";
     if (ok && (j.data || j.job)) {
-      const g = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt, base: prompt } : { type: "video", job: j.job, status: "pending", ratio, prompt };
+      const g = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt, base: prompt } : { type: "video", job: j.job, status: "pending", ratio, prompt, base: prompt };
       if (g.type === "image") await idb.put(g.id, j.data);
       GAL.unshift(g); galSave(); $("stPrompt").value = "";
       const w = document.createElement("div"); w.innerHTML = mediaHTML(g); const fig = w.firstChild; ph.replaceWith(fig); bindMedia({ querySelector: () => fig }, { media: g }, galSave);
