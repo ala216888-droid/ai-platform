@@ -1187,7 +1187,7 @@ const CONFIG = {
   supabaseKey: "sb_publishable_6dQ69QHa-EZHSOISboQfKg_DwFToglV",  // مفتاح publishable (آمن للنشر)
   trialPath: "/functions/v1/try-ai",
   ttsPath: "/functions/v1/tts",
-  mediaPath: "/functions/v1/media",   // توليد الصور والفيديو
+  mediaPath: "/functions/v1/media-sql",   // توليد الصور والفيديو
   voices: [ { k: "m1", name: "أسامة", ic: "mars" }, { k: "m2", name: "أحمد", ic: "mars" }, { k: "f", name: "عائشة", ic: "venus" } ],        // الصوت الطبيعي (منصت) — اتركه فاضي "" لإيقافه
   trialEnabled: true    // ← غيّرها إلى false إذا تبي توقف التجربة
 };
@@ -1699,6 +1699,8 @@ if (CONFIG.trialEnabled) {
     video_soon: "توليد الفيديو متاح للمشتركين عند الإطلاق — خصمك محجوز.",
     video_off: "توليد الفيديو غير مفعّل حالياً.",
     media_failed: "ما قدرنا نولّد المطلوب الحين. جرّب وصف ثاني أو بعد شوي.",
+    no_credit: "هذي الميزة تحتاج رصيد في حساب المنصة — نفعّلها قريباً.",
+    off: "الخدمة غير مفعّلة حالياً.",
     not_registered: "رقمك غير مسجّل. سجّل من الصفحة وارجع جرّب.",
     used_up: "خلصت رسائلك التجريبية. خصمك محجوز، ونبلغك أول ما تنطلق المنصة!",
     blocked: "عذراً، ما نقدر نساعد في هذا الطلب لأنه يخالف سياسة الاستخدام. ما انحسبت عليك الرسالة — جرّب طلب ثاني",
@@ -1956,7 +1958,7 @@ if (CONFIG.trialEnabled) {
       if (g.type === "image") await idb.put(g.id, j.data);
       GAL.unshift(g); galSave(); $("stPrompt").value = "";
       const w = document.createElement("div"); w.innerHTML = mediaHTML(g); const fig = w.firstChild; ph.replaceWith(fig); bindMedia({ querySelector: () => fig }, { media: g }, galSave);
-    } else { ph.remove(); stDraw(); toast(errs[j.error] || "تعذّر الاتصال، حاول مرة ثانية.", "info"); }
+    } else { ph.remove(); stDraw(); toast((errs[j.error] || "تعذّر الاتصال، حاول مرة ثانية.") + ` (رمز: ${j.error || "no-connection"}${j.detail ? " " + j.detail : ""})`, "info"); }
   });
   /* ---------- معرفة المساعد ---------- */
   const KN_MAX = 8000, knEl = $("kn");
