@@ -1895,7 +1895,7 @@ window.__startTrial = async btn => {
   let res = "";
   try { const r = await AUTH.api("/rest/v1/rpc/start_trial", { method: "POST", body: "{}" }); res = r.ok ? await r.json() : "net"; } catch (e) { res = "net"; }
   if (btn) { btn.disabled = false; btn.textContent = btn.dataset.l; }
-  const M = { used: "استخدمت يوم التجربة من قبل.", paid: "عندك باقة مفعّلة.", no_phone: "اربط رقم واتساب بحسابك أول.", auth: "ادخل بحساب Google من جديد.", net: "تعذّر البدء، تأكد من الإنترنت وحاول مرة ثانية." };
+  const M = { banned: "حسابك موقوف.", used: "استخدمت يوم التجربة من قبل.", paid: "عندك باقة مفعّلة.", no_phone: "اربط رقم واتساب بحسابك أول.", auth: "ادخل بحساب Google من جديد.", net: "تعذّر البدء، تأكد من الإنترنت وحاول مرة ثانية." };
   if (res !== "ok") { if (document.getElementById("pmo").hidden || document.getElementById("payTrial").hidden) PAY.offer(); document.getElementById("trialErr").textContent = M[res] || M.net; return; }
   try { const p = await AUTH.profile(); if (p) await window.__gotProfile(p); } catch (e) {}
   PAY.celebrate("بدأ يومك المجاني 🎉", "عندك 24 ساعة من الباقة الاحترافية: 50 رسالة بأقوى النماذج، 10 صور احترافية، ومقطع فيديو. استمتع!", () => window.__openApp && window.__openApp());
@@ -2436,6 +2436,7 @@ if (CONFIG.trialEnabled) {
     trial_used_up: "خلصت رسائل يوم التجربة 🎁 اشترك وكمّل بالاحترافية.",
     trial_ended: "انتهى يوم التجربة. اشترك وكمّل بالاحترافية 🌟",
     trial_over: "🔒 انتهى يوم التجربة. اشترك عشان تكمل استخدام المنصة.",
+    banned: "حسابك موقوف. تواصل معنا على واتساب لو تظن إن فيه خطأ.",
     trial_video_used: "استخدمت مقطع التجربة 🎬 اشترك عشان تسوي مقاطع أكثر.",
     trial_media_used: "خلصت صور يوم التجربة 🎨 اشترك عشان تكمل.",
     ai_failed: "صار خطأ مؤقت في الرد، ورجّعنا لك رسالتك.",
