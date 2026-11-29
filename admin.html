@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>SuhaylAI — طلبات الدفع</title>
+<title>SuhaylAI — لوحة الإدارة</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iNiIgeTE9IjYiIHgyPSI3NCIgeTI9Ijc0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzBCMTEyMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFENEVEOCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMTYiIHkxPSIxNiIgeDI9IjY0IiB5Mj0iNjQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjMzhCREY4Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJERDRCRiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI2OCIgaGVpZ2h0PSI2OCIgcng9IjIwIiBmaWxsPSJ1cmwoI2EpIi8+PHBhdGggZD0iTTQwIDE1TDQ2LjUgMzMuNUw2NSA0MEw0Ni41IDQ2LjVMNDAgNjVMMzMuNSA0Ni41TDE1IDQwTDMzLjUgMzMuNVoiIHN0cm9rZT0idXJsKCNiKSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSIjMzhCREY4IiBmaWxsLW9wYWNpdHk9Ii4xMiIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDAiIHI9IjUuNSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@ try {
 :root{color-scheme:dark;--ink:#EEF4FF;--mute:#93A4C6;--line:rgba(148,180,255,.13);--sky:#38BDF8;--teal:#2DD4BF}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 50% -10%,rgba(29,78,216,.25),transparent 70%),#050811;color:var(--ink);font:15px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif}
-.wrap{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
 header h1{margin:0;font-size:21px}header small{display:block;color:var(--mute);font-size:13px;font-weight:400}
 .who{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}
@@ -51,17 +51,60 @@ button{font:inherit;cursor:pointer}
 .empty,.gate{padding:50px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:18px}
 .gbtn{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:12px 22px;border:0;border-radius:14px;background:#fff;color:#1F2937;font-weight:600}
 .err{color:#FCA5A5;font-size:13.5px;min-height:18px;margin:6px 0 0}
+.main-tabs{display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:10px;flex-wrap:wrap}
+.main-tabs button{padding:10px 18px;border-radius:12px;border:0;background:none;color:var(--mute);font-weight:600}
+.main-tabs button.on{background:rgba(56,189,248,.14);color:#fff}
+.main-tabs em{font-style:normal;margin-inline-start:6px;padding:0 7px;border-radius:999px;background:rgba(251,191,36,.2);color:#FDE68A;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.st-c{padding:16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.st-c small{display:block;color:var(--mute);font-size:13px}.st-c b{display:block;font-size:28px;margin-top:4px}
+.st-c.gold b{color:#FDE68A}.st-c.teal b{color:#5EEAD4}.st-c.sky b{color:#7DD3FC}.st-c.red b{color:#FCA5A5}
+.sec-t{margin:26px 0 10px;font-size:16px;color:var(--mute)}
+.ubar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.ubar input{flex:1;min-width:220px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);font-size:13px}.chips button.on{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.5);color:#fff}
+.utable{width:100%;border-collapse:collapse;font-size:14px}
+.utable th{color:var(--mute);font-weight:500;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12.5px}
+.utable td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.utable tr.u{cursor:pointer}.utable tr.u:hover td{background:rgba(255,255,255,.03)}
+.utable .nm{font-weight:600}.utable .sub{color:var(--mute);font-size:12.5px;direction:ltr;text-align:right}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;white-space:nowrap}
+.b-free{background:rgba(148,163,184,.14);color:#CBD5E1}.b-paid{background:rgba(45,212,191,.15);color:#5EEAD4}.b-trial{background:rgba(251,191,36,.15);color:#FDE68A}.b-over{background:rgba(248,113,113,.12);color:#FCA5A5}.b-ban{background:rgba(248,113,113,.25);color:#FECACA}
+.uact td{background:rgba(56,189,248,.04)}
+.ubox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ubox select,.ubox input{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0B1224;color:var(--ink);font:inherit}
+.ubox input{width:90px}
+.ubox .grp{display:flex;gap:6px;align-items:center;padding:8px;border-radius:12px;border:1px solid var(--line)}
+.ghost.sm{padding:7px 12px;font-size:13px}
+.no.sm{padding:7px 12px;font-size:13px}
+.msg{font-size:13px;color:#5EEAD4;min-height:18px}
+.tblw{overflow:auto;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
 @media (max-width:620px){.card{grid-template-columns:1fr}.rc{height:200px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>طلبات الدفع<small>SuhaylAI — الموافقة على التحويلات</small></h1>
+    <h1>لوحة الإدارة<small>SuhaylAI — المستخدمين والاشتراكات والدفع</small></h1>
     <div class="who" id="who"></div>
   </header>
   <div id="gate" class="gate" hidden></div>
   <div id="main" hidden>
+    <div class="main-tabs" id="mtabs">
+      <button type="button" data-m="dash" class="on">📊 لوحة التحكم</button>
+      <button type="button" data-m="users">👥 المستخدمين</button>
+      <button type="button" data-m="pay">💳 طلبات الدفع<em id="nPend2">0</em></button>
+    </div>
+    <section id="vDash"><div class="stats" id="stats"></div></section>
+    <section id="vUsers" hidden>
+      <div class="ubar"><input id="uq" placeholder="ابحث بالاسم أو الإيميل أو الرقم…"><button type="button" class="ghost" id="uReload">تحديث</button></div>
+      <div class="chips" id="uf" style="margin-bottom:12px">
+        <button type="button" data-f="all" class="on">الكل</button><button type="button" data-f="paid">مشتركين</button><button type="button" data-f="trial">في التجربة</button><button type="button" data-f="over">انتهت تجربتهم</button><button type="button" data-f="new">ما جربوا</button><button type="button" data-f="ban">محظورين</button>
+      </div>
+      <div class="tblw"><table class="utable"><thead><tr><th>المستخدم</th><th>واتساب</th><th>الحالة</th><th>النقاط</th><th>سجّل</th></tr></thead><tbody id="ubody"></tbody></table></div>
+      <p class="sec-t" id="ucount"></p>
+    </section>
+    <section id="vPay" hidden>
     <div class="tabs" id="tabs">
       <button type="button" data-s="pending" class="on">قيد المراجعة<em id="nPend">0</em></button>
       <button type="button" data-s="approved">المقبولة</button>
@@ -69,6 +112,7 @@ button{font:inherit;cursor:pointer}
       <button type="button" class="ghost" id="reload" style="margin-inline-start:auto">تحديث</button>
     </div>
     <div class="list" id="list"></div>
+    </section>
   </div>
 </div>
 <script>
@@ -124,7 +168,7 @@ const card = r => {
 const draw = () => {
   const list = rows.filter(r => r.status === tab || (tab === "pending" && justDone.has(r.id)));
   $("list").innerHTML = list.length ? list.map(card).join("") : `<div class="empty">${tab === "pending" ? "ما فيه طلبات جديدة 👌" : "ما فيه شي هنا."}</div>`;
-  $("nPend").textContent = rows.filter(r => r.status === "pending").length;
+  $("nPend").textContent = $("nPend2").textContent = rows.filter(r => r.status === "pending").length;
   $("list").querySelectorAll("[data-rc]").forEach(async a => {
     const u = await receiptURL(a.dataset.rc);
     if (!u) { a.textContent = "تعذّر فتح الإيصال"; return; }
@@ -141,6 +185,90 @@ $("tabs").addEventListener("click", e => {
   const b = e.target.closest("[data-s]"); if (b) { tab = b.dataset.s; $("tabs").querySelectorAll("[data-s]").forEach(x => x.classList.toggle("on", x === b)); draw(); }
 });
 $("reload").addEventListener("click", load);
+/* ===== التبويبات الرئيسية ===== */
+$("mtabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-m]"); if (!b) return;
+  $("mtabs").querySelectorAll("[data-m]").forEach(x => x.classList.toggle("on", x === b));
+  $("vDash").hidden = b.dataset.m !== "dash"; $("vUsers").hidden = b.dataset.m !== "users"; $("vPay").hidden = b.dataset.m !== "pay";
+  if (b.dataset.m === "users" && !users.length) loadUsers();
+});
+const rpc = async (fn, args) => { const r = await api("/rest/v1/rpc/" + fn, { method: "POST", body: JSON.stringify(args || {}) }); return r.ok ? r.json() : "http " + r.status; };
+const fmtN = n => Number(n || 0).toLocaleString("en-US");
+const fdate = d => d ? new Date(d).toLocaleDateString("ar-SA-u-nu-latn-ca-gregory", { day: "numeric", month: "short", year: "numeric" }) : "—";
+/* ===== لوحة التحكم ===== */
+const loadStats = async () => {
+  const s = await rpc("admin_stats");
+  if (!s || typeof s !== "object") { $("stats").innerHTML = `<div class="empty">تعذّر تحميل الإحصائيات — شغّل admin.sql</div>`; return; }
+  const c = (t, v, k = "") => `<div class="st-c ${k}"><small>${t}</small><b>${v}</b></div>`;
+  $("stats").innerHTML =
+    c("كل المستخدمين", fmtN(s.users), "sky") + c("سجّلوا اليوم", fmtN(s.today)) + c("آخر 7 أيام", fmtN(s.week)) + c("ربطوا رقم واتساب", fmtN(s.with_phone)) +
+    c("مشتركين الحين", fmtN(s.paid), "teal") + c("الأساسية", fmtN(s.paid_basic)) + c("الاحترافية", fmtN(s.paid_pro)) + c("الأعمال", fmtN(s.paid_biz)) +
+    c("في يوم التجربة الحين", fmtN(s.trial_now), "gold") + c("جرّبوا اليوم المجاني", fmtN(s.trial_used)) + c("خلصت تجربتهم وما اشتركوا", fmtN(s.trial_over), "red") + c("محظورين", fmtN(s.banned)) +
+    c("طلبات دفع تنتظرك", fmtN(s.pending), "gold") + c("دخل هذا الشهر", fmtN(s.revenue_month) + " ر.س", "teal") + c("إجمالي الدخل", fmtN(s.revenue) + " ر.س", "teal") +
+    c("نسبة التحويل من التجربة", s.trial_used ? Math.round((s.paid / s.trial_used) * 100) + "%" : "—", "sky");
+};
+/* ===== المستخدمين ===== */
+let users = [], uf = "all", openId = null;
+const PN = { basic: "الأساسية", pro: "الاحترافية", biz: "الأعمال" };
+const ustate = u => {
+  const now = Date.now();
+  if (u.banned) return ["ban", "محظور"];
+  if (u.plan !== "free" && u.plan_until && new Date(u.plan_until) > now) return ["paid", `${PN[u.plan] || u.plan} · لين ${fdate(u.plan_until)}`];
+  if (u.trial_until && new Date(u.trial_until) > now) return ["trial", `تجربة · باقي ${Math.max(1, Math.ceil((new Date(u.trial_until) - now) / 36e5))} ساعة`];
+  if (u.trial_started) return ["over", "خلصت تجربته"];
+  return ["new", u.phone ? "ما جرّب" : "بدون رقم"];
+};
+const loadUsers = async () => {
+  $("ubody").innerHTML = `<tr><td colspan="5" class="empty">جاري التحميل…</td></tr>`;
+  const r = await api("/rest/v1/profiles?select=id,email,name,avatar,phone,plan,plan_until,points,trial_started,trial_until,banned,created_at&order=created_at.desc&limit=2000");
+  users = r.ok ? await r.json() : []; drawUsers();
+};
+const drawUsers = () => {
+  const q = $("uq").value.trim().toLowerCase();
+  const list = users.filter(u => {
+    const st = ustate(u)[0];
+    if (uf !== "all" && st !== uf && !(uf === "new" && st === "new")) return false;
+    return !q || [u.name, u.email, u.phone].some(x => String(x || "").toLowerCase().includes(q));
+  });
+  $("ucount").textContent = `${list.length} من ${users.length} مستخدم`;
+  $("ubody").innerHTML = list.length ? list.map(u => {
+    const [k, t] = ustate(u);
+    const row = `<tr class="u" data-id="${u.id}"><td><div class="nm">${esc(u.name || "بدون اسم")}</div><div class="sub">${esc(u.email || "")}</div></td><td class="sub">${esc(u.phone || "—")}</td><td><span class="badge b-${k === "new" ? "free" : k}">${esc(t)}</span></td><td>${fmtN(u.points)}</td><td class="sub">${fdate(u.created_at)}</td></tr>`;
+    if (openId !== u.id) return row;
+    return row + `<tr class="uact"><td colspan="5"><div class="ubox" data-id="${u.id}">
+      <div class="grp">تفعيل باقة: <select data-plan><option value="basic">الأساسية</option><option value="pro" selected>الاحترافية</option><option value="biz">الأعمال</option></select>
+        لمدة <input type="number" min="1" value="30" data-days> يوم <button type="button" class="ok" data-a="plan">تفعيل</button>
+        ${k === "paid" ? `<button type="button" class="no sm" data-a="unplan">إلغاء الباقة</button>` : ""}</div>
+      <div class="grp">نقاط: <input type="number" value="100" data-pts> <button type="button" class="ghost sm" data-a="pts">إضافة</button></div>
+      <button type="button" class="ghost sm" data-a="trial">إعادة يوم التجربة</button>
+      ${u.phone ? `<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${waNum(u.phone)}">واتساب</a>` : ""}
+      <button type="button" class="no sm" data-a="ban">${u.banned ? "إلغاء الحظر" : "حظر"}</button>
+      <button type="button" class="no sm" data-a="del">حذف نهائي</button>
+      <span class="msg" data-msg></span></div></td></tr>`;
+  }).join("") : `<tr><td colspan="5" class="empty">ما فيه أحد هنا.</td></tr>`;
+};
+$("uq").addEventListener("input", drawUsers);
+$("uReload").addEventListener("click", () => { loadUsers(); loadStats(); });
+$("uf").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; uf = b.dataset.f; $("uf").querySelectorAll("[data-f]").forEach(x => x.classList.toggle("on", x === b)); drawUsers(); });
+$("ubody").addEventListener("click", async e => {
+  const tr = e.target.closest("tr.u"); if (tr) { openId = openId === tr.dataset.id ? null : tr.dataset.id; drawUsers(); return; }
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const box = b.closest(".ubox"), id = box.dataset.id, u = users.find(x => x.id === id), msg = box.querySelector("[data-msg]");
+  let res;
+  if (b.dataset.a === "del" && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "متأكد؟ اضغط مرة ثانية"; return; }
+  b.disabled = true; msg.textContent = "…";
+  if (b.dataset.a === "plan") res = await rpc("admin_set_plan", { p_uid: id, p_plan: box.querySelector("[data-plan]").value, p_days: +box.querySelector("[data-days]").value || 30 });
+  if (b.dataset.a === "unplan") res = await rpc("admin_set_plan", { p_uid: id, p_plan: "free", p_days: 0 });
+  if (b.dataset.a === "pts") res = await rpc("admin_add_points", { p_uid: id, p_n: parseInt(box.querySelector("[data-pts]").value, 10) || 0 });
+  if (b.dataset.a === "trial") res = await rpc("admin_reset_trial", { p_uid: id });
+  if (b.dataset.a === "ban") res = await rpc("admin_ban", { p_uid: id, p_ban: !u.banned });
+  if (b.dataset.a === "del") res = await rpc("admin_delete_user", { p_uid: id });
+  b.disabled = false;
+  if (res !== "ok") { msg.style.color = "#FCA5A5"; msg.textContent = "ما تم: " + res; return; }
+  if (b.dataset.a === "del") { users = users.filter(x => x.id !== id); openId = null; drawUsers(); loadStats(); return; }
+  await loadUsers(); loadStats();
+  const m = document.querySelector(`.ubox[data-id="${id}"] [data-msg]`); if (m) m.textContent = "تم ✓";
+});
 $("list").addEventListener("click", async e => {
   const b = e.target.closest("[data-ok],[data-no]"); if (!b) return;
   const c = b.closest(".card"), id = +c.dataset.id, ok = b.hasAttribute("data-ok"), note = c.querySelector(".note")?.value.trim() || null;
@@ -163,7 +291,7 @@ $("list").addEventListener("click", async e => {
   const r = await api("/rest/v1/rpc/is_admin", { method: "POST", body: "{}" });
   const adm = r.ok && (await r.json()) === true;
   if (!adm) { gate(`الحساب <b dir="ltr">${esc(c.email)}</b> ما عنده صلاحية الإدارة.<br><small>أضف إيميلك في جدول admins (آخر سطر في pay.sql).</small>`); return; }
-  $("gate").hidden = true; $("main").hidden = false; load();
+  $("gate").hidden = true; $("main").hidden = false; load(); loadStats();
   setInterval(() => { if (!document.hidden && tab === "pending") load(); }, 60000);
 })();
 }
