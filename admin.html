@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SuhaylAI — طلبات الدفع</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iNiIgeTE9IjYiIHgyPSI3NCIgeTI9Ijc0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzBCMTEyMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFENEVEOCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMTYiIHkxPSIxNiIgeDI9IjY0IiB5Mj0iNjQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjMzhCREY4Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJERDRCRiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI2OCIgaGVpZ2h0PSI2OCIgcng9IjIwIiBmaWxsPSJ1cmwoI2EpIi8+PHBhdGggZD0iTTQwIDE1TDQ2LjUgMzMuNUw2NSA0MEw0Ni41IDQ2LjVMNDAgNjVMMzMuNSA0Ni41TDE1IDQwTDMzLjUgMzMuNVoiIHN0cm9rZT0idXJsKCNiKSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSIjMzhCREY4IiBmaWxsLW9wYWNpdHk9Ii4xMiIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDAiIHI9IjUuNSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* الرجوع من Google */
+try {
+  var _q = new URLSearchParams(location.hash.slice(1));
+  if (_q.get("access_token")) {
+    localStorage.setItem("sh_auth", JSON.stringify({ access_token: _q.get("access_token"), refresh_token: _q.get("refresh_token"), expires_at: Math.floor(Date.now() / 1000) + (+_q.get("expires_in") || 3600) }));
+    history.replaceState(null, "", location.pathname);
+  } else if (_q.get("error")) history.replaceState(null, "", location.pathname);
+} catch (e) {}
+</script>
+<style>
+:root{color-scheme:dark;--ink:#EEF4FF;--mute:#93A4C6;--line:rgba(148,180,255,.13);--sky:#38BDF8;--teal:#2DD4BF}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 50% -10%,rgba(29,78,216,.25),transparent 70%),#050811;color:var(--ink);font:15px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+header h1{margin:0;font-size:21px}header small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.who{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}
+button{font:inherit;cursor:pointer}
+.ghost{padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink)}
+.ghost:hover{border-color:var(--sky)}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute)}
+.tabs button.on{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.5);color:#fff}
+.tabs em{font-style:normal;margin-inline-start:6px;padding:0 7px;border-radius:999px;background:rgba(251,191,36,.18);color:#FDE68A;font-size:12px}
+.list{display:grid;gap:12px}
+.card{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.rc{display:grid;place-items:center;height:140px;border-radius:12px;background:#0B1224;overflow:hidden;border:1px solid var(--line);color:var(--mute);font-size:13px;text-decoration:none}
+.rc img{width:100%;height:100%;object-fit:cover}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top b{font-size:17px}.amt{font-size:22px;font-weight:700;color:#FDE68A}
+.meta{color:var(--mute);font-size:13.5px;margin:4px 0 10px}.meta span{display:inline-block;margin-inline-end:14px}
+.meta [dir=ltr]{unicode-bidi:isolate}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ok{padding:9px 18px;border-radius:12px;border:0;background:linear-gradient(110deg,#38BDF8,#2DD4BF);color:#04101f;font-weight:700}
+.no{padding:9px 16px;border-radius:12px;border:1px solid rgba(248,113,113,.4);background:rgba(248,113,113,.08);color:#FCA5A5}
+.wa{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:12px;background:#25D366;color:#03220f;font-weight:700;text-decoration:none}
+.note{flex:1;min-width:180px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:inherit}
+.st{padding:2px 10px;border-radius:999px;font-size:12.5px}
+.st.pending{background:rgba(251,191,36,.15);color:#FDE68A}.st.approved{background:rgba(45,212,191,.15);color:#5EEAD4}.st.rejected{background:rgba(248,113,113,.15);color:#FCA5A5}
+.empty,.gate{padding:50px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:18px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:12px 22px;border:0;border-radius:14px;background:#fff;color:#1F2937;font-weight:600}
+.err{color:#FCA5A5;font-size:13.5px;min-height:18px;margin:6px 0 0}
+@media (max-width:620px){.card{grid-template-columns:1fr}.rc{height:200px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>طلبات الدفع<small>SuhaylAI — الموافقة على التحويلات</small></h1>
+    <div class="who" id="who"></div>
+  </header>
+  <div id="gate" class="gate" hidden></div>
+  <div id="main" hidden>
+    <div class="tabs" id="tabs">
+      <button type="button" data-s="pending" class="on">قيد المراجعة<em id="nPend">0</em></button>
+      <button type="button" data-s="approved">المقبولة</button>
+      <button type="button" data-s="rejected">المرفوضة</button>
+      <button type="button" class="ghost" id="reload" style="margin-inline-start:auto">تحديث</button>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+<script>
+{
+const CONFIG = {
+  supabaseUrl: "https://igiljmvtqpwqobcxbzzq.supabase.co",
+  supabaseKey: "sb_publishable_6dQ69QHa-EZHSOISboQfKg_DwFToglV",
+  site: "https://ala216888-droid.github.io/ai-platform/",
+};
+const NAMES = { basic: "الأساسية", pro: "الاحترافية", biz: "الأعمال", t500: "شحن 500 نقطة", t1500: "شحن 1,500 نقطة", t4000: "شحن 4,000 نقطة" };
+const G = '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const base = CONFIG.supabaseUrl, key = CONFIG.supabaseKey, $ = id => document.getElementById(id);
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let s = null; try { s = JSON.parse(localStorage.getItem("sh_auth") || "null"); } catch (e) {}
+const put = v => { s = v; v ? localStorage.setItem("sh_auth", JSON.stringify(v)) : localStorage.removeItem("sh_auth"); };
+const claims = () => { try { return JSON.parse(decodeURIComponent(escape(atob(s.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))); } catch (e) { return {}; } };
+const fresh = async () => {
+  if (!s || s.expires_at - 120 > Date.now() / 1000) return;
+  const r = await fetch(base + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: { apikey: key, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: s.refresh_token }) }).catch(() => null);
+  if (r && r.ok) { const j = await r.json(); put({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + 3600 }); }
+  else if (r && r.status >= 400 && r.status < 500) put(null);
+};
+const api = async (path, opt = {}) => { await fresh(); return fetch(base + path, { ...opt, headers: { apikey: key, "Content-Type": "application/json", Authorization: "Bearer " + (s ? s.access_token : key), ...(opt.headers || {}) } }); };
+const login = () => { location.href = base + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname); };
+const gate = html => { $("gate").hidden = false; $("main").hidden = true; $("gate").innerHTML = html; };
+const waNum = p => String(p || "").replace(/\D/g, "");
+const waMsg = (r, ok) => {
+  const nm = (r.profiles?.name || "").split(" ")[0] || "";
+  return ok
+    ? `أهلاً ${nm} 👋\nتم تفعيل ${r.item.startsWith("t") ? NAMES[r.item] : "باقة " + NAMES[r.item]} في SuhaylAI ✅\nتقدر تدخل الحين: ${CONFIG.site}\nشكراً لثقتك 🌟`
+    : `أهلاً ${nm} 👋\nبخصوص طلبك رقم #${r.id} في SuhaylAI: ما قدرنا نتأكد من التحويل${r.note ? " (" + r.note + ")" : ""}.\nأرسل لنا صورة إيصال أوضح ونفعّلك على طول.`;
+};
+let tab = "pending", rows = []; const justDone = new Set();
+const signed = {};
+const receiptURL = async path => {
+  if (signed[path]) return signed[path];
+  const r = await api("/storage/v1/object/sign/receipts/" + path, { method: "POST", body: JSON.stringify({ expiresIn: 3600 }) });
+  if (!r.ok) return "";
+  const j = await r.json(); return (signed[path] = base + "/storage/v1" + (j.signedURL || j.signedUrl));
+};
+const card = r => {
+  const p = r.profiles || {}, d = new Date(r.created_at);
+  const wa = p.phone ? `<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${waNum(p.phone)}?text=${encodeURIComponent(waMsg(r, r.status === "approved"))}">واتساب${r.status === "pending" ? "" : " — أرسل له"}</a>` : "";
+  return `<div class="card" data-id="${r.id}">
+    <a class="rc" data-rc="${esc(r.receipt)}" target="_blank" rel="noopener">جاري تحميل الإيصال…</a>
+    <div>
+      <div class="top"><div><b>${esc(p.name || "بدون اسم")}</b> <span class="st ${r.status}">${{ pending: "قيد المراجعة", approved: "مقبول", rejected: "مرفوض" }[r.status]}</span></div><span class="amt">${r.amount} ريال</span></div>
+      <div class="meta"><span>#${r.id}</span><span>${esc(r.item.startsWith("t") ? NAMES[r.item] : "باقة " + (NAMES[r.item] || r.item))}${r.item.startsWith("t") ? "" : r.bill === "y" ? " — سنوي" : " — شهري"}</span><span dir="ltr">${esc(p.phone || "")}</span><span dir="ltr">${esc(p.email || "")}</span><br><span>حوّل إلى: ${esc(r.account)}</span><span>${d.toLocaleString("ar-SA-u-nu-latn", { dateStyle: "medium", timeStyle: "short" })}</span>${r.note ? `<br><span>ملاحظة: ${esc(r.note)}</span>` : ""}</div>
+      ${r.status === "pending" ? `<div class="acts"><button type="button" class="ok" data-ok>موافقة وتفعيل</button><input class="note" placeholder="سبب الرفض (اختياري)" maxlength="200"><button type="button" class="no" data-no>رفض</button></div>` : `<div class="acts">${wa}</div>`}
+      <p class="err"></p>
+    </div></div>`;
+};
+const draw = () => {
+  const list = rows.filter(r => r.status === tab || (tab === "pending" && justDone.has(r.id)));
+  $("list").innerHTML = list.length ? list.map(card).join("") : `<div class="empty">${tab === "pending" ? "ما فيه طلبات جديدة 👌" : "ما فيه شي هنا."}</div>`;
+  $("nPend").textContent = rows.filter(r => r.status === "pending").length;
+  $("list").querySelectorAll("[data-rc]").forEach(async a => {
+    const u = await receiptURL(a.dataset.rc);
+    if (!u) { a.textContent = "تعذّر فتح الإيصال"; return; }
+    a.href = u; a.innerHTML = /\.pdf$/i.test(a.dataset.rc) ? "📄 فتح الإيصال PDF" : `<img src="${u}" alt="الإيصال">`;
+  });
+};
+const load = async () => {
+  justDone.clear();
+  const r = await api("/rest/v1/payment_requests?select=*,profiles(name,email,phone)&order=id.desc&limit=200");
+  if (!r.ok) { gate("تعذّر تحميل الطلبات (" + r.status + "). تأكد إنك شغّلت pay.sql."); return; }
+  rows = await r.json(); draw();
+};
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-s]"); if (b) { tab = b.dataset.s; $("tabs").querySelectorAll("[data-s]").forEach(x => x.classList.toggle("on", x === b)); draw(); }
+});
+$("reload").addEventListener("click", load);
+$("list").addEventListener("click", async e => {
+  const b = e.target.closest("[data-ok],[data-no]"); if (!b) return;
+  const c = b.closest(".card"), id = +c.dataset.id, ok = b.hasAttribute("data-ok"), note = c.querySelector(".note")?.value.trim() || null;
+  c.querySelectorAll("button").forEach(x => x.disabled = true);
+  const r = await api("/rest/v1/rpc/decide_payment", { method: "POST", body: JSON.stringify({ p_id: id, p_ok: ok, p_note: note }) });
+  const j = r.ok ? await r.json() : "http " + r.status;
+  if (j !== "ok" && j !== "done_before") { c.querySelector(".err").textContent = "ما تم: " + j; c.querySelectorAll("button").forEach(x => x.disabled = false); return; }
+  const row = rows.find(x => x.id === id); row.status = ok ? "approved" : "rejected"; row.note = note; justDone.add(id);
+  // نفتح واتساب على طول برسالة جاهزة
+  if (row.profiles?.phone) window.open(`https://wa.me/${waNum(row.profiles.phone)}?text=${encodeURIComponent(waMsg(row, ok))}`, "_blank", "noopener");
+  draw();
+});
+(async () => {
+  if (!s) { gate(`سجّل دخولك بحساب Google حق الإدارة<br><button class="gbtn" type="button" id="g">${G}الدخول بحساب Google</button>`); $("g").onclick = login; return; }
+  await fresh();
+  if (!s) return location.reload();
+  const c = claims();
+  $("who").innerHTML = `<span dir="ltr">${esc(c.email)}</span><button class="ghost" type="button" id="out">خروج</button>`;
+  $("out").onclick = async () => { await fetch(base + "/auth/v1/logout", { method: "POST", headers: { apikey: key, Authorization: "Bearer " + s.access_token } }).catch(() => {}); put(null); location.reload(); };
+  const r = await api("/rest/v1/rpc/is_admin", { method: "POST", body: "{}" });
+  const adm = r.ok && (await r.json()) === true;
+  if (!adm) { gate(`الحساب <b dir="ltr">${esc(c.email)}</b> ما عنده صلاحية الإدارة.<br><small>أضف إيميلك في جدول admins (آخر سطر في pay.sql).</small>`); return; }
+  $("gate").hidden = true; $("main").hidden = false; load();
+  setInterval(() => { if (!document.hidden && tab === "pending") load(); }, 60000);
+})();
+}
+</script>
+</body>
+</html>
