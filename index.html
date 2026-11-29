@@ -1566,8 +1566,9 @@ const planActive = p => !!(p && p.plan && p.plan !== "free" && p.plan_until && n
 // يوم التجربة: يعامل كأنه الاحترافية لين ينتهي
 const onTrial = p => !!(p && !planActive(p) && p.trial_until && new Date(p.trial_until) > new Date());
 const effPlan = p => planActive(p) ? p : onTrial(p) ? { ...p, plan: "pro", plan_until: p.trial_until, trial: true } : null;
+const isBanned = p => !!(p && p.banned);
 const trialOver = p => !!(p && !planActive(p) && p.trial_started && !onTrial(p));
-const canTrial = p => !!(p && p.phone && !p.trial_started && !planActive(p));
+const canTrial = p => !!(p && p.phone && !p.banned && !p.trial_started && !planActive(p));
 const hoursLeft = d => Math.max(1, Math.ceil((new Date(d) - Date.now()) / 36e5));
 const fmtD = d => new Date(d).toLocaleDateString("ar-SA-u-nu-latn-ca-gregory", { day: "numeric", month: "long", year: "numeric" });
 const planBtn = p => {
@@ -1713,7 +1714,18 @@ const AUTH = (() => {
       location.href = base + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
     },
     async logout() { try { if (s) await fetch(base + "/auth/v1/logout", { method: "POST", headers: { apikey: key, Authorization: "Bearer " + s.access_token } }); } catch (e) {} put(null); },
-    async profile() { const id = this.me().id; if (!id) return null; const r = await api("/rest/v1/profiles?select=email,name,avatar,phone,plan,points,plan_until,trial_started,trial_until&id=eq." + id); if (r.status === 401) { put(null); return null; } if (!r.ok) throw new Error(r.status); return (await r.json())[0] || {}; },
+    async profile() {
+      const id = this.me().id; if (!id) return null;
+      const r = await api("/rest/v1/profiles?select=email,name,avatar,phone,plan,points,plan_until,trial_started,trial_until,banned&id=eq." + id);
+      if (r.status === 401 || r.status === 403) { put(null); return null; }
+      if (!r.ok) throw new Error(r.status);
+      const p = (await r.json())[0];
+      if (p) return p;
+      // ما له ملف: يمكن الحساب انحذف — نتأكد من الدخول، ولو انرفض نطلّعه
+      const u = await fetch(base + "/auth/v1/user", { headers: { apikey: key, Authorization: "Bearer " + (s ? s.access_token : "") } }).catch(() => null);
+      if (u && (u.status === 401 || u.status === 403 || u.status === 404)) { put(null); return null; }
+      return {};
+    },
   };
 })();
 window.AUTH = AUTH;
@@ -1856,6 +1868,9 @@ const drawMyPlan = () => {
   if (!act && !MYPEND.length && onTrial(MYPLAN)) {
     el.hidden = false; el.innerHTML = `<div class="mp-t">⏳ أنت في <b>يوم التجربة المجاني للباقة الاحترافية</b><small>باقي ${hoursLeft(MYPLAN.trial_until)} ساعة · اشترك قبل ما تنتهي وكمّل بنفس القوة</small></div><button type="button" class="btn" data-plan-go="pro">اشترك الآن</button>`; return;
   }
+  if (isBanned(MYPLAN)) {
+    el.hidden = false; el.classList.remove("gift"); el.innerHTML = `<div class="mp-t">⛔ <b>حسابك موقوف</b><small>تواصل معنا على واتساب لو تظن إن فيه خطأ</small></div>`; return;
+  }
   if (!act && !MYPEND.length && trialOver(MYPLAN)) {
     el.hidden = false; el.innerHTML = `<div class="mp-t">🔒 <b>انتهى يوم التجربة المجاني</b><small>اشترك عشان تكمل استخدام المنصة — محادثاتك وأعمالك محفوظة</small></div><button type="button" class="btn" data-plan-go="pro">اشترك الآن</button>`; return;
   }
@@ -1949,7 +1964,11 @@ document.addEventListener("click", e => {
 // الحالة عند فتح الصفحة: نتأكد من الحساب ونجيب الرقم المربوط
 (async () => {
   const err = sessionStorage.getItem("sh_login_err"); sessionStorage.removeItem("sh_login_err");
-  if (err) setTimeout(() => window.__toast ? window.__toast("ما تم الدخول بحساب Google، حاول مرة ثانية.", "info") : 0, 400);
+  if (err) setTimeout(() => {
+    const m = /bann/i.test(err) ? "⛔ حسابك موقوف. تواصل معنا على واتساب لو تظن إن فيه خطأ." : "ما تم الدخول بحساب Google، حاول مرة ثانية.";
+    const box = document.querySelector("#join .err"); if (box) box.textContent = m;
+    document.getElementById("join").scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 400);
   if (!AUTH.signedIn()) return;
   const justIn = sessionStorage.getItem("sh_login"); sessionStorage.removeItem("sh_login");
   let back = ""; try { back = localStorage.getItem("sh_back") || ""; localStorage.removeItem("sh_back"); } catch (e) {}
@@ -1969,7 +1988,7 @@ document.addEventListener("click", e => {
   }
 })();
 
-const PHONE_ERR = { taken: "هذا الرقم مربوط بحساب ثاني. لو هو رقمك تواصل معنا ونحلها لك.", locked: "حسابك مربوط برقم ثاني من قبل.", auth: "انتهى الدخول، ادخل بحساب Google من جديد." };
+const PHONE_ERR = { banned: "حسابك موقوف. تواصل معنا لو تظن إن فيه خطأ.", taken: "هذا الرقم مربوط بحساب ثاني. لو هو رقمك تواصل معنا ونحلها لك.", locked: "حسابك مربوط برقم ثاني من قبل.", auth: "انتهى الدخول، ادخل بحساب Google من جديد." };
 document.querySelectorAll("[data-form]").forEach(form => {
   const sel = form.querySelector("select"), inp = form.querySelector("[data-phone]");
   const err = form.querySelector(".err"), btn = form.querySelector("button[type=submit]"), label = btn.textContent;
@@ -1991,7 +2010,7 @@ document.querySelectorAll("[data-form]").forEach(form => {
       if (!r.ok && res !== "auth") throw new Error(r.status);
     } catch (e) { res = "net"; }
     btn.disabled = false; btn.textContent = label;
-    if (res === "auth") { err.textContent = PHONE_ERR.auth; setTimeout(() => AUTH.login(), 1200); return; }
+    if (res === "auth") { err.textContent = PHONE_ERR.auth; await AUTH.logout(); try { localStorage.removeItem("ai_early_signup"); } catch (e) {} setTimeout(() => location.reload(), 1500); return; }
     if (res !== "ok") { err.textContent = PHONE_ERR[res] || (res === "bad_phone" ? "تأكد من الرقم: " + rules[sel.value].hint : "تعذّر الحفظ، تأكد من الإنترنت وحاول مرة ثانية."); return; }
     try { localStorage.setItem("ai_early_signup", JSON.stringify({ phone })); } catch (e) {}
     saved = { phone }; markDone(phone);
@@ -2377,13 +2396,19 @@ if (CONFIG.trialEnabled) {
     const unl = LIMIT >= 1000;
     $("apLeft").textContent = unl ? "∞" : locked ? "🔒" : `${remaining} / ${LIMIT}`;
     $("apBar").style.width = unl ? "100%" : `${(remaining / LIMIT) * 100}%`;
-    $("apPill").textContent = unl ? "حساب المالك" : locked ? "🔒 اشترك عشان تكمل" : remaining > 0 ? `باقي ${remaining} ${plural(remaining)}${paidPlan ? (paidPlan.trial ? " في التجربة" : " اليوم") : ""}` : paidPlan ? (paidPlan.trial ? "خلصت رسائل التجربة" : "خلصت رسائل اليوم") : "انتهت التجربة";
+    $("apPill").textContent = unl ? "حساب المالك" : locked ? (isBanned(MYPLAN) ? "⛔ الحساب موقوف" : "🔒 اشترك عشان تكمل") : remaining > 0 ? `باقي ${remaining} ${plural(remaining)}${paidPlan ? (paidPlan.trial ? " في التجربة" : " اليوم") : ""}` : paidPlan ? (paidPlan.trial ? "خلصت رسائل التجربة" : "خلصت رسائل اليوم") : "انتهت التجربة";
     if (remaining <= 0) showEnd();
     else { const en = comp.querySelector(".ap-end"); if (en) { en.remove(); form.hidden = false; comp.querySelector(".ap-hint").hidden = false; } }
     updateSend();
   };
   const showEnd = () => {
     if (comp.querySelector(".ap-end")) return;
+    if (locked && isBanned(MYPLAN)) {
+      form.hidden = true; comp.querySelector(".ap-hint").hidden = true;
+      const e = document.createElement("div"); e.className = "ap-end";
+      e.innerHTML = `<h3>⛔ حسابك موقوف</h3><p>ما تقدر تستخدم المنصة حالياً. لو تظن إن فيه خطأ، تواصل معنا على واتساب.</p>`;
+      comp.appendChild(e); return;
+    }
     if (locked) {
       form.hidden = true; comp.querySelector(".ap-hint").hidden = true;
       const e = document.createElement("div"); e.className = "ap-end";
@@ -2463,7 +2488,7 @@ if (CONFIG.trialEnabled) {
         if (j.error === "blocked" && history[history.length - 1]?.role === "user") { history.pop(); save(); }
         if (j.error === "used_up" || j.error === "day_used_up" || j.error === "trial_used_up") setLeft(0);
         if (j.error === "trial_ended") window.__refreshProfile && window.__refreshProfile();
-        if (j.error === "trial_over") { locked = true; setLeft(0); window.__refreshProfile && window.__refreshProfile(); }
+        if (j.error === "trial_over" || j.error === "banned") { locked = true; setLeft(0); window.__refreshProfile && window.__refreshProfile(); }
       }
     } catch (e) {
       d.classList.remove("busy");
@@ -2606,8 +2631,9 @@ if (CONFIG.trialEnabled) {
     $("apQN").textContent = p ? (p.trial ? `تجربة الاحترافية · باقي ${hoursLeft(p.plan_until)} ساعة` : `باقة ${PNAME[p.plan] || ""} · ${fmtN(p.points || 0)} نقطة · لين ${fmtD(p.plan_until)}`) : "خصم التسجيل المبكر محجوز لك";
     $("apUp").textContent = p && p.trial ? "اشترك وكمّل بالاحترافية" : p ? "شحن نقاط أو ترقية" : "ترقية الباقة أو شحن نقاط";
     $("apTrial").hidden = !canTrial(MYPLAN);
-    const wasLocked = locked; locked = trialOver(MYPLAN);
-    if (locked) { $("apUp").textContent = "اشترك الآن"; $("apQT").textContent = "المنصة مقفلة"; $("apQN").textContent = "انتهى يوم التجربة — اشترك عشان تكمل"; $("apTier").textContent = "انتهت التجربة"; }
+    const wasLocked = locked; locked = trialOver(MYPLAN) || isBanned(MYPLAN);
+    if (isBanned(MYPLAN)) { $("apQT").textContent = "الحساب موقوف"; $("apQN").textContent = "تواصل معنا لو فيه خطأ"; $("apTier").textContent = "موقوف"; $("apUp").hidden = true; $("apTrial").hidden = true; }
+    else if (locked) { $("apUp").textContent = "اشترك الآن"; $("apQT").textContent = "المنصة مقفلة"; $("apQN").textContent = "انتهى يوم التجربة — اشترك عشان تكمل"; $("apTier").textContent = "انتهت التجربة"; }
     if (locked !== wasLocked) setLeft(locked ? 0 : remaining);
     if (changed && phone) window.__unlockTrial(phone);
   };
