@@ -173,6 +173,11 @@ input{flex:1;width:100%}
 .acc-plans button.cur{border-color:rgba(45,212,191,.6);background:rgba(45,212,191,.1)}
 .acc-tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.acc-tops button b{color:#FDE68A}
 .acc-n{display:block;margin-top:8px;color:var(--mute);font-size:12px}
+.acc-theme{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.acc-theme button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:600 13.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.acc-theme button.on{border-color:rgba(45,212,191,.7);background:rgba(45,212,191,.1)}
+.acc-theme .tp{display:block;width:100%;height:42px;border-radius:9px;border:1px solid var(--line)}
+.tp.dk{background:linear-gradient(90deg,#0A1020 28%,#060A16 28%)}.tp.lt{background:linear-gradient(90deg,#FFFFFF 28%,#F1F5F9 28%)}.tp.au{background:linear-gradient(135deg,#0A1020 50%,#F1F5F9 50%)}
 .acc-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
 .acc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;text-decoration:none}
 .acc-btn svg{width:18px;height:18px}.acc-btn.wa{color:#25D366}
@@ -1001,9 +1006,173 @@ try {
   // بدون دخول Google ما فيه تسجيل (حتى اللي سجّلوا بالرقم بس قبل)
   if (!localStorage.getItem("sh_auth")) localStorage.removeItem("ai_early_signup");
   // مسجّل دخول؟ نعرض المنصة من أول لحظة بدل ما تبان الصفحة الرئيسية
-  if ((location.hash === "#app" || sessionStorage.getItem("sh_login") || !sessionStorage.getItem("sh_home")) && localStorage.getItem("sh_auth") && !sessionStorage.getItem("sh_recovery")) document.documentElement.classList.add("ap-boot");
+  if ((location.hash === "#app" || sessionStorage.getItem("sh_login") || !sessionStorage.getItem("sh_home")) && localStorage.getItem("sh_auth") && !sessionStorage.getItem("sh_recovery")) {
+    document.documentElement.classList.add("ap-boot");
+    var _t = localStorage.getItem("ai_theme"); if (_t === "light" || (_t === "auto" && matchMedia("(prefers-color-scheme: light)").matches)) document.documentElement.classList.add("light");
+  }
 } catch (e) {}
 </script>
+<style id="lightCss">html.light{color-scheme:light;--bg:#F5F7FB;--bg2:#FFFFFF;--glass:rgba(15,23,42,.035);--glass2:rgba(15,23,42,.06);--line:rgba(15,23,42,.11);--ink:#0F172A;--mute:#5B6B86}
+html.light /* nav */
+nav{background:rgba(255,255,255,.6)}
+html.light .btn{box-shadow:0 10px 30px -8px rgba(56,189,248,.55),inset 0 1px 0 rgba(15,23,42,0.780)}
+html.light .btn:hover{box-shadow:0 16px 40px -8px rgba(56,189,248,.7),inset 0 1px 0 rgba(15,23,42,0.780)}
+html.light .tag{color:#1E293B}
+html.light label{color:#1E293B}
+html.light select,html.light input{background:rgba(255,255,255,.7)}
+html.light .pmo{background:rgba(255,255,255,.82)}
+html.light .acc-plan .pl-name em{background:rgba(15,23,42,0.130);color:#1E293B}
+html.light .acc-plan .pl-sub{color:#1E293B}
+html.light .acc-plans button,html.light .acc-tops button{background:rgba(15,23,42,0.052)}
+html.light .acc-theme button{background:rgba(15,23,42,0.039)}
+html.light .acc-btn{background:rgba(15,23,42,0.052)}
+html.light .ap-me:hover{background:rgba(15,23,42,0.065)}
+html.light .pmo-box{background:linear-gradient(180deg,#111C38,#FFFFFF);box-shadow:0 40px 90px -30px rgba(15,23,42,.12),0 0 0 1px rgba(15,23,42,0.144)}
+html.light .pmo-x{background:rgba(15,23,42,0.078)}
+html.light .pmo-x:hover{color:#0F172A}
+html.light .pmo-bill button.on{color:#0F172A}
+html.light .pmo-acc label{background:rgba(15,23,42,0.039)}
+html.light .pmo-cp{background:rgba(15,23,42,0.065)}
+html.light .pmo-drop{border:1.5px dashed rgba(15,23,42,0.270);background:rgba(15,23,42,0.026)}
+html.light .pmo-drop:hover,html.light .pmo-drop.over{color:#0F172A}
+html.light .myplan b{color:#0F172A}
+html.light .ap-up{color:#0F172A}
+html.light .c3d-face{background:linear-gradient(135deg,#FFFFFF,#1D4ED8);box-shadow:0 0 50px rgba(56,189,248,.45),inset 0 1px 0 rgba(15,23,42,0.325)}
+html.light .c3d-glare{background:linear-gradient(115deg,transparent 35%,rgba(15,23,42,0.208) 48%,transparent 60%)}
+html.light .models-row span{color:#1E293B}
+html.light .ico{box-shadow:inset 0 1px 0 rgba(15,23,42,0.195),0 10px 24px -10px rgba(56,189,248,.6)}
+html.light .m b{color:#0F172A}
+html.light .tryp li{color:#1E293B}
+html.light .preview{background:linear-gradient(180deg,#0B1226,#FFFFFF);box-shadow:0 40px 80px -30px rgba(15,23,42,.12),0 0 0 1px rgba(15,23,42,0.126)}
+html.light .pv-side{background:rgba(15,23,42,0.026)}
+html.light .pv-side i{background:rgba(15,23,42,0.065)}
+html.light .pv-main span{background:rgba(15,23,42,0.039)}
+html.light .pv-cta{background:linear-gradient(180deg,transparent 30%,rgba(255,255,255,.75))}
+html.light .ap{background:#FFFFFF}
+html.light /* الشريط الجانبي */
+.ap-side{background:#FFFFFF}
+html.light .ap-new{background:rgba(15,23,42,0.039)}
+html.light .mdl:hover{background:rgba(15,23,42,0.065)}
+html.light .mdl .av{background:#FFFFFF}
+html.light .mdl .soon{background:rgba(15,23,42,0.065)}
+html.light .ap-quota .row1{color:#1E293B}
+html.light .bar{background:rgba(15,23,42,0.104)}
+html.light /* المنطقة الرئيسية */
+.ap-main{background:radial-gradient(800px 400px at 50% -10%,rgba(29,78,216,.18),transparent 70%),#FFFFFF}
+html.light .ap-ico:hover{background:rgba(15,23,42,0.078)}
+html.light .ap-pill{color:#1E293B;background:rgba(15,23,42,0.065)}
+html.light .sugg button{background:rgba(15,23,42,0.039)}
+html.light .md blockquote{color:#1E293B}
+html.light .pcard{background:linear-gradient(135deg,rgba(29,78,216,.16),rgba(255,255,255,.9))}
+html.light .pc-acts button{background:rgba(15,23,42,0.065);color:#1E293B}
+html.light .pc-acts button:hover{background:rgba(15,23,42,0.130)}
+html.light .uacts button:hover{background:rgba(15,23,42,0.091)}
+html.light .uedit{background:#FFFFFF}
+html.light .uedit-b button{background:rgba(15,23,42,0.065);color:#1E293B}
+html.light .acts button:hover{background:rgba(15,23,42,0.078)}
+html.light .ap-down{background:#FFFFFF;box-shadow:0 10px 24px -8px rgba(15,23,42,.12)}
+html.light .ap-box{background:#FFFFFF;border:1px solid rgba(15,23,42,0.162);box-shadow:0 10px 40px -12px rgba(15,23,42,.12)}
+html.light .ap-box:focus-within{box-shadow:0 0 0 4px rgba(56,189,248,.1),0 10px 40px -12px rgba(15,23,42,.12)}
+html.light .ap-box textarea::placeholder{color:#64748B}
+html.light .tb{background:rgba(15,23,42,0.039);color:#1E293B}
+html.light .tb:hover{background:rgba(15,23,42,0.091)}
+html.light .modes{background:rgba(15,23,42,0.052)}
+html.light .vmenu{background:#FFFFFF;border:1px solid rgba(15,23,42,0.180);box-shadow:0 20px 50px -10px rgba(15,23,42,.12)}
+html.light .vi:hover{background:rgba(15,23,42,0.078)}
+html.light .vopt{background:rgba(15,23,42,0.052)}
+html.light .vsel{color:#1E293B}
+html.light .vopt.on .vsel{color:#0F172A}
+html.light .vplay{background:rgba(15,23,42,0.104);color:#0F172A}
+html.light .vplay:hover{background:rgba(15,23,42,0.208)}
+html.light .ap-mic{background:rgba(15,23,42,0.052);color:#1E293B}
+html.light .ap-mic:hover{background:rgba(15,23,42,0.104)}
+html.light .ap-hint{color:#64748B}
+html.light .ap-end p{color:#1E293B}
+html.light .sh{color:#0F172A}
+html.light .sh[style*="#000"]{border:1px solid rgba(15,23,42,0.325)}
+html.light .ap-lbl small{color:#64748B}
+html.light .ch{color:#1E293B}
+html.light .ch:hover{background:rgba(15,23,42,0.065)}
+html.light .ch.on{background:rgba(15,23,42,0.091)}
+html.light .ch-empty{color:#64748B}
+html.light .pv{background:rgba(255,255,255,.7)}
+html.light .pv-box{background:#FFFFFF;border:1px solid rgba(15,23,42,0.180);box-shadow:0 40px 90px -20px rgba(15,23,42,.12)}
+html.light .pv-seg{background:rgba(15,23,42,0.052)}
+html.light .pv-stage{background:repeating-conic-gradient(#FFFFFF 0 25%,#FFFFFF 0 50%) 0 0/22px 22px}
+html.light .pv-stage iframe{box-shadow:0 10px 40px -10px rgba(15,23,42,.12)}
+html.light .cn-lead{color:#1E293B}
+html.light .cn-search{background:rgba(15,23,42,0.039)}
+html.light .cn-c{background:rgba(15,23,42,0.033)}
+html.light .cn-ic{box-shadow:inset 0 0 0 1px rgba(15,23,42,0.104)}
+html.light .cn-b{background:rgba(15,23,42,0.052);color:#1E293B}
+html.light .cn-form{background:rgba(255,255,255,.9)}
+html.light .cn-form label{color:#1E293B}
+html.light .cn-form input,html.light .cn-form textarea{background:rgba(15,23,42,0.052)}
+html.light .cn-fb button{background:rgba(15,23,42,0.065);color:#1E293B}
+html.light .ap-eye:hover{background:rgba(15,23,42,0.091)}
+html.light .kn-ta{background:rgba(15,23,42,0.052)}
+html.light .kn-it{background:rgba(15,23,42,0.033)}
+html.light .kn-meter i{background:rgba(15,23,42,0.091)}
+html.light .vwrap .vp{color:#0F172A}
+html.light .mstat .mplay{background:rgba(15,23,42,0.156);color:#0F172A}
+html.light .ap-cr{background:rgba(15,23,42,0.039)}
+html.light .ap-cr:hover{background:rgba(15,23,42,0.091)}
+html.light .st-back{background:rgba(15,23,42,0.052);color:#1E293B}
+html.light .st-form{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(9,14,30,.95))}
+html.light .st-sug button{background:rgba(15,23,42,0.052);color:#1E293B}
+html.light .st-sug button:hover{color:#0F172A}
+html.light .ratio{background:rgba(15,23,42,0.039)}
+html.light .chip{color:#1E293B}
+html.light .chip.f{background:rgba(15,23,42,0.065)}
+html.light .chip>button{color:#1E293B}
+html.light .chip>button:hover{background:rgba(15,23,42,0.130);color:#0F172A}
+html.light .rmini{background:rgba(15,23,42,0.039)}
+html.light .ufiles span{background:rgba(15,23,42,0.078);color:#1E293B}
+html.light .pk-box{background:#FFFFFF;border:1px solid rgba(15,23,42,0.180);box-shadow:0 30px 80px -20px rgba(15,23,42,.12)}
+html.light .pk-it{background:linear-gradient(135deg,rgba(29,78,216,.18),rgba(255,255,255,.9))}
+html.light .pk-it .pv-v small{color:#1E293B}
+html.light /* خلفية الواجهة المتحركة: شفق ناعم + نجوم سُهيل */
+.ap-main{background:#FFFFFF}
+html.light .ap-bg .ap-grid{background-image:linear-gradient(rgba(15,23,42,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,0.045) 1px,transparent 1px)}
+html.light .ap-top{background:rgba(255,255,255,.55)}
+html.light .allf>b{color:#0F172A}
+html.light .allf #allF span{color:#1E293B}
+html.light .qb{background:rgba(15,23,42,0.039)}
+html.light .ql{background:rgba(15,23,42,0.039)}
+html.light .ql span{color:#1E293B}
+html.light .pc{background:rgba(15,23,42,0.039)}
+html.light .pc span{color:#1E293B}
+html.light .rg-box{background:#FFFFFF;border:1px solid rgba(15,23,42,0.180);box-shadow:0 30px 80px -20px rgba(15,23,42,.12)}
+html.light .rg-stage{background:#FFFFFF}
+html.light .rg-sel button{background:#FFFFFF;color:#0F172A;box-shadow:0 2px 8px rgba(15,23,42,.12)}
+html.light .opt{background:rgba(15,23,42,0.052);color:#1E293B}
+html.light .opt.on{color:#0F172A}
+html.light .ask-q input{background:rgba(255,255,255,.6)}
+html.light .ask-skip{color:#1E293B}
+html.light .toast{background:#FFFFFF;box-shadow:0 20px 40px -10px rgba(15,23,42,.12)}
+/* تعديلات يدوية للوضع الفاتح */
+html.light .ap-bg{opacity:.16}
+html.light .ap-bg .ap-grid{display:none}
+html.light .ap-main{background:#F5F7FB}
+html.light .ap-side{background:#FFFFFF;border-color:rgba(15,23,42,.08)}
+html.light .ap-top{background:rgba(255,255,255,.85);border-color:rgba(15,23,42,.08)}
+html.light .ap-box{background:#FFFFFF;border-color:rgba(15,23,42,.12);box-shadow:0 10px 30px -18px rgba(15,23,42,.25)}
+html.light .cm.u .bub{color:#fff}
+html.light .md,html.light .md p,html.light .md li{color:#1E293B}
+html.light .md h1,html.light .md h2,html.light .md h3,html.light .md b,html.light .md strong{color:#0F172A}
+html.light .pmo-box,html.light .acc .pmo-box{background:#FFFFFF;color:#0F172A}
+html.light .acc-plan{background:linear-gradient(135deg,rgba(37,99,235,.10),rgba(45,212,191,.08));border-color:rgba(37,99,235,.25)}
+html.light .acc-plan .pl-pts b{color:#B45309}
+html.light .acc-plan .pl-sub,html.light .acc-plans button i{color:#475569}
+html.light .acc-tops button b{color:#B45309}
+html.light .acc-theme button{background:#F8FAFC}
+html.light .ap-stars,html.light .stars{opacity:.15}
+html.light .chip{color:#1E3A8A}
+html.light .qmini small{color:#B45309}
+html.light .st-form{background:#FFFFFF;border-color:rgba(37,99,235,.2);box-shadow:0 14px 40px -24px rgba(15,23,42,.3)}
+html.light .st-form textarea,html.light .st-form input{color:#0F172A}
+html.light .st-form textarea::placeholder{color:#94A3B8}
+</style>
 <style>html.ap-boot .ap{display:grid;animation:none}html.ap-boot{overflow:hidden}.ap.noanim{animation:none!important}</style>
 </head>
 <body>
@@ -1327,6 +1496,11 @@ Authorization: Bearer sk_suhayl_••••
     <div class="acc-plan" id="accPlan"></div>
     <div class="acc-sec"><p class="acc-t">الباقات</p><div class="acc-plans" id="accPlans"></div></div>
     <div class="acc-sec"><p class="acc-t">اشترِ نقاط</p><div class="acc-tops" id="accTops"></div><small class="acc-n">الصورة الاحترافية 5 نقاط، والمقطع من 8 إلى 35 نقطة حسب الجودة.</small></div>
+    <div class="acc-sec"><p class="acc-t">مظهر المنصة</p><div class="acc-theme" id="accTheme" role="radiogroup" aria-label="مظهر المنصة">
+      <button type="button" data-theme="dark" role="radio"><i class="tp dk"></i>🌙 داكن</button>
+      <button type="button" data-theme="light" role="radio"><i class="tp lt"></i>☀️ فاتح</button>
+      <button type="button" data-theme="auto" role="radio"><i class="tp au"></i>🖥️ تلقائي</button>
+    </div></div>
     <div class="acc-row">
       <a class="acc-btn wa" data-support href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9A11.8 11.8 0 0 0 12.05 0zm0 21.79a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 0 1 9.88 9.89c0 5.45-4.43 9.88-9.89 9.88z"/></svg>الدعم الفني</a>
       <button type="button" class="acc-btn" data-acc-logout><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>تسجيل الخروج</button>
@@ -1468,8 +1642,11 @@ Authorization: Bearer sk_suhayl_••••
               <button type="button" class="vi" role="menuitem" data-pm="image"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span><b>صورة</b><small>ولّد صورة بالذكاء</small></span></button>
               <button type="button" class="vi" role="menuitem" data-pm="video"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></svg><span><b>مقطع</b><small>فيديو قصير بالذكاء</small></span></button>
               <button type="button" class="vi" role="menuitem" data-pm="gallery"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /> <circle cx="13" cy="7" r="1" fill="currentColor" /> <rect x="8" y="2" width="14" height="14" rx="2" /></svg><span><b>من أعمالك</b><small>اختر صورة أو مقطع سويته وعدّله</small></span></button>
+            <button type="button" class="vi" role="menuitem" data-pm="shot" hidden><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 8h3"/><path d="M7 8v3"/><path d="M17 12h-3"/><path d="M17 12V9"/></svg><span><b>لقطة شاشة</b><small>صوّر شاشتك واسأل عنها</small></span></button>
+            <button type="button" class="vi" role="menuitem" data-pm="cam" hidden><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span><b>التقاط صورة</b><small>صوّر بالكاميرا واسأل عنها</small></span></button>
             <button type="button" class="vi" role="menuitem" data-pm="file"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg><span><b>إضافة ملف</b><small>صورة، PDF، Word أو ملف نصي</small></span></button>
             </div>
+            <input type="file" id="apCam" hidden accept="image/*" capture="environment">
             <input type="file" id="apFile" hidden multiple accept="image/*,.pdf,.docx,.txt,.md,.csv,.tsv,.json,.html,.css,.js,.ts,.py,.sql,.xml,.yaml,.yml,.svg,.log,text/*">
           </div>
           <div class="modes" role="radiogroup" aria-label="وضع المساعد">
@@ -2159,6 +2336,24 @@ const PAY = (() => {
   return { open, go, resume, close, celebrate, offer };
 })();
 window.PAY = PAY;
+/* ===== مظهر المنصة (داكن / فاتح / تلقائي) — يطبّق داخل المنصة ===== */
+const THEME = (() => {
+  const H = document.documentElement, mq = matchMedia("(prefers-color-scheme: light)");
+  const pref = () => { try { return localStorage.getItem("ai_theme") || "dark"; } catch (e) { return "dark"; } };
+  const apply = () => {
+    const inApp = H.classList.contains("ap-lock") || H.classList.contains("ap-boot");
+    const p = pref(), want = inApp && (p === "light" || (p === "auto" && mq.matches));
+    if (H.classList.contains("light") !== want) H.classList.toggle("light", want);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", want ? "#F5F7FB" : "#050811");
+    document.querySelectorAll("#accTheme [data-theme]").forEach(b => { const on = b.dataset.theme === p; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+  };
+  const set = p => { try { localStorage.setItem("ai_theme", p); } catch (e) {} apply(); };
+  new MutationObserver(apply).observe(H, { attributes: true, attributeFilter: ["class"] });
+  mq.addEventListener?.("change", apply);
+  document.addEventListener("click", e => { const b = e.target.closest("#accTheme [data-theme]"); if (b) set(b.dataset.theme); });
+  apply();
+  return { set, apply };
+})();
 /* ===== إعدادات الحساب ===== */
 const ACC = (() => {
   const box = document.getElementById("acc"), $a = id => document.getElementById(id);
@@ -3174,6 +3369,8 @@ if (CONFIG.trialEnabled) {
   pMenu.addEventListener("click", e => {
     const b = e.target.closest("[data-pm]"); if (!b) return; pClose();
     if (b.dataset.pm === "file") return fileIn.click();
+    if (b.dataset.pm === "cam") return $("apCam").click();
+    if (b.dataset.pm === "shot") return screenShot();
     if (b.dataset.pm === "gallery") return pkOpen(cMode === "video" ? "video" : "image");
     cMode = b.dataset.pm; if (cMode === "video") cRef = null; else { cVid = null; if (cVis) { cRef = { id: cVis.id, data: cVis.data, base: "" }; cVis = null; } }
     drawChips(); input.focus();
@@ -3204,6 +3401,43 @@ if (CONFIG.trialEnabled) {
     const head = await f.slice(0, 4000).text(); if (/\u0000/.test(head)) return null;
     return f.slice(0, FILE_MAX * 4).text();   // نقرأ أول جزء بس حتى لو الملف ضخم
   };
+  // صورة جاهزة (لقطة شاشة أو كاميرا) → تنضاف للمحادثة عشان يسأل عنها
+  const addImage = async data => {
+    if (!data) { toast("ما قدرنا نجهّز الصورة، جرّب مرة ثانية", "info"); return; }
+    const id = "u" + Date.now().toString(36); await idb.put(id, data);
+    if (cMode === "image" || cRef) { cRef = { id, data, base: "" }; cVis = null; } else cVis = { id, data };
+    drawChips(); input.focus();
+    if (!input.value.trim()) input.placeholder = "اسأل عن الصورة… مثلاً: وش هذا؟ أو حسّن التصميم";
+  };
+  // الأزرار: لقطة الشاشة للكمبيوتر، والكاميرا للجوال
+  const isTouch = matchMedia("(pointer:coarse)").matches;
+  const canShot = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) && !isTouch;
+  pMenu.querySelector('[data-pm="shot"]').hidden = !canShot;
+  pMenu.querySelector('[data-pm="cam"]').hidden = !isTouch;
+  const screenShot = async () => {
+    let st = null;
+    try {
+      st = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: "monitor" }, audio: false, preferCurrentTab: false, selfBrowserSurface: "exclude" });
+      const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.srcObject = st;
+      await v.play(); await new Promise(r => setTimeout(r, 350));
+      const c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight;
+      c.getContext("2d").drawImage(v, 0, 0);
+      st.getTracks().forEach(t => t.stop()); st = null;
+      cLoading++; drawChips();
+      const data = await shrink(c.toDataURL("image/png"), 1600);
+      cLoading--; await addImage(data);
+      toast("تمت لقطة الشاشة 📸 اكتب سؤالك عنها", "info");
+    } catch (er) {
+      if (st) st.getTracks().forEach(t => t.stop());
+      if (er && er.name !== "NotAllowedError" && er.name !== "AbortError") toast("ما قدرنا نصوّر الشاشة في هذا المتصفح", "info");
+    }
+  };
+  $("apCam").addEventListener("change", async e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    cLoading++; drawChips();
+    const url = URL.createObjectURL(f); const data = await shrink(url, 1280); URL.revokeObjectURL(url);
+    cLoading--; await addImage(data);
+  });
   fileIn.addEventListener("change", async () => {
     const list = [...fileIn.files]; fileIn.value = ""; if (!list.length) return;
     cLoading++; drawChips();
