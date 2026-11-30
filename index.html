@@ -109,6 +109,43 @@ input{flex:1;width:100%}
 .relink:hover{color:var(--sky)}.form.done .ok{display:block}
 .pmo{position:fixed;inset:0;z-index:130;display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto;background:rgba(2,4,10,.82);backdrop-filter:blur(8px)}
 .pmo[hidden]{display:none}
+.sgn{position:fixed;inset:0;z-index:140;display:grid;grid-template-columns:minmax(360px,44%) 1fr;background:#060A16}
+.sgn[hidden]{display:none}
+.sgn-form{position:relative;display:flex;flex-direction:column;padding:28px 40px;background:#0B1120;overflow:auto}
+.sgn-x{position:absolute;top:18px;inset-inline-end:18px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);display:grid;place-items:center;cursor:pointer}.sgn-x svg{width:18px;height:18px}
+.sgn-brand{display:flex;align-items:center;gap:10px}.sgn-brand svg{width:40px;height:40px}.sgn-brand b{font:700 20px Alexandria,sans-serif}
+.sgn-in{margin:auto 0;width:100%;max-width:400px;align-self:center;text-align:center}
+.sgn-in h2{margin:0 0 10px;font:800 clamp(24px,2.4vw,32px)/1.4 Alexandria,sans-serif}
+.sgn-in h2 span{position:relative;color:#7DD3FC;white-space:nowrap}
+.sgn-in h2 span::after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 6 Q50 0 100 4 T198 3' stroke='%2338BDF8' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.sgn-in>p{margin:14px 0 20px;color:var(--mute);font-size:15px}
+.sgn-g{width:100%;height:54px;display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:16px;border:0;background:#fff;color:#1f2937;font:700 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;box-shadow:0 14px 34px -14px rgba(56,189,248,.55);transition:transform .2s,box-shadow .2s}
+.sgn-g:hover{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(56,189,248,.75)}.sgn-g svg{width:22px;height:22px}
+.sgn-g:disabled{opacity:.6;cursor:wait}
+.sgn-s1{display:grid;gap:8px;text-align:start}
+.sgn-s1 label{font-size:13.5px;color:#C7D7F5;font-weight:600;margin-top:6px}
+.sgn-s1 input,.sgn-s1 select{height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:500 15px "IBM Plex Sans Arabic",sans-serif;padding:0 14px;outline:none;transition:border-color .2s}
+.sgn-s1 input:focus,.sgn-s1 select:focus{border-color:rgba(56,189,248,.7);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+.sgn-ph{display:grid;grid-template-columns:auto 1fr;gap:8px}.sgn-ph select{padding:0 10px;direction:ltr}.sgn-ph input{direction:ltr;text-align:right}
+.sgn-err{min-height:18px;color:#FCA5A5;font-size:13px}
+.sgn-next{height:52px;border:0;border-radius:16px;background:linear-gradient(135deg,#38BDF8,#2DD4BF);color:#04101f;font:800 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;transition:transform .2s}.sgn-next:hover{transform:translateY(-2px)}
+.sgn-have{margin:8px 0 0;text-align:center;color:var(--mute);font-size:13.5px}.sgn-have button,.sgn-back{border:0;background:none;color:#7DD3FC;font:600 13.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;padding:0}
+.sgn-s2{animation:sgnIn .35s ease both}@keyframes sgnIn{from{opacity:0;transform:translateY(10px)}}
+.sgn-hi{margin:0 0 6px;font:700 18px Alexandria,sans-serif}.sgn-hint{margin:0 0 18px;color:var(--mute);font-size:14px}
+.sgn-back{display:block;margin:14px auto 0}
+.sgn-pts{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px;text-align:start;color:#C7D7F5;font-size:14px}
+.sgn-terms{display:block;margin-top:26px;color:#5C6B8A;font-size:12px;line-height:1.7}
+.sgn-art{position:relative;overflow:hidden;background:radial-gradient(600px 420px at 30% 20%,rgba(56,189,248,.35),transparent 60%),radial-gradient(520px 380px at 80% 90%,rgba(45,212,191,.28),transparent 60%),linear-gradient(135deg,#1E3A8A,#1D4ED8 45%,#0E7490)}
+.sgn-wave{position:absolute;inset:18% 6% auto;height:46%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 3px,transparent 3px 14px);-webkit-mask:radial-gradient(ellipse at center,#000 30%,transparent 70%);mask:radial-gradient(ellipse at center,#000 30%,transparent 70%);animation:sgnW 3s ease-in-out infinite alternate}
+@keyframes sgnW{to{transform:scaleY(.6)}}
+.sgn-bub{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:999px;background:rgba(15,23,42,.88);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 40px -18px rgba(0,0,0,.6);color:#fff;animation:sgnF 5s ease-in-out infinite}
+.sgn-bub i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;font-style:normal;font-size:18px}
+.sgn-bub small{display:block;color:#93C5FD;font-size:11.5px}.sgn-bub b{font-size:15px}
+.b1{top:14%;right:14%}.b2{top:31%;left:10%;animation-delay:-1.2s}.b3{top:47%;right:24%;animation-delay:-2.4s}.b4{top:62%;left:18%;animation-delay:-3.6s}
+@keyframes sgnF{50%{transform:translateY(-10px)}}
+.sgn-cap{position:absolute;inset:auto 8% 9% 8%;color:#fff}.sgn-cap h3{margin:0 0 8px;font:800 clamp(26px,2.8vw,40px) Alexandria,sans-serif}.sgn-cap h3 span{color:#A5F3FC}.sgn-cap p{margin:0;color:#DBEAFE;font-size:16px;max-width:460px}
+@media (max-width:860px){.sgn{grid-template-columns:1fr}.sgn-art{display:none}.sgn-form{padding:22px}}
+@media (prefers-reduced-motion:reduce){.sgn-bub,.sgn-wave{animation:none}}
 .acc{z-index:131}.acc .pmo-box{max-width:460px;padding:22px}
 .acc-h{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding-inline-end:40px}
 .acc-av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#1D4ED8,#2DD4BF);font:700 22px Alexandria,sans-serif;color:#fff;overflow:hidden}.acc-av img{width:100%;height:100%;object-fit:cover}
@@ -759,7 +796,7 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .mframe img{cursor:zoom-in}
 .mnote{display:block;margin-top:2px;font-size:11.5px;color:#FBBF24}
 .wa-fab{position:fixed;bottom:18px;left:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 14px;border-radius:999px;background:#25D366;color:#fff;font:700 14px "IBM Plex Sans Arabic",sans-serif;text-decoration:none;box-shadow:0 12px 30px -8px rgba(37,211,102,.55)}.wa-fab svg{width:22px;height:22px}
-html.ap-lock .wa-fab,html.ap-boot .wa-fab{display:none}
+html.sgn-lock,html.sgn-lock body{overflow:hidden}html.sgn-lock .wa-fab,html.ap-lock .wa-fab,html.ap-boot .wa-fab{display:none}
 @media (max-width:600px){.wa-fab span{display:none}.wa-fab{width:52px;height:52px;padding:0;justify-content:center}}
 .ft-wa{display:inline-flex;align-items:center;gap:6px;color:#25D366;text-decoration:none;font-weight:600}.ft-wa svg{width:16px;height:16px}
 .ap-wa{text-decoration:none}.ap-wa svg{width:18px;height:18px;color:#25D366;flex:none}
@@ -1223,6 +1260,41 @@ Authorization: Bearer sk_suhayl_••••
 </div></section>
 
 <!-- ===== الدفع ===== -->
+<div class="sgn" id="sgn" hidden role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
+  <div class="sgn-form">
+    <button type="button" class="sgn-x" data-sgn-close aria-label="إغلاق"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
+    <div class="sgn-brand"><svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><use href="#logo"/></svg><b>SuhaylAI</b></div>
+    <div class="sgn-in">
+      <h2>سجّل الآن <span>واحصل على يوم مجاني</span></h2>
+      <p>يوم كامل من الباقة الاحترافية — بدون بطاقة وبدون دفع.</p>
+      <form class="sgn-s1" id="sgnS1" novalidate>
+        <label for="sgnName">اسمك</label>
+        <input id="sgnName" type="text" autocomplete="given-name" placeholder="مثال: محمد" maxlength="40">
+        <label for="sgnPhone">رقم واتساب</label>
+        <div class="sgn-ph"><select id="sgnCc" aria-label="رمز الدولة"><option value="966">🇸🇦 +966</option><option value="967">🇾🇪 +967</option></select><input id="sgnPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="5XX XXX XXX"></div>
+        <small class="sgn-err" id="sgnErr"></small>
+        <button type="submit" class="sgn-next">متابعة</button>
+        <p class="sgn-have">عندك حساب؟ <button type="button" data-sgn-direct>ادخل بحساب Google</button></p>
+      </form>
+      <div class="sgn-s2" id="sgnS2" hidden>
+        <p class="sgn-hi" id="sgnHi"></p>
+        <p class="sgn-hint">آخر خطوة: أكّد حسابك بجوجل وتنفتح لك المنصة على طول 🚀</p>
+        <button type="button" class="sgn-g" data-sgn-google><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>المتابعة بحساب Google</button>
+        <button type="button" class="sgn-back" data-sgn-back>→ تعديل الاسم أو الرقم</button>
+      </div>
+      <ul class="sgn-pts"><li>✓ ما نشوف كلمة مرورك ولا ننشر شي باسمك</li><li>✓ رقمك للتواصل وتفعيل الباقات بس</li><li>✓ الدفع محلي بالريال لما تقرر تشترك</li></ul>
+      <small class="sgn-terms">بتسجيلك توافق على شروط الاستخدام وسياسة الخصوصية في منصة سُهيل.</small>
+    </div>
+  </div>
+  <div class="sgn-art" aria-hidden="true">
+    <div class="sgn-wave"></div>
+    <div class="sgn-bub b1"><i>🎨</i><div><small>صورة</small><b>صمّم صورة لعطري على رخام</b></div></div>
+    <div class="sgn-bub b2"><i>🌐</i><div><small>موقع</small><b>سوّ لي موقع لمحل القهوة</b></div></div>
+    <div class="sgn-bub b3"><i>🎬</i><div><small>مقطع</small><b>مقطع إعلان لمتجري</b></div></div>
+    <div class="sgn-bub b4"><i>💬</i><div><small>كتابة</small><b>اكتب رد لطيف لعميل زعلان</b></div></div>
+    <div class="sgn-cap"><h3>ذكاء اصطناعي <span>يفهمك بالعربي.</span></h3><p>محادثة، مواقع، صور، ومقاطع… كلها بجملة وحدة في مكان واحد.</p></div>
+  </div>
+</div>
 <div class="pmo acc" id="acc" hidden role="dialog" aria-modal="true" aria-label="إعدادات الحساب">
   <div class="pmo-box">
     <button type="button" class="pmo-x" data-acc-close aria-label="إغلاق"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
@@ -1834,6 +1906,44 @@ const AUTH = (() => {
   };
 })();
 window.AUTH = AUTH;
+/* ===== صفحة التسجيل (تطلع قبل الدخول بجوجل) ===== */
+document.addEventListener("click", e => { const n = e.target.closest("a.navcta"); if (n && !AUTH.signedIn()) { e.preventDefault(); AUTH.login(); } });
+(() => {
+  const box = document.getElementById("sgn"); if (!box) return;
+  const $s = id => document.getElementById(id);
+  const loginNow = AUTH.login.bind(AUTH);
+  AUTH.loginNow = loginNow;
+  const step = n => { $s("sgnS1").hidden = n !== 1; $s("sgnS2").hidden = n !== 2; };
+  AUTH.login = () => {
+    // سجّل قبل؟ (عنده رقم محفوظ) نوديه لخطوة جوجل على طول
+    let pend = null; try { pend = JSON.parse(localStorage.getItem("sh_pending") || "null"); } catch (e) {}
+    if (pend && pend.phone) { $s("sgnHi").textContent = `أهلاً ${pend.name || ""} 👋`; step(2); } else step(1);
+    box.hidden = false; document.documentElement.classList.add("sgn-lock");
+    setTimeout(() => (box.querySelector(pend ? "[data-sgn-google]" : "#sgnName"))?.focus({ preventScroll: true }), 60);
+  };
+  const close = () => { box.hidden = true; document.documentElement.classList.remove("sgn-lock"); };
+  $s("sgnS1").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $s("sgnName").value.trim(), cc = $s("sgnCc").value;
+    let dg = toAscii($s("sgnPhone").value); if (dg.startsWith(cc)) dg = dg.slice(cc.length); dg = dg.replace(/^0+/, "");
+    if (name.length < 2) { $s("sgnErr").textContent = "اكتب اسمك"; $s("sgnName").focus(); return; }
+    if (!rules[cc].re.test(dg)) { $s("sgnErr").textContent = "تأكد من الرقم: " + rules[cc].hint; $s("sgnPhone").focus(); return; }
+    $s("sgnErr").textContent = "";
+    try { localStorage.setItem("sh_pending", JSON.stringify({ name, phone: "+" + cc + " " + dg })); } catch (er) {}
+    $s("sgnHi").textContent = `أهلاً ${name} 👋`; step(2);
+    setTimeout(() => box.querySelector("[data-sgn-google]")?.focus({ preventScroll: true }), 60);
+  });
+  $s("sgnCc").addEventListener("change", () => { $s("sgnPhone").placeholder = rules[$s("sgnCc").value].ph; });
+  ["sgnName", "sgnPhone"].forEach(id => $s(id).addEventListener("input", () => { $s("sgnErr").textContent = ""; }));
+  box.addEventListener("click", e => {
+    if (e.target.closest("[data-sgn-close]")) return close();
+    if (e.target.closest("[data-sgn-back]")) { step(1); return; }
+    if (e.target.closest("[data-sgn-direct]")) { try { localStorage.removeItem("sh_pending"); } catch (er) {} return loginNow(); }
+    const g = e.target.closest("[data-sgn-google]"); if (g) { g.disabled = true; loginNow(); }
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) { e.stopImmediatePropagation(); close(); } }, true);
+})();
+
 if (!CONFIG.voicesOn) document.documentElement.classList.add("no-voice");
 if (!CONFIG.showModels) document.documentElement.classList.add("no-models");
 
@@ -2104,7 +2214,7 @@ const logoutAll = async () => {
 window.__logout = logoutAll;
 document.addEventListener("click", e => {
   if (e.target.closest("[data-reset]")) return logoutAll();
-  const g = e.target.closest("[data-google]"); if (g) { g.disabled = true; AUTH.login(); }
+  const g = e.target.closest("[data-google]"); if (g) { AUTH.login(); }  // تفتح صفحة التسجيل
 });
 // الحالة عند فتح الصفحة: نتأكد من الحساب ونجيب الرقم المربوط
 (async () => {
@@ -2128,6 +2238,22 @@ document.addEventListener("click", e => {
     if ((justIn || back === "app") && window.__openApp) window.__openApp();
   } else {
     try { localStorage.removeItem("ai_early_signup"); } catch (e) {}
+    // سجّل اسمه ورقمه قبل جوجل؟ نحفظ الرقم تلقائياً
+    let pend = null; try { pend = JSON.parse(localStorage.getItem("sh_pending") || "null"); } catch (e) {}
+    if (pend && pend.phone) {
+      let res = "net";
+      try { const r = await AUTH.api("/rest/v1/rpc/set_my_phone", { method: "POST", body: JSON.stringify({ p_phone: pend.phone }) }); res = r.ok ? await r.json() : (r.status === 401 ? "auth" : "net"); } catch (e) {}
+      if (res === "ok") {
+        try { localStorage.removeItem("sh_pending"); localStorage.setItem("ai_early_signup", JSON.stringify({ phone: pend.phone })); } catch (e) {}
+        saved = { phone: pend.phone }; markDone(pend.phone);
+        window.__refreshProfile && window.__refreshProfile();
+        if (PAY.resume()) return;
+        if (window.__openApp) setTimeout(() => window.__openApp(), 500);
+        return;
+      }
+      try { localStorage.removeItem("sh_pending"); } catch (e) {}
+      setTimeout(() => { const e1 = document.querySelector("#join .err"); if (e1) e1.textContent = PHONE_ERR[res] || "ما قدرنا نحفظ رقمك، اكتبه مرة ثانية."; }, 400);
+    }
     askPhone();
     if (justIn) setTimeout(() => { document.getElementById("join").scrollIntoView({ behavior: "smooth", block: "center" }); document.getElementById("phone1")?.focus({ preventScroll: true }); }, 300);
   }
