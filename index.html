@@ -2119,7 +2119,8 @@ if (CONFIG.trialEnabled) {
   /* ---------- تنسيق الرد (Markdown بسيط وآمن) ---------- */
   const inline = s => esc(s)
     .replace(/`([^`\n]+)`/g, '<code class="ic">$1</code>')
-    .replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+    .replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>")
+    .replace(/(^|[^*\w])\*(?=\S)([^*\n]+?)\*(?![*\w])/g, "$1<b>$2</b>");
   const blocks = text => {
     const lines = text.split("\n"); let html = "", list = null, para = [];
     const flushP = () => { if (para.length) { html += `<p>${para.map(inline).join("<br>")}</p>`; para = []; } };
@@ -2472,12 +2473,31 @@ if (CONFIG.trialEnabled) {
     busy = true; updateSend();
     const d = aiShell(); toBottom();
     try {
-      const r = await fetch(URL_, { method: "POST", headers: HDR, body: JSON.stringify({ phone, mode, messages: history.slice(-10), knowledge: fullKnow() || undefined, image: pendingImg || undefined }) });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok && j.reply) {
+      const r = await fetch(URL_, { method: "POST", headers: HDR, body: JSON.stringify({ phone, mode, stream: true, messages: history.slice(-10), knowledge: fullKnow() || undefined, image: pendingImg || undefined }) });
+      let j, streamed = false;
+      if (r.ok && /ndjson/.test(r.headers.get("content-type") || "") && r.body) {
+        // الرد يطلع وهو يُكتب
+        const md = d.querySelector(".md"), rd = r.body.getReader(), dec = new TextDecoder();
+        let buf = "", txt = "", end = null, raf = 0;
+        const paint = () => { raf = 0; d.classList.remove("busy"); md.classList.add("caret"); md.innerHTML = render(txt.replace(/```ask[\s\S]*$/i, "")); if (atBottom()) toBottom(false); };
+        for (;;) {
+          const { value, done } = await rd.read(); if (done) break;
+          buf += dec.decode(value, { stream: true }); let i;
+          while ((i = buf.indexOf("\n")) > -1) {
+            const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!line) continue;
+            let o; try { o = JSON.parse(line); } catch (e) { continue; }
+            if (o.d) { txt += o.d; if (!raf) raf = requestAnimationFrame(paint); }
+            else end = o;
+          }
+        }
+        if (raf) cancelAnimationFrame(raf); md.classList.remove("caret");
+        j = end && end.done && txt ? { ...end, reply: txt } : (end || {});
+        if (j.reply) { md.innerHTML = render(j.reply); streamed = true; }
+      } else j = await r.json().catch(() => ({}));
+      if (j.reply) {
         if (j.limit) LIMIT = j.limit; pendingImg = null;
         history.push({ role: "assistant", content: j.reply }); save();
-        await typeOut(d, j.reply); actions(d, j.reply, history.length - 1); setLeft(j.remaining);
+        if (!streamed) await typeOut(d, j.reply); actions(d, j.reply, history.length - 1); setLeft(j.remaining);
         const pg = d.querySelector(".pcard [data-preview]"); if (pg && !j.cut && !vmOn) setTimeout(() => pg.click(), 250);
         if (viaVoice) { viaVoice = false; if (!vmReply(j.reply)) speak(j.reply, d.querySelector('[data-act="speak"]')); }
         if (j.cut && remaining > 0) { const c = document.createElement("button"); c.type = "button"; c.className = "cont"; c.dataset.cont = ""; c.textContent = "الرد انقطع — كمّل ↩"; d.querySelector(".body").appendChild(c); }
