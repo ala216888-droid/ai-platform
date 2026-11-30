@@ -996,6 +996,9 @@ html.ap-lock body>nav,html.ap-lock body>header,html.ap-lock body>section,html.ap
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 
 @media (pointer:coarse){.ap-top{backdrop-filter:none!important;background:rgba(5,9,19,.92)!important}html.light .ap-top{background:rgba(255,255,255,.95)!important}}
+
+@media (min-width:861px){.ap:not(.collapsed) .ap-cur .av{display:none}}
+html.light .pk-x{color:#0F172A;background:rgba(15,23,42,.06);border-color:rgba(15,23,42,.14)}
 </style>
 <script>/* افتح المنصة مباشرة عند تحديث الصفحة بدون ما تبان الصفحة الرئيسية */
 try {
@@ -1606,7 +1609,7 @@ Authorization: Bearer sk_suhayl_••••
   <div class="ap-shade" id="apShade"></div>
 
   <main class="ap-main">
-    <div class="ap-bg" aria-hidden="true"><canvas id="apStars"></canvas><i class="au a1"></i><i class="au a2"></i><i class="au a3"></i><i class="ap-grid"></i></div>
+    <div class="ap-bg" aria-hidden="true"><i class="au a1"></i><i class="au a2"></i><i class="au a3"></i><i class="ap-grid"></i></div>
     <header class="ap-top">
       <button class="ap-ico ap-menu" type="button" id="apMenu" aria-label="القائمة"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
       <div class="ap-cur"><span class="av"><svg viewBox="0 0 80 80" fill="none"><use href="#logo"/></svg></span>SuhaylAI<small id="apTier">مجاني</small></div>
