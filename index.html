@@ -846,12 +846,14 @@ html.sgn-lock,html.sgn-lock body{overflow:hidden}html.sgn-lock .wa-fab,html.ap-l
 /* خلفية الواجهة المتحركة: شفق ناعم + نجوم سُهيل */
 .ap-main{isolation:isolate;background:#050913}
 .ap-main>.ap-top,.ap-main>.ap-scroll,.ap-main>.studio,.ap-main>.ap-comp{position:relative;z-index:1}.ap-main>.ap-down{z-index:2}
+/* أداء: لما المنصة مفتوحة نخفي الصفحة الرئيسية كاملة عشان توقف حركاتها (تخفف على المعالج والمروحة) */
+html.ap-lock body>nav,html.ap-lock body>header,html.ap-lock body>section,html.ap-lock body>footer,html.ap-lock .wa-fab,html.ap-lock .fx-glow,html.ap-lock .fx-ring,html.ap-lock .fx-spark{display:none!important}
 .ap-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .ap-bg canvas{position:absolute;inset:0;width:100%;height:100%}
-.ap-bg .au{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen;will-change:transform}
-.ap-bg .a1{width:62vmax;height:42vmax;left:-14vmax;top:-22vmax;background:radial-gradient(closest-side,rgba(29,78,216,.75),transparent);animation:au1 26s ease-in-out infinite alternate}
-.ap-bg .a2{width:48vmax;height:36vmax;right:-16vmax;top:8vmax;background:radial-gradient(closest-side,rgba(14,165,233,.5),transparent);animation:au2 32s ease-in-out infinite alternate}
-.ap-bg .a3{width:50vmax;height:30vmax;left:10vmax;bottom:-20vmax;background:radial-gradient(closest-side,rgba(124,58,237,.42),transparent);animation:au3 38s ease-in-out infinite alternate}
+.ap-bg .au{position:absolute;border-radius:50%;opacity:.5}
+.ap-bg .a1{width:62vmax;height:42vmax;left:-14vmax;top:-22vmax;background:radial-gradient(closest-side,rgba(29,78,216,.75),transparent)}
+.ap-bg .a2{width:48vmax;height:36vmax;right:-16vmax;top:8vmax;background:radial-gradient(closest-side,rgba(14,165,233,.5),transparent)}
+.ap-bg .a3{width:50vmax;height:30vmax;left:10vmax;bottom:-20vmax;background:radial-gradient(closest-side,rgba(124,58,237,.42),transparent)}
 .ap-bg .ap-grid{position:absolute;inset:-1px;opacity:.35;background-image:linear-gradient(rgba(148,180,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,180,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 20%,transparent 75%)}
 @keyframes au1{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(8vmax,6vmax) rotate(12deg) scale(1.15)}100%{transform:translate(18vmax,2vmax) rotate(-6deg) scale(.95)}}
 @keyframes au2{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-10vmax,8vmax) scale(1.2)}100%{transform:translate(-4vmax,16vmax) scale(.9)}}
@@ -992,6 +994,8 @@ html.sgn-lock,html.sgn-lock body{overflow:hidden}html.sgn-lock .wa-fab,html.ap-l
 @media(max-width:960px){.hero .wrap,.pay,.name-box{grid-template-columns:1fr}.hero{min-height:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.orbit{order:-1;max-width:420px}.ghost{order:-1}}
 @media(max-width:600px){.grid,.steps,.methods,.two{grid-template-columns:1fr}.lead{font-size:16.5px}.form{padding:20px}.brand small{display:none}.navcta{padding:0 12px;font-size:13px}select{width:108px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+@media (pointer:coarse){.ap-top{backdrop-filter:none!important;background:rgba(5,9,19,.92)!important}html.light .ap-top{background:rgba(255,255,255,.95)!important}}
 </style>
 <script>/* افتح المنصة مباشرة عند تحديث الصفحة بدون ما تبان الصفحة الرئيسية */
 try {
@@ -1012,7 +1016,7 @@ try {
   }
 } catch (e) {}
 </script>
-<style id="lightCss">html.light{color-scheme:light;--bg:#F5F7FB;--bg2:#FFFFFF;--glass:rgba(15,23,42,.035);--glass2:rgba(15,23,42,.06);--line:rgba(15,23,42,.11);--ink:#0F172A;--mute:#5B6B86}
+<style id="lightCss">html.light{color-scheme:light;--bg:#F5F7FB;--bg2:#FFFFFF;--glass:rgba(15,23,42,.035);--glass2:rgba(15,23,42,.06);--line:rgba(15,23,42,.11);--ink:#0F172A;--mute:#4A5872}
 html.light /* nav */
 nav{background:rgba(255,255,255,.6)}
 html.light .btn{box-shadow:0 10px 30px -8px rgba(56,189,248,.55),inset 0 1px 0 rgba(15,23,42,0.780)}
@@ -1150,6 +1154,8 @@ html.light .opt.on{color:#0F172A}
 html.light .ask-q input{background:rgba(255,255,255,.6)}
 html.light .ask-skip{color:#1E293B}
 html.light .toast{background:#FFFFFF;box-shadow:0 20px 40px -10px rgba(15,23,42,.12)}
+@media (pointer:coarse){html.light .ap-top{background:rgba(255,255,255,.92)!important}}
+@media (pointer:coarse){html.light html.light .ap-top{background:rgba(15,23,42,1.000)!important}}
 /* تعديلات يدوية للوضع الفاتح */
 html.light .ap-bg{opacity:.16}
 html.light .ap-bg .ap-grid{display:none}
@@ -1172,6 +1178,24 @@ html.light .qmini small{color:#B45309}
 html.light .st-form{background:#FFFFFF;border-color:rgba(37,99,235,.2);box-shadow:0 14px 40px -24px rgba(15,23,42,.3)}
 html.light .st-form textarea,html.light .st-form input{color:#0F172A}
 html.light .st-form textarea::placeholder{color:#94A3B8}
+/* وضوح النصوص في الوضع الفاتح */
+html.light .pmo code{color:#92400E;background:#FEF3C7;border-color:#FCD34D}
+html.light .pay-lg a,html.light .sgn-terms a,html.light .acc-sec a{color:#0369A1}
+html.light em,html.light .ap-cn em{color:#0B5F59;background:rgba(15,118,110,.1)}
+html.light #apTier{color:#0F766E}
+html.light #apQN,html.light .ap-quota small{color:#334155}
+html.light .ratio button.on,html.light .rmini button.on{background:#2563EB;color:#fff}
+html.light .ratio button.on *,html.light .rmini button.on span{color:#fff}
+html.light .rmini button.on small{color:#FFF7C2}
+html.light .qmini small{color:#B45309}
+html.light .mdb.on{background:#2563EB;color:#fff}
+html.light .mdb.on *{color:#fff}
+html.light .st-go,html.light .st-go *{color:#fff}
+html.light .acc-btn.wa{color:#15803D}
+html.light .acc-danger summary{color:#B91C1C}
+html.light .acc-danger{background:#FEF2F2;border-color:#FECACA}
+html.light .code-h span{color:#94A3B8}
+html.light .ap-foot,html.light .ap-hint{color:#475569}
 </style>
 <style>html.ap-boot .ap{display:grid;animation:none}html.ap-boot{overflow:hidden}.ap.noanim{animation:none!important}</style>
 </head>
@@ -1757,7 +1781,7 @@ Authorization: Bearer sk_suhayl_••••
   <div class="vm-center">
     <div class="vm-orb" id="vmOrb">
       <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
-      <div class="vm-logo"><svg viewBox="0 0 80 80" fill="none"><use href="#logo"/></svg></div>
+      <div class="vm-logo"><svg viewBox="0 0 80 80" fill="none"><use href="#logoA"/></svg></div>
     </div>
     <p class="vm-status" id="vmStatus">اضغط المايك وتكلّم</p>
     <p class="vm-cap" id="vmCap"></p>
@@ -1790,10 +1814,19 @@ Authorization: Bearer sk_suhayl_••••
   <style>
     .trace{stroke-dasharray:45 140;animation:tracePath 3.5s linear infinite}
     .pulse{transform-origin:40px 40px;animation:pulseCore 3.2s ease-in-out infinite}
+    #logoA .trace,#logoA .pulse,html.ap-lock .trace,html.ap-lock .pulse{animation-play-state:paused}
+    html:has(#vm:not([hidden])) #logoA .trace,html:has(#vm:not([hidden])) #logoA .pulse{animation-play-state:running}
     @keyframes tracePath{0%{stroke-dashoffset:185}100%{stroke-dashoffset:0}}
     @keyframes pulseCore{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.12);opacity:1}}
   </style>
   <g id="logo">
+    <rect x="6" y="6" width="68" height="68" rx="20" fill="url(#yemenBgGrad)"/>
+    <rect x="6.75" y="6.75" width="66.5" height="66.5" rx="19.25" stroke="#38BDF8" stroke-opacity=".25" stroke-width="1.5"/>
+    <path d="M40 15L46.5 33.5L65 40L46.5 46.5L40 65L33.5 46.5L15 40L33.5 33.5L40 15Z" stroke="#38BDF8" stroke-opacity=".35" stroke-width="2" stroke-linejoin="round" fill="#38BDF8" fill-opacity=".06"/>
+    <path d="M40 15L46.5 33.5L65 40L46.5 46.5L40 65L33.5 46.5L15 40L33.5 33.5L40 15Z" stroke="url(#starStrokeGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)"/>
+    <circle cx="40" cy="40" r="5.5" fill="#FFFFFF" filter="url(#softGlow)"/>
+  </g>
+  <g id="logoA">
     <rect x="6" y="6" width="68" height="68" rx="20" fill="url(#yemenBgGrad)"/>
     <rect x="6.75" y="6.75" width="66.5" height="66.5" rx="19.25" stroke="#38BDF8" stroke-opacity=".25" stroke-width="1.5"/>
     <path d="M40 15L46.5 33.5L65 40L46.5 46.5L40 65L33.5 46.5L15 40L33.5 33.5L40 15Z" stroke="#38BDF8" stroke-opacity=".35" stroke-width="2" stroke-linejoin="round" fill="#38BDF8" fill-opacity=".06"/>
@@ -1821,14 +1854,17 @@ Authorization: Bearer sk_suhayl_••••
   const glow = document.createElement("div"), ring = document.createElement("div");
   glow.className = "fx-glow"; ring.className = "fx-ring"; document.body.append(glow, ring);
   let x = innerWidth / 2, y = innerHeight / 2, gx = x, gy = y, rx = x, ry = y, last = 0, lx = x, ly = y;
+  // الحركة تشتغل بس لما الماوس يتحرك، وتوقف لما يوقف (بدل ما تشتغل طول الوقت)
+  let fxRaf = 0;
   const tick = () => {
     gx += (x - gx) * .08; gy += (y - gy) * .08; rx += (x - rx) * .35; ry += (y - ry) * .35;
     glow.style.transform = `translate(${gx}px,${gy}px)`; ring.style.transform = `translate(${rx}px,${ry}px)`;
-    requestAnimationFrame(tick);
+    fxRaf = Math.abs(x - gx) + Math.abs(y - gy) > .5 ? requestAnimationFrame(tick) : 0;
   };
   tick();
   addEventListener("pointermove", e => {
     x = e.clientX; y = e.clientY; document.documentElement.classList.add("fx-on");
+    if (!fxRaf && !document.documentElement.classList.contains("ap-lock")) fxRaf = requestAnimationFrame(tick);
     ring.classList.toggle("hot", !!e.target.closest("a,button,input,select,textarea,label,[data-open-app]"));
     const c = e.target.closest(".card,.rt-card,.form");
     if (c) { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (x - r.left) + "px"); c.style.setProperty("--my", (y - r.top) + "px"); }
@@ -2058,9 +2094,11 @@ const draw = () => {
   }
   ctx.fillStyle = "rgba(186,230,253,.8)";
   for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, 1.4, 0, 7); ctx.fill(); }
-  if (!still) raf = requestAnimationFrame(draw);
+  // لما المنصة مفتوحة (الصفحة الرئيسية مخفية) نوقف الرسم
+  if (!still && !document.documentElement.classList.contains("ap-lock") && !document.hidden) raf = requestAnimationFrame(draw);
 };
-const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); if (typeof pvKey !== "undefined" && (pvKey || pvLoading)) { pvKey = null; pvLoading = null; drawVoices(); } resize(); draw(); });
+new MutationObserver(() => { if (!document.documentElement.classList.contains("ap-lock") && !document.hidden) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); if (document.documentElement.classList.contains("ap-lock") || !cv.clientWidth) return; if (typeof pvKey !== "undefined" && (pvKey || pvLoading)) { pvKey = null; pvLoading = null; drawVoices(); } resize(); draw(); });
 ro.observe(cv);
 document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden) draw(); });
 
@@ -2937,7 +2975,7 @@ if (CONFIG.trialEnabled) {
     thread.querySelectorAll('[data-act="redo"]').forEach((b, i, all) => { b.hidden = i !== all.length - 1; });
   };
   const typeOut = (d, text) => new Promise(res => {
-    const md = d.querySelector(".md"); d.classList.remove("busy");
+    const md = d.querySelector(".md");
     if (still || text.length < 20 || /```ask/i.test(text)) { md.innerHTML = render(text); return res(); }
     const dur = Math.min(1800, 300 + text.length * 6), t0 = performance.now(); md.classList.add("caret");
     const step = now => {
@@ -3040,7 +3078,7 @@ if (CONFIG.trialEnabled) {
         // الرد يطلع وهو يُكتب
         const md = d.querySelector(".md"), rd = r.body.getReader(), dec = new TextDecoder();
         let buf = "", txt = "", end = null, raf = 0;
-        const paint = () => { raf = 0; d.classList.remove("busy"); md.classList.add("caret"); md.innerHTML = render(txt.replace(/```ask[\s\S]*$/i, "")); if (atBottom()) toBottom(false); };
+        const paint = () => { raf = 0; md.classList.add("caret"); md.innerHTML = render(txt.replace(/```ask[\s\S]*$/i, "")); if (atBottom()) toBottom(false); };
         for (;;) {
           const { value, done } = await rd.read(); if (done) break;
           buf += dec.decode(value, { stream: true }); let i;
@@ -3058,7 +3096,7 @@ if (CONFIG.trialEnabled) {
       if (j.reply) {
         if (j.limit) LIMIT = j.limit; pendingImg = null;
         history.push({ role: "assistant", content: j.reply }); save();
-        if (!streamed) await typeOut(d, j.reply); actions(d, j.reply, history.length - 1); setLeft(j.remaining);
+        if (!streamed) await typeOut(d, j.reply); d.classList.remove("busy"); actions(d, j.reply, history.length - 1); setLeft(j.remaining);
         if (viaVoice) { viaVoice = false; if (!vmReply(j.reply)) speak(j.reply, d.querySelector('[data-act="speak"]')); }
         if (j.cut && remaining > 0) { const c = document.createElement("button"); c.type = "button"; c.className = "cont"; c.dataset.cont = ""; c.textContent = "الرد انقطع — كمّل ↩"; d.querySelector(".body").appendChild(c); }
       } else {
@@ -3689,7 +3727,7 @@ if (CONFIG.trialEnabled) {
   });
   ccDraw();
   /* ---------- التفاعل ---------- */
-  const grow = () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 200) + "px"; updateSend(); };
+  let growH = 0; const grow = () => { updateSend(); const h0 = input.offsetHeight; if (input.scrollHeight <= h0 && input.value.length >= growH) { growH = input.value.length; return; } growH = input.value.length; input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 200) + "px"; };
   input.addEventListener("input", grow);
   input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); viaVoice = false; ask(input.value); } });
   form.addEventListener("submit", e => { e.preventDefault(); viaVoice = false; ask(input.value); });
@@ -3815,17 +3853,18 @@ if (CONFIG.trialEnabled) {
   /* ---------- خلفية النجوم المتحركة ---------- */
   (() => {
     const cv = $("apStars"); if (!cv) return;
-    const cx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches, coarse = matchMedia("(pointer: coarse)").matches;
+    const typing = () => coarse && document.activeElement && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName);   // بالجوال: النجوم توقف وقت الكتابة
     let W = 0, H = 0, dpr = 1, stars = [], shoot = null, raf = 0, last = 0;
     const size = () => {
-      const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+      const r = cv.getBoundingClientRect(); dpr = coarse ? 1 : Math.min(2, devicePixelRatio || 1);
       W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(160, W * H / 9000));
+      const n = Math.round(Math.min(90, W * H / 14000));
       stars = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + .25, a: Math.random(), s: Math.random() * .015 + .004, v: Math.random() * .06 + .01, big: Math.random() < .05 }));
     };
     const draw = t => {
       raf = requestAnimationFrame(draw);
-      if (t - last < 33) return; last = t;          // ~30 إطار بالثانية يكفي وأخف على الجوال
+      if (t - last < 80 || !document.hasFocus()) return; last = t;   // ~12 إطار بالثانية، ويوقف لما النافذة مو قدامك (أخف على المعالج والمروحة)
       cx.clearRect(0, 0, W, H);
       for (const s of stars) {
         s.a += s.s; s.y -= s.v; if (s.y < -4) { s.y = H + 4; s.x = Math.random() * W; }
@@ -3844,9 +3883,10 @@ if (CONFIG.trialEnabled) {
       }
       cx.globalAlpha = 1;
     };
-    const run = () => { cancelAnimationFrame(raf); if (!ap.classList.contains("open") || document.hidden) return; size(); if (still) { last = -99; draw(99); cancelAnimationFrame(raf); } else raf = requestAnimationFrame(draw); };
+    const run = () => { cancelAnimationFrame(raf); if (!ap.classList.contains("open") || document.hidden || typing()) return; size(); if (still) { last = -99; draw(99); cancelAnimationFrame(raf); } else raf = requestAnimationFrame(draw); };
     new MutationObserver(run).observe(ap, { attributes: true, attributeFilter: ["class"] });
     document.addEventListener("visibilitychange", run);
+    if (coarse) { document.addEventListener("focusin", run); document.addEventListener("focusout", () => setTimeout(run, 400)); }
     addEventListener("resize", () => { clearTimeout(run.t); run.t = setTimeout(run, 150); });
     run();
   })();
