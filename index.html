@@ -130,6 +130,16 @@ input{flex:1;width:100%}
 .sgn-err{min-height:18px;color:#FCA5A5;font-size:13px}
 .sgn-next{height:52px;border:0;border-radius:16px;background:linear-gradient(135deg,#38BDF8,#2DD4BF);color:#04101f;font:800 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;transition:transform .2s}.sgn-next:hover{transform:translateY(-2px)}
 .sgn-have{margin:8px 0 0;text-align:center;color:var(--mute);font-size:13.5px}.sgn-have button,.sgn-back{border:0;background:none;color:#7DD3FC;font:600 13.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;padding:0}
+.sgn-l{font-size:12.5px!important;margin:4px 0 -2px!important;color:var(--mute)!important;font-weight:500!important}
+.sgn-agree{display:flex;align-items:flex-start;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:start;font-size:13.5px;line-height:1.7;color:#C7D7F5;cursor:pointer;transition:border-color .2s,background .2s}
+.sgn-agree input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:#2DD4BF;cursor:pointer}
+.sgn-agree a{color:#7DD3FC}
+.sgn-agree.need{border-color:rgba(248,113,113,.7);background:rgba(248,113,113,.08);animation:sgnShake .35s}
+@keyframes sgnShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sgn-or{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--mute);font-size:13px}.sgn-or::before,.sgn-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.sgn-s1 input[dir=ltr]{text-align:right}.sgn-s1 input[dir=ltr]:not(:placeholder-shown){text-align:left}
+.sgn-ok{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.35);color:#A7F3D0;font-size:14px;line-height:1.7}
+.sgn-next:disabled{opacity:.6;cursor:wait}
 .sgn-s2{animation:sgnIn .35s ease both}@keyframes sgnIn{from{opacity:0;transform:translateY(10px)}}
 .sgn-hi{margin:0 0 6px;font:700 18px Alexandria,sans-serif}.sgn-hint{margin:0 0 18px;color:var(--mute);font-size:14px}
 .sgn-back{display:block;margin:14px auto 0}
@@ -798,6 +808,9 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .wa-fab{position:fixed;bottom:18px;left:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 14px;border-radius:999px;background:#25D366;color:#fff;font:700 14px "IBM Plex Sans Arabic",sans-serif;text-decoration:none;box-shadow:0 12px 30px -8px rgba(37,211,102,.55)}.wa-fab svg{width:22px;height:22px}
 html.sgn-lock,html.sgn-lock body{overflow:hidden}html.sgn-lock .wa-fab,html.ap-lock .wa-fab,html.ap-boot .wa-fab{display:none}
 @media (max-width:600px){.wa-fab span{display:none}.wa-fab{width:52px;height:52px;padding:0;justify-content:center}}
+.ft-lg{color:var(--mute);text-decoration:none;font-size:14px}.ft-lg:hover{color:var(--ink)}
+.sgn-terms a,.pay-lg a{color:#7DD3FC}
+.pay-lg{display:block;margin-top:10px;color:var(--mute);font-size:12.5px;line-height:1.7;text-align:center}
 .ft-wa{display:inline-flex;align-items:center;gap:6px;color:#25D366;text-decoration:none;font-weight:600}.ft-wa svg{width:16px;height:16px}
 .ap-wa{text-decoration:none}.ap-wa svg{width:18px;height:18px;color:#25D366;flex:none}
 .smp{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
@@ -981,7 +994,7 @@ try {
   var _h = location.hash, _q = new URLSearchParams(_h.slice(1));
   if (_q.get("access_token")) {
     localStorage.setItem("sh_auth", JSON.stringify({ access_token: _q.get("access_token"), refresh_token: _q.get("refresh_token"), expires_at: Math.floor(Date.now() / 1000) + (+_q.get("expires_in") || 3600) }));
-    sessionStorage.setItem("sh_login", "1"); history.replaceState(null, "", location.pathname + location.search);
+    sessionStorage.setItem("sh_login", "1"); if (_q.get("type") === "recovery") sessionStorage.setItem("sh_recovery", "1"); history.replaceState(null, "", location.pathname + location.search);
   } else if (_q.get("error_description") || _q.get("error")) {
     sessionStorage.setItem("sh_login_err", _q.get("error_description") || _q.get("error")); history.replaceState(null, "", location.pathname + location.search);
   }
@@ -1267,23 +1280,34 @@ Authorization: Bearer sk_suhayl_••••
     <div class="sgn-in">
       <h2>سجّل الآن <span>واحصل على يوم مجاني</span></h2>
       <p>يوم كامل من الباقة الاحترافية — بدون بطاقة وبدون دفع.</p>
-      <form class="sgn-s1" id="sgnS1" novalidate>
-        <label for="sgnName">اسمك</label>
-        <input id="sgnName" type="text" autocomplete="given-name" placeholder="مثال: محمد" maxlength="40">
-        <label for="sgnPhone">رقم واتساب</label>
-        <div class="sgn-ph"><select id="sgnCc" aria-label="رمز الدولة"><option value="966">🇸🇦 +966</option><option value="967">🇾🇪 +967</option></select><input id="sgnPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="5XX XXX XXX"></div>
-        <small class="sgn-err" id="sgnErr"></small>
-        <button type="submit" class="sgn-next">متابعة</button>
-        <p class="sgn-have">عندك حساب؟ <button type="button" data-sgn-direct>ادخل بحساب Google</button></p>
+      <label class="sgn-agree" id="sgnAgreeBox"><input type="checkbox" id="sgnAgree"><span>أوافق على <a href="legal.html#terms" target="_blank">شروط الاستخدام</a> و<a href="legal.html#privacy" target="_blank">سياسة الخصوصية</a> و<a href="legal.html#refund" target="_blank">سياسة الاسترجاع</a></span></label>
+      <button type="button" class="sgn-g" data-sgn-google><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>المتابعة بحساب Google</button>
+      <div class="sgn-or"><span>أو</span></div>
+      <form class="sgn-s1" id="sgnUp" novalidate>
+        <input id="upName" type="text" autocomplete="name" placeholder="اسمك" maxlength="40" aria-label="اسمك">
+        <input id="upMail" type="email" autocomplete="email" placeholder="بريدك الإلكتروني" dir="ltr" aria-label="البريد الإلكتروني">
+        <input id="upPass" type="password" autocomplete="new-password" placeholder="كلمة مرور (8 أحرف أو أكثر)" dir="ltr" aria-label="كلمة المرور">
+        <label class="sgn-l" for="sgnPhone">رقم واتساب (للتواصل وتفعيل الباقات)</label>
+        <div class="sgn-ph"><select id="sgnCc" aria-label="رمز الدولة"><option value="966">🇸🇦 +966</option><option value="967">🇾🇪 +967</option></select><input id="sgnPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="5XX XXX XXX" aria-label="رقم واتساب"></div>
+        <small class="sgn-err" id="upErr"></small>
+        <button type="submit" class="sgn-next">إنشاء حساب</button>
+        <p class="sgn-have">عندك حساب؟ <button type="button" data-sgn-mode="in">سجّل دخول</button></p>
       </form>
-      <div class="sgn-s2" id="sgnS2" hidden>
-        <p class="sgn-hi" id="sgnHi"></p>
-        <p class="sgn-hint">آخر خطوة: أكّد حسابك بجوجل وتنفتح لك المنصة على طول 🚀</p>
-        <button type="button" class="sgn-g" data-sgn-google><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>المتابعة بحساب Google</button>
-        <button type="button" class="sgn-back" data-sgn-back>→ تعديل الاسم أو الرقم</button>
-      </div>
-      <ul class="sgn-pts"><li>✓ ما نشوف كلمة مرورك ولا ننشر شي باسمك</li><li>✓ رقمك للتواصل وتفعيل الباقات بس</li><li>✓ الدفع محلي بالريال لما تقرر تشترك</li></ul>
-      <small class="sgn-terms">بتسجيلك توافق على شروط الاستخدام وسياسة الخصوصية في منصة سُهيل.</small>
+      <form class="sgn-s1" id="sgnIn" novalidate hidden>
+        <input id="inMail" type="email" autocomplete="email" placeholder="بريدك الإلكتروني" dir="ltr" aria-label="البريد الإلكتروني">
+        <input id="inPass" type="password" autocomplete="current-password" placeholder="كلمة المرور" dir="ltr" aria-label="كلمة المرور">
+        <small class="sgn-err" id="inErr"></small>
+        <button type="submit" class="sgn-next">تسجيل الدخول</button>
+        <p class="sgn-have"><button type="button" data-sgn-forgot>نسيت كلمة المرور؟</button> · ما عندك حساب؟ <button type="button" data-sgn-mode="up">أنشئ حساب</button></p>
+      </form>
+      <form class="sgn-s1" id="sgnNew" novalidate hidden>
+        <p class="sgn-hint">اكتب كلمة المرور الجديدة</p>
+        <input id="newPass" type="password" autocomplete="new-password" placeholder="كلمة مرور جديدة (8 أحرف أو أكثر)" dir="ltr" aria-label="كلمة المرور الجديدة">
+        <small class="sgn-err" id="newErr"></small>
+        <button type="submit" class="sgn-next">حفظ كلمة المرور</button>
+      </form>
+      <p class="sgn-ok" id="sgnOk" hidden></p>
+      <ul class="sgn-pts"><li>✓ بياناتك محمية، وما ننشر شي باسمك</li><li>✓ رقمك للتواصل وتفعيل الباقات بس</li><li>✓ الدفع محلي بالريال لما تقرر تشترك</li></ul>
     </div>
   </div>
   <div class="sgn-art" aria-hidden="true">
@@ -1328,6 +1352,7 @@ Authorization: Bearer sk_suhayl_••••
       <p class="pmo-step"><i>2</i>ارفع صورة الإيصال</p>
       <label class="pmo-drop" id="payDrop"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg><span id="payDropT">اضغط هنا واختر صورة الإيصال أو ملف PDF</span><input type="file" id="payFile" accept="image/*,application/pdf" hidden></label>
       <button type="button" class="btn" id="paySend">أرسل الطلب</button>
+      <small class="pay-lg">بالدفع توافق على <a href="legal.html#refund" target="_blank">سياسة الاسترجاع</a>: تقدر تطلب استرجاع المبلغ خلال يومين من التفعيل فقط.</small>
       <p class="err" id="payErr" role="alert"></p>
     </div>
     <div class="pmo-trial" id="payTrial" hidden>
@@ -1573,6 +1598,8 @@ Authorization: Bearer sk_suhayl_••••
 <footer><div class="wrap">
   <span class="brand"><svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><use href="#logo"/></svg><span data-brand>SuhaylAI</span></span>
   <a class="ft-wa" data-support href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>الدعم الفني: <bdi>0509749811</bdi></a>
+  <a class="ft-lg" href="legal.html">الشروط والخصوصية</a>
+  <a class="ft-lg" href="legal.html#refund">سياسة الاسترجاع</a>
   <span>© <span id="yr"></span> — جميع الحقوق محفوظة</span>
 </div></footer>
 <a class="wa-fab" data-support href="#" target="_blank" rel="noopener" aria-label="الدعم الفني على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>الدعم الفني</span></a>
@@ -1886,6 +1913,26 @@ const AUTH = (() => {
     signedIn: () => !!s,
     refresh, fresh, api,
     me() { const c = claims() || {}, m = c.user_metadata || {}; return { id: c.sub, email: c.email || "", name: m.full_name || m.name || "", avatar: m.avatar_url || m.picture || "" }; },
+    // إنشاء حساب / دخول بالإيميل وكلمة المرور
+    async signUp(email, password, name) {
+      const r = await fetch(base + "/auth/v1/signup?redirect_to=" + encodeURIComponent(location.origin + location.pathname), { method: "POST", headers: { apikey: key, "Content-Type": "application/json" }, body: JSON.stringify({ email, password, data: { full_name: name, name } }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) return { error: j.error_code || j.msg || j.error_description || "fail" };
+      if (j.access_token) { put({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600) }); return { ok: 1 }; }
+      if (j.identities && !j.identities.length) return { error: "user_already_exists" };
+      return { confirm: 1 };
+    },
+    async signIn(email, password) {
+      const r = await fetch(base + "/auth/v1/token?grant_type=password", { method: "POST", headers: { apikey: key, "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) return { error: j.error_code || j.error_description || j.msg || "fail" };
+      put({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600) }); return { ok: 1 };
+    },
+    async recover(email) {
+      const r = await fetch(base + "/auth/v1/recover?redirect_to=" + encodeURIComponent(location.origin + location.pathname), { method: "POST", headers: { apikey: key, "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
+      return r.ok;
+    },
+    async setPassword(password) { const r = await api("/auth/v1/user", { method: "PUT", body: JSON.stringify({ password }) }); return r.ok; },
     login() {
       try { localStorage.setItem("sh_back", location.hash === "#app" ? "app" : ""); } catch (e) {}
       location.href = base + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
@@ -1913,35 +1960,72 @@ document.addEventListener("click", e => { const n = e.target.closest("a.navcta")
   const $s = id => document.getElementById(id);
   const loginNow = AUTH.login.bind(AUTH);
   AUTH.loginNow = loginNow;
-  const step = n => { $s("sgnS1").hidden = n !== 1; $s("sgnS2").hidden = n !== 2; };
-  AUTH.login = () => {
-    // سجّل قبل؟ (عنده رقم محفوظ) نوديه لخطوة جوجل على طول
-    let pend = null; try { pend = JSON.parse(localStorage.getItem("sh_pending") || "null"); } catch (e) {}
-    if (pend && pend.phone) { $s("sgnHi").textContent = `أهلاً ${pend.name || ""} 👋`; step(2); } else step(1);
-    box.hidden = false; document.documentElement.classList.add("sgn-lock");
-    setTimeout(() => (box.querySelector(pend ? "[data-sgn-google]" : "#sgnName"))?.focus({ preventScroll: true }), 60);
-  };
+  const agreed = () => { const ok = $s("sgnAgree").checked; const b = $s("sgnAgreeBox"); b.classList.remove("need"); if (!ok) { void b.offsetWidth; b.classList.add("need"); b.scrollIntoView({ block: "center", behavior: "smooth" }); } return ok; };
+  $s("sgnAgree").addEventListener("change", () => $s("sgnAgreeBox").classList.remove("need"));
+  const mode = m => { $s("sgnAgreeBox").hidden = m !== "up"; $s("sgnUp").hidden = m !== "up"; $s("sgnIn").hidden = m !== "in"; $s("sgnNew").hidden = m !== "new"; $s("sgnOk").hidden = true; box.querySelector("[data-sgn-google]").hidden = m === "new"; box.querySelector(".sgn-or").hidden = m === "new"; };
+  const openBox = (m = "up") => { mode(m); box.hidden = false; document.documentElement.classList.add("sgn-lock"); setTimeout(() => box.querySelector(m === "in" ? "#inMail" : m === "new" ? "#newPass" : "[data-sgn-google]")?.focus({ preventScroll: true }), 60); };
+  AUTH.login = () => openBox("up");
+  window.__signNewPass = () => openBox("new");
   const close = () => { box.hidden = true; document.documentElement.classList.remove("sgn-lock"); };
-  $s("sgnS1").addEventListener("submit", e => {
-    e.preventDefault();
-    const name = $s("sgnName").value.trim(), cc = $s("sgnCc").value;
+  const ERR = { user_already_exists: "هذا الإيميل مسجّل قبل — سجّل دخول بدل.", email_exists: "هذا الإيميل مسجّل قبل — سجّل دخول بدل.", invalid_credentials: "الإيميل أو كلمة المرور غلط.", email_not_confirmed: "أكّد إيميلك أول من الرابط اللي أرسلناه لك.", weak_password: "كلمة المرور ضعيفة، خلها أطول.", over_email_send_rate_limit: "حاولت كثير، انتظر دقيقة وجرب.", email_address_invalid: "الإيميل غير صحيح.", signup_disabled: "إنشاء الحساب بالإيميل مقفل حالياً — استخدم Google." };
+  const em = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const busy = (f, on, t) => { const b = f.querySelector(".sgn-next"); b.disabled = on; if (t) b.textContent = t; };
+  // بعد الدخول بالإيميل: نحفظ الرقم (لو أنشأ حساب) ونفتح المنصة
+  const after = async phone => {
+    if (phone) { try { await AUTH.api("/rest/v1/rpc/set_my_phone", { method: "POST", body: JSON.stringify({ p_phone: phone }) }); } catch (e) {} }
+    try { sessionStorage.setItem("sh_login", "1"); localStorage.setItem("sh_back", "app"); } catch (e) {}
+    location.hash = ""; location.reload();
+  };
+  $s("sgnUp").addEventListener("submit", async e => {
+    e.preventDefault(); const f = e.currentTarget, er = $s("upErr");
+    if (!agreed()) { er.textContent = "لازم توافق على الشروط والسياسات أول ☝️"; return; }
+    const name = $s("upName").value.trim(), mail = $s("upMail").value.trim().toLowerCase(), pw = $s("upPass").value, cc = $s("sgnCc").value;
     let dg = toAscii($s("sgnPhone").value); if (dg.startsWith(cc)) dg = dg.slice(cc.length); dg = dg.replace(/^0+/, "");
-    if (name.length < 2) { $s("sgnErr").textContent = "اكتب اسمك"; $s("sgnName").focus(); return; }
-    if (!rules[cc].re.test(dg)) { $s("sgnErr").textContent = "تأكد من الرقم: " + rules[cc].hint; $s("sgnPhone").focus(); return; }
-    $s("sgnErr").textContent = "";
-    try { localStorage.setItem("sh_pending", JSON.stringify({ name, phone: "+" + cc + " " + dg })); } catch (er) {}
-    $s("sgnHi").textContent = `أهلاً ${name} 👋`; step(2);
-    setTimeout(() => box.querySelector("[data-sgn-google]")?.focus({ preventScroll: true }), 60);
+    if (name.length < 2) return er.textContent = "اكتب اسمك", $s("upName").focus();
+    if (!em(mail)) return er.textContent = "اكتب إيميل صحيح", $s("upMail").focus();
+    if (pw.length < 8) return er.textContent = "كلمة المرور لازم 8 أحرف أو أكثر", $s("upPass").focus();
+    if (!rules[cc].re.test(dg)) return er.textContent = "تأكد من رقم الواتساب: " + rules[cc].hint, $s("sgnPhone").focus();
+    er.textContent = ""; busy(f, true, "جاري إنشاء الحساب…");
+    const phone = "+" + cc + " " + dg;
+    const res = await AUTH.signUp(mail, pw, name).catch(() => ({ error: "net" }));
+    if (res.ok) return after(phone);
+    busy(f, false, "إنشاء حساب");
+    if (res.confirm) { try { localStorage.setItem("sh_pending", JSON.stringify({ name, phone })); } catch (er2) {} $s("sgnOk").hidden = false; $s("sgnOk").textContent = `أرسلنا رابط تأكيد على ${mail} 📩 افتحه وتنفتح لك المنصة.`; return; }
+    er.textContent = ERR[res.error] || "ما قدرنا ننشئ الحساب، حاول مرة ثانية.";
+  });
+  $s("sgnIn").addEventListener("submit", async e => {
+    e.preventDefault(); const f = e.currentTarget, er = $s("inErr");
+    const mail = $s("inMail").value.trim().toLowerCase(), pw = $s("inPass").value;
+    if (!em(mail)) return er.textContent = "اكتب إيميل صحيح", $s("inMail").focus();
+    if (!pw) return er.textContent = "اكتب كلمة المرور", $s("inPass").focus();
+    er.textContent = ""; busy(f, true, "جاري الدخول…");
+    const res = await AUTH.signIn(mail, pw).catch(() => ({ error: "net" }));
+    if (res.ok) return after(null);
+    busy(f, false, "تسجيل الدخول"); er.textContent = ERR[res.error] || "ما قدرنا ندخلك، حاول مرة ثانية.";
+  });
+  $s("sgnNew").addEventListener("submit", async e => {
+    e.preventDefault(); const f = e.currentTarget, er = $s("newErr"), pw = $s("newPass").value;
+    if (pw.length < 8) return er.textContent = "كلمة المرور لازم 8 أحرف أو أكثر";
+    busy(f, true, "جاري الحفظ…"); const ok = await AUTH.setPassword(pw).catch(() => false); busy(f, false, "حفظ كلمة المرور");
+    if (!ok) return er.textContent = "ما انحفظت، حاول مرة ثانية.";
+    $s("sgnOk").hidden = false; $s("sgnOk").textContent = "تم تغيير كلمة المرور ✅"; setTimeout(close, 1200);
   });
   $s("sgnCc").addEventListener("change", () => { $s("sgnPhone").placeholder = rules[$s("sgnCc").value].ph; });
-  ["sgnName", "sgnPhone"].forEach(id => $s(id).addEventListener("input", () => { $s("sgnErr").textContent = ""; }));
-  box.addEventListener("click", e => {
+  box.addEventListener("input", e => { const f = e.target.closest("form"); if (f) f.querySelector(".sgn-err").textContent = ""; });
+  box.addEventListener("click", async e => {
     if (e.target.closest("[data-sgn-close]")) return close();
-    if (e.target.closest("[data-sgn-back]")) { step(1); return; }
-    if (e.target.closest("[data-sgn-direct]")) { try { localStorage.removeItem("sh_pending"); } catch (er) {} return loginNow(); }
-    const g = e.target.closest("[data-sgn-google]"); if (g) { g.disabled = true; loginNow(); }
+    const m = e.target.closest("[data-sgn-mode]"); if (m) return mode(m.dataset.sgnMode);
+    if (e.target.closest("[data-sgn-forgot]")) {
+      const mail = $s("inMail").value.trim().toLowerCase(); if (!em(mail)) { $s("inErr").textContent = "اكتب إيميلك فوق أول، وبعدها اضغط «نسيت كلمة المرور»"; $s("inMail").focus(); return; }
+      const ok = await AUTH.recover(mail).catch(() => false);
+      $s("sgnOk").hidden = false; $s("sgnOk").textContent = ok ? `أرسلنا رابط تغيير كلمة المرور على ${mail} 📩` : "ما قدرنا نرسل الرابط، حاول بعد شوي."; return;
+    }
+    const g = e.target.closest("[data-sgn-google]");
+    if (g) { if (!$s("sgnUp").hidden && !agreed()) return; g.disabled = true; loginNow(); }
   });
   addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) { e.stopImmediatePropagation(); close(); } }, true);
+  // رجع من رابط «نسيت كلمة المرور»؟ نطلب كلمة جديدة
+  try { if (sessionStorage.getItem("sh_recovery") && AUTH.signedIn()) { sessionStorage.removeItem("sh_recovery"); setTimeout(() => openBox("new"), 600); } } catch (e) {}
 })();
 
 if (!CONFIG.voicesOn) document.documentElement.classList.add("no-voice");
