@@ -326,6 +326,7 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .ap-brand svg{width:34px;height:34px}
 .ap-brand small{display:block;font:400 11.5px "IBM Plex Sans Arabic",sans-serif;color:var(--mute)}
 .ap-new{display:flex;align-items:center;gap:8px;margin:4px 12px 10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;font-size:14.5px;transition:background .2s,border-color .2s}
+@media (max-height:760px){.ap-side .ap-new{padding:8px 12px;margin:3px 12px 6px;font-size:14px}.ap-side .ap-cr{padding:8px}.ap-side .ap-lbl{margin-top:6px}}
 .ap-new:hover{background:rgba(56,189,248,.08);border-color:rgba(56,189,248,.4)}
 .ap-lbl{margin:10px 18px 6px;font-size:12px;color:var(--mute)}
 .ap-models{flex:1;overflow-y:auto;padding:0 10px 10px;display:flex;flex-direction:column;gap:3px}
@@ -1231,12 +1232,12 @@ Authorization: Bearer sk_suhayl_••••
     <button class="ap-new ap-cn" type="button" id="knOpen"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>معرفة المساعد<em id="knCount" hidden></em></button>
     <button class="ap-new ap-cn" type="button" data-open-cn><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" /> <rect x="14" y="2" width="8" height="8" rx="1" /></svg>الموصلات<em>جديد</em></button>
     <a class="ap-new ap-cn ap-wa" data-support href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>الدعم الفني (واتساب)</a>
-    <div class="ap-sscroll">
     <p class="ap-lbl">الإنشاء</p>
     <div class="ap-create">
       <button type="button" class="ap-cr" data-studio="image"><span class="ic i"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg></span><span><b>الصور</b><small>صور واقعية وتصاميم</small></span></button>
       <button type="button" class="ap-cr" data-studio="video"><span class="ic v"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></svg></span><span><b>المقاطع</b><small>فيديو قصير بالذكاء</small></span></button>
     </div>
+    <div class="ap-sscroll">
     <p class="ap-lbl">محادثاتك <small>محفوظة على جهازك</small></p>
     <div class="ap-chats" id="apChats"></div>
     <p class="ap-lbl" data-voice-ui>صوت المساعد <small>اسمع قبل ما تختار</small></p>
