@@ -1889,10 +1889,23 @@ Authorization: Bearer sk_suhayl_••••
   document.addEventListener("mouseleave", () => document.documentElement.classList.remove("fx-on"));
 })();
 /* ===== الإعدادات ===== */
+/* لو api.suhaylai.com ما رد (شبكة/عطل) نرجع للاتصال المباشر تلقائياً */
+(() => {
+  const A = "https://api.suhaylai.com", D = "https://igiljmvtqpwqobcxbzzq.supabase.co", f = window.fetch.bind(window);
+  let bad = false; try { bad = sessionStorage.getItem("sh_api_bad") === "1"; } catch (e) {}
+  window.fetch = (i, o) => {
+    const u = typeof i === "string" ? i : "";
+    if (!u.startsWith(A)) return f(i, o);
+    const d = D + u.slice(A.length);
+    if (bad) return f(d, o);
+    return f(i, o).catch(e => { if (o && o.signal && o.signal.aborted) throw e; bad = true; try { sessionStorage.setItem("sh_api_bad", "1"); } catch (_) {} return f(d, o); });
+  };
+})();
 const CONFIG = {
   brand: "SuhaylAI",   // اسم المنصة
   discount: "",                       // مثال: "خصم 30%" — فارغ = "خصم التسجيل المبكر"
-  supabaseUrl: "https://igiljmvtqpwqobcxbzzq.supabase.co",
+  supabaseUrl: "https://api.suhaylai.com",            // عبر Cloudflare (يشتغل على كل شبكات اليمن)
+  supabaseDirect: "https://igiljmvtqpwqobcxbzzq.supabase.co",   // احتياطي لو api ما رد
   supabaseKey: "sb_publishable_6dQ69QHa-EZHSOISboQfKg_DwFToglV",  // مفتاح publishable (آمن للنشر)
   trialPath: "/functions/v1/try-ai",
   ttsPath: "/functions/v1/tts",
@@ -2154,7 +2167,7 @@ const AUTH = (() => {
     async setPassword(password) { const r = await api("/auth/v1/user", { method: "PUT", body: JSON.stringify({ password }) }); return r.ok; },
     login() {
       try { localStorage.setItem("sh_back", location.hash === "#app" ? "app" : ""); } catch (e) {}
-      location.href = base + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
+      location.href = CONFIG.supabaseDirect + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
     },
     async logout() { try { if (s) await fetch(base + "/auth/v1/logout", { method: "POST", headers: { apikey: key, Authorization: "Bearer " + s.access_token } }); } catch (e) {} put(null); },
     async profile() {
