@@ -56,6 +56,9 @@ button{font:inherit;cursor:pointer}
 .main-tabs button.on{background:rgba(56,189,248,.14);color:#fff}
 .main-tabs em{font-style:normal;margin-inline-start:6px;padding:0 7px;border-radius:999px;background:rgba(251,191,36,.2);color:#FDE68A;font-size:12px}
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.me-t{margin-top:18px;padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(56,189,248,.05)}.me-t small{display:block;color:var(--mute);font-size:13px;margin:4px 0 12px}
+.me-b{display:flex;flex-wrap:wrap;gap:8px}.me-b button{padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer}.me-b button.on{background:linear-gradient(110deg,#38BDF8,#2DD4BF);color:#04101f;font-weight:700;border-color:transparent}
+#meNow{margin-top:10px}
 .st-c{padding:16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
 .st-c small{display:block;color:var(--mute);font-size:13px}.st-c b{display:block;font-size:28px;margin-top:4px}
 .st-c.gold b{color:#FDE68A}.st-c.teal b{color:#5EEAD4}.st-c.sky b{color:#7DD3FC}.st-c.red b{color:#FCA5A5}
@@ -95,7 +98,10 @@ button{font:inherit;cursor:pointer}
       <button type="button" data-m="users">👥 المستخدمين</button>
       <button type="button" data-m="pay">💳 طلبات الدفع<em id="nPend2">0</em></button>
     </div>
-    <section id="vDash"><div class="stats" id="stats"></div></section>
+    <section id="vDash"><div class="stats" id="stats"></div>
+      <div class="me-t"><b>🧪 جرّب المنصة بنفسك كأي باقة</b><small>يتغيّر حسابك أنت فقط، بدون دفع. افتح المنصة بعدها وجرّب بحدود الباقة الحقيقية.</small>
+        <div class="me-b" id="meBtns"><button type="button" data-me="free">👑 المالك (بدون حدود)</button><button type="button" data-me="trial">🎁 يوم التجربة</button><button type="button" data-me="basic">الأساسية</button><button type="button" data-me="pro">الاحترافية</button><button type="button" data-me="biz">الأعمال</button></div>
+        <div class="sub" id="meNow"></div></div></section>
     <section id="vUsers" hidden>
       <div class="ubar"><input id="uq" placeholder="ابحث بالاسم أو الإيميل أو الرقم…"><button type="button" class="ghost" id="uReload">تحديث</button></div>
       <div class="chips" id="uf" style="margin-bottom:12px">
@@ -122,7 +128,7 @@ const CONFIG = {
   supabaseKey: "sb_publishable_6dQ69QHa-EZHSOISboQfKg_DwFToglV",
   site: "https://suhaylai.com/",
 };
-const NAMES = { basic: "الأساسية", pro: "الاحترافية", biz: "الأعمال", t500: "شحن 500 نقطة", t1500: "شحن 1,500 نقطة", t4000: "شحن 4,000 نقطة" };
+const NAMES = { basic: "الأساسية", pro: "الاحترافية", biz: "الأعمال", t25: "شحن 25 نقطة", t70: "شحن 70 نقطة", t180: "شحن 180 نقطة", t500: "شحن 500 نقطة (قديم)", t1500: "شحن 1,500 نقطة (قديم)", t4000: "شحن 4,000 نقطة (قديم)" };
 const G = '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const base = CONFIG.supabaseUrl, key = CONFIG.supabaseKey, $ = id => document.getElementById(id);
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -207,6 +213,24 @@ const loadStats = async () => {
     c("طلبات دفع تنتظرك", fmtN(s.pending), "gold") + c("دخل هذا الشهر", fmtN(s.revenue_month) + " ر.س", "teal") + c("إجمالي الدخل", fmtN(s.revenue) + " ر.س", "teal") +
     c("نسبة التحويل من التجربة", s.trial_used ? Math.round((s.paid / s.trial_used) * 100) + "%" : "—", "sky");
 };
+/* ===== جرّب كباقة (لحسابي أنا) ===== */
+const meNow = async () => {
+  const r = await api("/rest/v1/profiles?select=plan,plan_until,trial_until&id=eq." + claims().sub); const p = r.ok ? (await r.json())[0] : null; if (!p) return;
+  const now = Date.now(), k = p.plan !== "free" && p.plan_until && new Date(p.plan_until) > now ? p.plan : p.trial_until && new Date(p.trial_until) > now ? "trial" : "free";
+  $("meBtns").querySelectorAll("[data-me]").forEach(b => b.classList.toggle("on", b.dataset.me === k));
+  $("meNow").textContent = "حسابك الحين: " + ({ free: "المالك — بدون حدود", trial: "يوم التجربة" }[k] || "باقة " + PN[k]);
+};
+$("meBtns").addEventListener("click", async e => {
+  const b = e.target.closest("[data-me]"); if (!b) return; const id = claims().sub, m = b.dataset.me;
+  $("meNow").textContent = "جاري التغيير…";
+  await rpc("admin_set_plan", { p_uid: id, p_plan: "free", p_days: 0 });
+  await rpc("admin_reset_trial", { p_uid: id });
+  let res = "ok";
+  if (m === "trial") res = await rpc("start_trial");
+  else if (m !== "free") res = await rpc("admin_set_plan", { p_uid: id, p_plan: m, p_days: 1 });
+  if (res !== "ok") { $("meNow").textContent = "ما تغيّر: " + res; return; }
+  await meNow(); loadStats();
+});
 /* ===== المستخدمين ===== */
 let users = [], uf = "all", openId = null;
 const PN = { basic: "الأساسية", pro: "الاحترافية", biz: "الأعمال" };
@@ -291,7 +315,7 @@ $("list").addEventListener("click", async e => {
   const r = await api("/rest/v1/rpc/is_admin", { method: "POST", body: "{}" });
   const adm = r.ok && (await r.json()) === true;
   if (!adm) { gate(`الحساب <b dir="ltr">${esc(c.email)}</b> ما عنده صلاحية الإدارة.<br><small>أضف إيميلك في جدول admins (آخر سطر في pay.sql).</small>`); return; }
-  $("gate").hidden = true; $("main").hidden = false; load(); loadStats();
+  $("gate").hidden = true; $("main").hidden = false; load(); loadStats(); meNow();
   setInterval(() => { if (!document.hidden && tab === "pending") load(); }, 60000);
 })();
 }
