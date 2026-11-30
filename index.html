@@ -1000,7 +1000,8 @@ try {
   }
   // بدون دخول Google ما فيه تسجيل (حتى اللي سجّلوا بالرقم بس قبل)
   if (!localStorage.getItem("sh_auth")) localStorage.removeItem("ai_early_signup");
-  if ((location.hash === "#app" || sessionStorage.getItem("sh_login") || !sessionStorage.getItem("sh_home")) && JSON.parse(localStorage.getItem("ai_early_signup") || "null")?.phone) document.documentElement.classList.add("ap-boot");
+  // مسجّل دخول؟ نعرض المنصة من أول لحظة بدل ما تبان الصفحة الرئيسية
+  if ((location.hash === "#app" || sessionStorage.getItem("sh_login") || !sessionStorage.getItem("sh_home")) && localStorage.getItem("sh_auth") && !sessionStorage.getItem("sh_recovery")) document.documentElement.classList.add("ap-boot");
 } catch (e) {}
 </script>
 <style>html.ap-boot .ap{display:grid;animation:none}html.ap-boot{overflow:hidden}.ap.noanim{animation:none!important}</style>
@@ -2312,16 +2313,19 @@ document.addEventListener("click", e => {
   const justIn = sessionStorage.getItem("sh_login"); sessionStorage.removeItem("sh_login");
   let back = ""; try { back = localStorage.getItem("sh_back") || ""; localStorage.removeItem("sh_back"); } catch (e) {}
   let p = null;
-  try { await AUTH.fresh(); p = await AUTH.profile(); } catch (e) { if (saved && saved.phone) return; }
-  if (!AUTH.signedIn()) { try { localStorage.removeItem("ai_early_signup"); } catch (e) {} document.querySelectorAll(".form").forEach(b => b.classList.remove("done", "authed")); return; }
+  const unboot = () => document.documentElement.classList.remove("ap-boot");
+  const booting = document.documentElement.classList.contains("ap-boot");
+  try { await AUTH.fresh(); p = await AUTH.profile(); } catch (e) { unboot(); if (saved && saved.phone) return; }
+  if (!AUTH.signedIn()) { unboot(); try { localStorage.removeItem("ai_early_signup"); } catch (e) {} document.querySelectorAll(".form").forEach(b => b.classList.remove("done", "authed")); return; }
   if (p && p.phone) {
     try { localStorage.setItem("ai_early_signup", JSON.stringify({ phone: p.phone })); } catch (e) {}
     if (!saved || saved.phone !== p.phone) { saved = { phone: p.phone }; markDone(p.phone); }
     window.__gotProfile(p);
-    if (justIn && PAY.resume()) return;
-    if ((justIn || back === "app") && window.__openApp) window.__openApp();
+    if (justIn && PAY.resume()) return unboot();
+    if ((justIn || back === "app" || booting) && window.__openApp) window.__openApp(); else unboot();
   } else {
     try { localStorage.removeItem("ai_early_signup"); } catch (e) {}
+    unboot();
     // سجّل اسمه ورقمه قبل جوجل؟ نحفظ الرقم تلقائياً
     let pend = null; try { pend = JSON.parse(localStorage.getItem("sh_pending") || "null"); } catch (e) {}
     if (pend && pend.phone) {
@@ -3636,7 +3640,9 @@ if (CONFIG.trialEnabled) {
   if (saved && saved.phone && AUTH.signedIn()) window.__unlockTrial(saved.phone);
   // مسجّل دخول؟ يفتح المنصة على طول (إلا إذا قفلها بنفسه في هذي الجلسة)
   if ((location.hash === "#app" || !sessionStorage.getItem("sh_home")) && saved && saved.phone && AUTH.signedIn()) openUI();
-  document.documentElement.classList.remove("ap-boot");
+  // لو مسجّل بس الرقم مو محفوظ في الجهاز، نخلي المنصة ظاهرة لين نتأكد من حسابه (بدل ما تومض الصفحة الرئيسية)
+  else if (!(AUTH.signedIn() && document.documentElement.classList.contains("ap-boot"))) document.documentElement.classList.remove("ap-boot");
+  setTimeout(() => { if (!ap.classList.contains("open")) document.documentElement.classList.remove("ap-boot"); }, 7000);
 }
 
 }
