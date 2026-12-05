@@ -789,6 +789,7 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .chr textarea{width:100%;resize:vertical;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);padding:12px 14px;font:inherit}
 .ch-foot{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:18px;background:rgba(10,14,26,.92);backdrop-filter:blur(10px);border:1px solid var(--line);margin:0 0 16px}.ch-foot>span{color:var(--mute);font-size:13px}.ch-foot b{color:var(--ink)}
 .ch-go{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border:0;border-radius:14px;background:linear-gradient(135deg,#BEF264,#84CC16);color:#132100;font:800 15px inherit;font-family:inherit;cursor:pointer;box-shadow:0 10px 26px -10px rgba(163,230,53,.7)}.ch-go .lu{width:18px;height:18px}.ch-go em{font-style:normal;padding:2px 8px;border-radius:8px;background:rgba(0,0,0,.15);font-size:13px}.ch-go:disabled{opacity:.6;cursor:wait}
+.ch-libh{display:flex;align-items:center;justify-content:space-between;gap:10px}.ch-upchar{height:34px;padding:0 12px;border-radius:10px;border:1px dashed rgba(163,230,53,.5);background:none;color:var(--g);font:700 13px inherit;font-family:inherit;cursor:pointer}
 .ch-res{display:grid;gap:12px;padding:14px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(163,230,53,.35);margin-bottom:16px}.ch-res img{width:100%;max-height:380px;object-fit:contain;border-radius:14px;background:#fff}
 .ch-res .nm{display:flex;align-items:center;gap:10px}.ch-res .nm input{flex:1;font:800 20px inherit;font-family:inherit;background:none;border:0;border-bottom:1px dashed var(--line);color:var(--ink);padding:4px 0}.ch-res .tg{display:flex;flex-wrap:wrap;gap:6px}.ch-res .tg span{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.06);font-size:12.5px;color:var(--mute)}
 .ch-res .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ch-res .bt button{height:44px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:700 14px inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}.ch-res .bt button.p{background:#fff;color:#111;border-color:#fff}.ch-res .bt .lu{width:16px;height:16px}
@@ -1749,7 +1750,8 @@ Authorization: Bearer sk_suhayl_••••
             </section>
             <div class="ch-foot"><span>صورة للوجه والجسم كامل · <b>5 نقاط</b></span><button type="button" class="ch-go" id="chGo"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/></svg><span>اصنع الشخصية</span></button></div>
             <div id="chRes"></div>
-            <p class="ap-lbl st-lbl">مكتبتي</p><div class="chr-list" id="chList"></div>
+            <div class="ch-libh"><p class="ap-lbl st-lbl">مكتبتي</p><button type="button" class="ch-upchar" data-chupload>⬆ ارفع شخصية جاهزة · مجاناً</button></div><div class="chr-list" id="chList"></div>
+            <input type="file" id="chAddFile" accept="image/*" hidden>
           </div>
           <div id="chPaneMotion" hidden>
             <section class="ch-card"><p class="ch-h">مقطع الحركة <small>صوّر نفسك، والحركة تنقل كما هي</small></p>
@@ -4100,7 +4102,7 @@ if (CONFIG.trialEnabled) {
       $("cvRefs").innerHTML = (useC ? `<div class="cv-row"><div class="th"><img src="${sel.d}" alt="">${tag()}</div><div><b>${esc(sel.c.name || sel.c.sty)}</b><small>تاخذ الدور الرئيسي في المقطع</small></div><span class="sp"></span><button type="button" data-cvpick title="غيّر الشخصية">${I_SWAP}</button><button type="button" data-cvnochar title="بدون شخصية">${I_X}</button></div>` : "")
         + (st.pick || (st.useChar && !sel) ? `<div class="cv-pick">${rows.map(({ c, d }) => `<div class="ch${st.sel === c.id ? " on" : ""}" data-cvsel="${c.id}"><img src="${d}" alt=""></div>`).join("") || `<p class="chr-empty">صمّم شخصية من تبويب «شخصية» أول</p>`}</div>` : "")
         + (st.refs.length ? `<div class="cv-thumbs">${st.refs.map((r, i) => `<div class="cv-t"><img src="${r.img}" alt=""><span class="lb">${ROLE[r.role][0]} ${ROLE[r.role][1]}</span>${tag()}<button type="button" class="x" data-refx="${i}" aria-label="شيل">×</button></div>`).join("")}</div>` : "")
-        + `<div class="cv-add">${!useC ? `<button type="button" data-cvaddchar>${I_PLUS}أضف شخصية</button>` : ""}${st.refs.length < 3 ? Object.keys(ROLE).map(k => `<button type="button" data-cvadd="${k}">${I_PLUS}${ROLE[k][0]} ${ROLE[k][1]}</button>`).join("") : ""}</div>`;
+        + `<div class="cv-add">${!useC ? `<button type="button" data-cvaddchar>${I_PLUS}أضف شخصية</button>` : ""}${st.pick || !useC ? `<button type="button" data-chupload>⬆ ارفع شخصية جاهزة</button>` : ""}${st.refs.length < 3 ? Object.keys(ROLE).map(k => `<button type="button" data-cvadd="${k}">${I_PLUS}${ROLE[k][0]} ${ROLE[k][1]}</button>`).join("") : ""}</div>`;
       $("cvQ").innerHTML = Object.keys(RATE).map(k => `<button type="button" data-cvq="${k}" class="${st.q === k ? "on" : ""}"><b>${k}</b><small>${RATE[k]} نقاط لكل ثانية</small></button>`).join("");
       const cost = secs() * RATE[st.q];
       $("cvCost").innerHTML = st.vid ? `${secs()} ث من المقطع × ${RATE[st.q]} نقاط` : "ارفع مقطعك أول"; $("cvPts").textContent = cost;
@@ -4129,6 +4131,18 @@ if (CONFIG.trialEnabled) {
       v.onerror = () => { URL.revokeObjectURL(url); res(null); };
     });
     $("chFile").addEventListener("change", async e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return; if (!/^image\//.test(f.type)) return toast("اختر صورة", "info"); const raw = await readFile(f); st.img = raw ? await shrink(raw, 1280) : ""; draw(); });
+    // شخصية جاهزة عند المستخدم (صورة سوّاها من مكان ثاني): تنضاف للمكتبة مباشرة بدون تصميم
+    $("chAddFile").addEventListener("change", async e => {
+      const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+      if (!/^image\//.test(f.type) && !/\.(avif|webp|jfif)$/i.test(f.name)) return toast("اختر صورة", "info");
+      const raw = await readFile(f), img = raw ? await shrink(raw, 1600) : "";
+      if (!img) return toast("ما قدرنا نفتح الصورة — جرّب صورة PNG أو JPG", "info");
+      const id = "ch" + Date.now().toString(36); await idb.put(id, img);
+      const name = (f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim().slice(0, 20)) || NAMES[Math.floor(Math.random() * NAMES.length)];
+      L.unshift({ id, name: /^[\w\s]+$/.test(name) && /\d{3,}|image|img|photo/i.test(name) ? NAMES[Math.floor(Math.random() * NAMES.length)] : name, sty: "مرفوعة", type: "", desc: "", tags: ["مرفوعة"], at: Date.now() }); saveL();
+      st.sel = id; st.last = id; st.useChar = true; st.pick = false; draw();
+      toast("انضافت للمكتبة ✅ اضغط «استخدم الشخصية» أو روح لتبويب «حركة»", "info");
+    });
     $("chX").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); st.img = ""; draw(); });
     $("cvFile").addEventListener("change", async e => {
       const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
@@ -4155,6 +4169,7 @@ if (CONFIG.trialEnabled) {
     $("cvRefFile").addEventListener("change", async e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f || !st.slot) return; if (!/^image\//.test(f.type)) return toast("اختر صورة", "info"); const raw = await readFile(f); if (raw) st.refs.push({ role: st.slot, img: await shrink(raw, 1024) }); draw(); });
     $("chr").addEventListener("click", e => {
       const t = e.target;
+      if (t.closest("[data-chupload]")) return $("chAddFile").click();
       const tb = t.closest("[data-cht]"); if (tb) { st.tab = tb.dataset.cht; return draw(); }
       const nv = t.closest("[data-chn]"); if (nv) { const g = $("chr").querySelector(`.ch-grp[data-g="${nv.dataset.chn}"]`); if (g) g.scrollIntoView({ behavior: "smooth", block: "start" }); $("chNav").querySelectorAll("button").forEach(b => b.classList.toggle("on", b === nv)); return; }
       const ty = t.closest("[data-chty]"); if (ty) { st.type = ty.dataset.chty; return draw(); }
