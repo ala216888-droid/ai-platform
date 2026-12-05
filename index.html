@@ -770,7 +770,16 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .st-h{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .st-h h2{margin:0;font-size:24px}.st-h p{margin:4px 0 0;color:var(--mute);font-size:14px}
 .st-ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(56,189,248,.15);color:var(--sky)}
-.st-ic.video{background:rgba(168,85,247,.16);color:#C4B5FD}.st-ic .lu{width:26px;height:26px}
+.st-ic.video{background:rgba(168,85,247,.16);color:#C4B5FD}.st-ic.decor,.ap-cr .ic.d{background:rgba(245,180,80,.15);color:#F5C77A}
+.ap-create .ap-cr.dec{grid-column:1/-1}
+.st-dec{display:grid;gap:10px;margin-bottom:10px}
+.dec-up{position:relative;display:grid;place-items:center;min-height:150px;border:1.5px dashed rgba(148,180,255,.35);border-radius:16px;background:rgba(255,255,255,.03);cursor:pointer;overflow:hidden;text-align:center}
+.dec-up:hover{border-color:rgba(96,165,250,.6)}
+.dec-ph{display:grid;justify-items:center;gap:4px;padding:18px;color:var(--mute)}.dec-ph .lu{width:28px;height:28px;color:#F5C77A}.dec-ph b{color:var(--ink);font-size:15px}.dec-ph small{font-size:12.5px}
+.dec-up img{width:100%;max-height:280px;object-fit:cover;display:block}
+.dec-x{position:absolute;top:8px;inset-inline-end:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.dec-g p{margin:0 0 2px;font-size:13px;color:var(--mute)}.dec-g .st-sug{margin:4px 0 0}
+.st-sug button.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,rgba(29,78,216,.7),rgba(56,189,248,.45))}.st-ic .lu{width:26px;height:26px}
 .st-back{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#DCE6FA;border-radius:10px;padding:8px 12px;cursor:pointer;font:600 13px "IBM Plex Sans Arabic",sans-serif;white-space:nowrap}
 .st-back .lu{width:15px;height:15px}
 .st-form{background:linear-gradient(180deg,rgba(13,21,43,.95),rgba(9,14,30,.95));border:1px solid rgba(96,165,250,.25);border-radius:20px;padding:14px;box-shadow:0 20px 60px -30px rgba(29,78,216,.6)}
@@ -1125,6 +1134,8 @@ html.light .vwrap .vp{color:#0F172A}
 html.light .mstat .mplay{background:rgba(15,23,42,0.156);color:#0F172A}
 html.light .ap-cr{background:rgba(15,23,42,0.039)}
 html.light .ap-cr:hover{background:rgba(15,23,42,0.091)}
+html.light .dec-up{border:1.5px dashed rgba(15,23,42,0.315);background:rgba(15,23,42,0.039)}
+html.light .dec-x{color:#0F172A}
 html.light .st-back{background:rgba(15,23,42,0.052);color:#1E293B}
 html.light .st-form{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(9,14,30,.95))}
 html.light .st-sug button{background:rgba(15,23,42,0.052);color:#1E293B}
@@ -1587,6 +1598,7 @@ Authorization: Bearer sk_suhayl_••••
     <div class="ap-create">
       <button type="button" class="ap-cr" data-studio="image"><span class="ic i"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg></span><span><b>الصور</b><small>صور واقعية وتصاميم</small></span></button>
       <button type="button" class="ap-cr" data-studio="video"><span class="ic v"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></svg></span><span><b>المقاطع</b><small>فيديو قصير بالذكاء</small></span></button>
+      <button type="button" class="ap-cr dec" data-studio="decor"><span class="ic d"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M4 18v2" /><path d="M20 18v2" /></svg></span><span><b>الديكور</b><small>صمّم غرفتك وشقتك بالذكاء</small></span></button>
     </div>
     <div class="ap-sscroll">
     <p class="ap-lbl">محادثاتك <small>محفوظة على جهازك</small></p>
@@ -1640,6 +1652,11 @@ Authorization: Bearer sk_suhayl_••••
       <div class="st-in">
         <header class="st-h"><span class="st-ic" id="stIc"></span><div><h2 id="stTitle">الصور</h2><p id="stSub"></p></div><button type="button" class="st-back" id="stBack"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg><span>رجوع للمحادثة</span></button></header>
         <form class="st-form" id="stForm">
+          <div class="st-dec" id="stDec" hidden>
+            <label class="dec-up" id="decUp"><input type="file" id="decFile" accept="image/*" hidden><img id="decImg" alt="" hidden><span class="dec-ph"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg><b>ارفع صورة غرفتك</b><small>أو صوّرها بجوالك — وبدون صورة نصمم لك من الوصف</small></span><button type="button" class="dec-x" id="decX" hidden aria-label="شيل الصورة">×</button></label>
+            <div class="dec-g"><p>نوع المكان</p><div class="st-sug" id="decRoom"></div></div>
+            <div class="dec-g"><p>الستايل</p><div class="st-sug" id="decSty"></div></div>
+          </div>
           <textarea id="stPrompt" rows="3" maxlength="1000" required></textarea>
           <div class="st-sug" id="stSug"></div>
           <div class="st-row">
@@ -1669,6 +1686,7 @@ Authorization: Bearer sk_suhayl_••••
             <div class="vmenu pmenu" id="plusMenu" role="menu">
               <button type="button" class="vi" role="menuitem" data-pm="image"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span><b>صورة</b><small>ولّد صورة بالذكاء</small></span></button>
               <button type="button" class="vi" role="menuitem" data-pm="video"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></svg><span><b>مقطع</b><small>فيديو قصير بالذكاء</small></span></button>
+              <button type="button" class="vi" role="menuitem" data-studio="decor"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M4 18v2" /><path d="M20 18v2" /></svg><span><b>ديكور</b><small>صمّم غرفتك بصورة واقعية</small></span></button>
               <button type="button" class="vi" role="menuitem" data-pm="gallery"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /> <circle cx="13" cy="7" r="1" fill="currentColor" /> <rect x="8" y="2" width="14" height="14" rx="2" /></svg><span><b>من أعمالك</b><small>اختر صورة أو مقطع سويته وعدّله</small></span></button>
             <button type="button" class="vi" role="menuitem" data-pm="shot" hidden><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 8h3"/><path d="M7 8v3"/><path d="M17 12h-3"/><path d="M17 12V9"/></svg><span><b>لقطة شاشة</b><small>صوّر شاشتك واسأل عنها</small></span></button>
             <button type="button" class="vi" role="menuitem" data-pm="cam" hidden><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span><b>التقاط صورة</b><small>صوّر بالكاميرا واسأل عنها</small></span></button>
@@ -2693,6 +2711,7 @@ if (CONFIG.trialEnabled) {
   let chats = [], cur = null;
   const LOGO = '<svg viewBox="0 0 80 80" fill="none"><use href="#logo"/></svg>';
   const IC = {
+    home: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M4 18v2" /><path d="M20 18v2" /></svg>',
     images: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /> <circle cx="13" cy="7" r="1" fill="currentColor" /> <rect x="8" y="2" width="14" height="14" rx="2" /></svg>', plus: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg>', clip: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg>', x: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>', wand: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></svg>',
     up: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /> <path d="M7 10v12" /></svg>', down: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" /> <path d="M17 14V2" /></svg>', edit: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></svg>', again: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg>',
     sparkles: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg>',
@@ -3446,6 +3465,7 @@ if (CONFIG.trialEnabled) {
   pBtn.addEventListener("click", e => { e.stopPropagation(); const o = pMenu.classList.toggle("open"); pBtn.setAttribute("aria-expanded", o); });
   document.addEventListener("click", e => { if (!e.target.closest(".plus")) pClose(); });
   pMenu.addEventListener("click", e => {
+    if (e.target.closest("[data-studio]")) return pClose();
     const b = e.target.closest("[data-pm]"); if (!b) return; pClose();
     if (b.dataset.pm === "file") return fileIn.click();
     if (b.dataset.pm === "cam") return $("apCam").click();
@@ -3652,12 +3672,16 @@ if (CONFIG.trialEnabled) {
     image: { t: "الصور", sub: "اوصف الصورة بالتفصيل، وكل ما وصفت أكثر طلعت أحلى.", ph: "مثال: صورة واقعية لعطر عود على رخام أسود، إضاءة ذهبية ناعمة، خلفية داكنة فخمة", ic: "img", note: "كل رقم له عدد محدود من الصور باليوم.", sug: ["منتج على خلفية فخمة", "إعلان مطعم شاورما", "شعار بسيط لمتجر عطور", "صورة واقعية لقهوة عربية"] },
     video: { t: "المقاطع", sub: "اوصف المشهد والحركة، والمقطع ياخذ عادة من دقيقة إلى 3 دقائق.", ph: "مثال: لقطة سينمائية بطيئة لفنجان قهوة عربية يتصاعد منه البخار على طاولة خشب", ic: "clap", note: "المقاطع للمشتركين: 480p بـ 8 نقاط، HD بـ 15، Full HD بـ 35 — الباقة الأساسية فيها 60 نقطة.", sug: ["فنجان قهوة يتصاعد بخاره", "عطر يدور ببطء مع إضاءة", "مدينة ليلية بإضاءات", "أمواج على شاطئ وقت الغروب"] },
   };
-  const studio = $("studio"); let stKind = "image", stRatio = { image: "1:1", video: "9:16" };
+  ST.decor = { t: "الديكور", sub: "ارفع صورة غرفتك واختر الستايل، ونصمّمها لك بصورة واقعية · 5 نقاط للصورة", ph: "ملاحظات (اختياري): ألوان تحبها، أثاث معيّن، إضاءة، كنب أرضي…", note: "نحافظ على شكل غرفتك وجدرانها ونوافذها، ونغيّر الديكور والأثاث. الصورة تصميم مقترح وليست مخطط تنفيذ.", sug: [], ic: "home" };
+  const DEC_ROOM = ["صالة", "مجلس", "غرفة نوم", "غرفة أطفال", "مطبخ", "حمام", "مكتب", "مدخل", "محل تجاري", "واجهة فيلا"];
+  const DEC_STY = ["مودرن", "نيو كلاسيك", "خليجي فاخر", "مغربي", "مينيمال", "اسكندنافي", "بوهو", "صناعي", "ريفي دافئ", "فندقي فاخر"];
+  let dec = { room: "صالة", sty: "مودرن", img: "" };
+  const studio = $("studio"); let stKind = "image", stRatio = { image: "1:1", video: "9:16", decor: "16:9" };
   let GAL = []; try { GAL = JSON.parse(localStorage.getItem("ai_gallery") || "[]"); } catch (e) {}
   const galSave = () => { try { localStorage.setItem("ai_gallery", JSON.stringify(GAL.slice(0, 60))); } catch (e) {} };
-  const stRatioDraw = () => { studio.querySelectorAll("[data-ratio]").forEach(b => { const on = b.dataset.ratio === stRatio[stKind]; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); }); $("stQual").innerHTML = qHTML(stKind, "data-sq"); };
+  const stRatioDraw = () => { studio.querySelectorAll("[data-ratio]").forEach(b => { const on = b.dataset.ratio === stRatio[stKind]; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); }); $("stQual").innerHTML = stKind === "decor" ? "" : qHTML(stKind, "data-sq"); };
   const stDraw = () => {
-    const items = GAL.filter(g => g.type === stKind);
+    const items = GAL.filter(g => stKind === "decor" ? g.type === "image" && g.decor : g.type === stKind);
     $("stGrid").innerHTML = ""; $("stEmpty").hidden = items.length > 0; $("stGalLbl").hidden = !items.length;
     items.forEach(g => { const w = document.createElement("div"); w.innerHTML = mediaHTML(g); const fig = w.firstChild; $("stGrid").appendChild(fig); bindMedia({ querySelector: () => fig }, { media: g }, galSave); });
   };
@@ -3668,8 +3692,22 @@ if (CONFIG.trialEnabled) {
     $("stSug").innerHTML = c.sug.map(s => `<button type="button" data-sug>${esc(s)}</button>`).join("");
     studio.hidden = false; ap.classList.add("in-studio"); ap.classList.remove("side");
     document.querySelectorAll(".ap-cr").forEach(b => b.classList.toggle("on", b.dataset.studio === kind));
-    stRatioDraw(); stDraw(); $("stPrompt").focus();
+    const isDec = kind === "decor"; $("stDec").hidden = !isDec; $("stPrompt").required = !isDec; $("stPrompt").rows = isDec ? 2 : 3;
+    if (isDec) decDraw();
+    stRatioDraw(); stDraw(); if (!isDec) $("stPrompt").focus();
   };
+  const decDraw = () => {
+    $("decRoom").innerHTML = DEC_ROOM.map(r => `<button type="button" data-room class="${dec.room === r ? "on" : ""}">${esc(r)}</button>`).join("");
+    $("decSty").innerHTML = DEC_STY.map(r => `<button type="button" data-sty class="${dec.sty === r ? "on" : ""}">${esc(r)}</button>`).join("");
+    $("decImg").hidden = !dec.img; if (dec.img) $("decImg").src = dec.img; $("decUp").querySelector(".dec-ph").hidden = !!dec.img; $("decX").hidden = !dec.img;
+  };
+  $("decFile").addEventListener("change", async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+    if (!/^image\//.test(f.type)) return toast("اختر صورة", "info");
+    const raw = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => res(""); fr.readAsDataURL(f); });
+    dec.img = raw ? await shrink(raw, 1280) : ""; decDraw();
+  });
+  $("decX").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); dec.img = ""; decDraw(); });
   const closeStudio = () => { studio.hidden = true; ap.classList.remove("in-studio"); document.querySelectorAll(".ap-cr").forEach(b => b.classList.remove("on")); };
   document.querySelectorAll("[data-studio]").forEach(b => b.addEventListener("click", () => openStudio(b.dataset.studio)));
   $("stBack").addEventListener("click", closeStudio);
@@ -3677,20 +3715,28 @@ if (CONFIG.trialEnabled) {
     const r = e.target.closest("[data-ratio]"); if (r) { stRatio[stKind] = r.dataset.ratio; stRatioDraw(); return; }
     const q = e.target.closest("[data-sq]"); if (q) { cQual[stKind] = q.dataset.sq; qSave(); stRatioDraw(); return; }
     const s = e.target.closest("[data-sug]"); if (s) { $("stPrompt").value = s.textContent; $("stPrompt").focus(); }
+    const rm = e.target.closest("[data-room]"); if (rm) { dec.room = rm.textContent; decDraw(); }
+    const sy = e.target.closest("[data-sty]"); if (sy) { dec.sty = sy.textContent; decDraw(); }
   });
   $("stPrompt").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("stForm").requestSubmit(); } });
   $("stForm").addEventListener("submit", async e => {
     e.preventDefault();
-    const prompt = $("stPrompt").value.trim(), kind = stKind, ratio = stRatio[kind]; if (prompt.length < 3 || !phone) return;
+    const isDec = stKind === "decor", note = $("stPrompt").value.trim(), ratio = stRatio[stKind], kind = isDec ? "image" : stKind;
+    const prompt = !isDec ? note : dec.img
+      ? `أعد تصميم ديكور هذي الصورة (${dec.room}) بستايل ${dec.sty}. حافظ على نفس شكل المكان وأبعاده والجدران والنوافذ والأبواب وزاوية التصوير، وغيّر الأثاث والألوان والإضاءة والإكسسوارات فقط. صورة تصميم داخلي واقعية واحترافية مثل مجلات الديكور، إضاءة طبيعية ناعمة.${note ? " ملاحظات: " + note : ""}`
+      : `تصميم داخلي واقعي لـ${dec.room} بستايل ${dec.sty}، صورة احترافية مثل مجلات الديكور، زاوية واسعة، إضاءة طبيعية ناعمة، تفاصيل وأثاث متناسق.${note ? " ملاحظات: " + note : ""}`;
+    if ((!isDec && prompt.length < 3) || !phone) return;
     const go = $("stGo"); go.disabled = true; go.querySelector("span").textContent = kind === "image" ? "يرسم…" : "يرسل…";
-    const ph = document.createElement("figure"); ph.className = "mcard"; ph.innerHTML = `<div class="mframe r${ratio.replace(":", "-")}"><span class="mload">${IC.loader}</span></div><figcaption>${esc(prompt)}</figcaption>`;
+    const cap = isDec ? `${dec.room} · ${dec.sty}${note ? " · " + note : ""}` : prompt;
+    const ph = document.createElement("figure"); ph.className = "mcard"; ph.innerHTML = `<div class="mframe r${ratio.replace(":", "-")}"><span class="mload">${IC.loader}</span></div><figcaption>${esc(cap)}</figcaption>`;
     $("stEmpty").hidden = true; $("stGalLbl").hidden = false; $("stGrid").prepend(ph);
-    const { ok, j } = await mediaFetch({ action: kind, prompt, ratio, quality: cQual[kind] }).catch(() => ({ ok: false, j: {} }));
+    const { ok, j } = await mediaFetch({ action: kind, prompt, ratio, quality: isDec ? "pro" : cQual[kind], ...(isDec && dec.img ? { ref: dec.img } : {}) }).catch(() => ({ ok: false, j: {} }));
     go.disabled = false; go.querySelector("span").textContent = "أنشئ";
     if (ok && (j.data || j.job)) {
-      const g = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt, base: prompt } : { type: "video", job: j.job, status: "pending", ratio, prompt, base: prompt };
+      const g = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt: cap, base: prompt, ...(isDec ? { decor: 1 } : {}) } : { type: "video", job: j.job, status: "pending", ratio, prompt, base: prompt };
       if (g.type === "image") await idb.put(g.id, j.data);
       GAL.unshift(g); galSave(); $("stPrompt").value = "";
+      if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); if (j.cost) toast(`انخصم ${j.cost} نقطة · باقي ${fmtN(j.points)} نقطة`, "info"); }
       const w = document.createElement("div"); w.innerHTML = mediaHTML(g); const fig = w.firstChild; ph.replaceWith(fig); bindMedia({ querySelector: () => fig }, { media: g }, galSave);
     } else { authErr(j); ph.remove(); stDraw(); toast(window.__qErr(j) || (errs[j.error] || "تعذّر الاتصال، حاول مرة ثانية.") + ` (رمز: ${j.error || "no-connection"}${j.detail ? " " + j.detail : ""})`, "info"); }
   });
