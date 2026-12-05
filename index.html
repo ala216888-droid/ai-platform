@@ -3827,7 +3827,7 @@ if (CONFIG.trialEnabled) {
     const cap = isDec ? `${dec.room} · ${dec.sty}${note ? " · " + note : ""}` : prompt;
     const ph = document.createElement("figure"); ph.className = "mcard"; ph.innerHTML = `<div class="mframe r${ratio.replace(":", "-")}"><span class="mload">${IC.loader}</span></div><figcaption>${esc(cap)}</figcaption>`;
     $("stEmpty").hidden = true; $("stGalLbl").hidden = false; $("stGrid").prepend(ph);
-    const { ok, j } = await mediaFetch({ action: kind, prompt, ratio, quality: isDec ? "pro" : cQual[kind], ...(isDec && dec.img ? { ref: dec.img } : {}) }).catch(() => ({ ok: false, j: {} }));
+    const { ok, j } = await mediaFetch({ action: kind, prompt, ratio, quality: isDec ? "pro" : cQual[kind], ...(isDec ? { purpose: "decor" } : {}), ...(isDec && dec.img ? { ref: dec.img } : {}) }).catch(() => ({ ok: false, j: {} }));
     go.disabled = false; go.querySelector("span").textContent = "أنشئ";
     if (ok && (j.data || j.job)) {
       const g = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt: cap, base: prompt, ...(isDec ? { decor: 1 } : {}) } : { type: "video", job: j.job, status: "pending", ratio, prompt, base: prompt };
@@ -4095,7 +4095,7 @@ if (CONFIG.trialEnabled) {
       const off = (selR.off || []).filter(k => (ITEMS[selR.t] || []).includes(k)), insp = selR.inspo ? await idb.get(selR.inspo) : "";
       const prompt = `حوّل هذي اللقطة ثلاثية الأبعاد البسيطة إلى صورة تصميم داخلي واقعية جداً لـ${selR.name} بستايل ${selU.sty}. حافظ على نفس زاوية الكاميرا ونفس أماكن الجدران والأبواب والنوافذ ونفس توزيع الأثاث، وحوّل الأشكال البسيطة إلى أثاث حقيقي فاخر بخامات واقعية، إضاءة طبيعية ناعمة، أحجام واقعية ومتناسبة، ألوان غنية وتباين واضح، بدون أي كتابة.${off.length ? ` الغرفة بدون: ${off.join("، ")} — لا تضفها.` : ""}${insp ? " استلهم الديكور والألوان والخامات وشكل الأثاث من الصورة المرجعية الثانية." : ""}${note ? " ملاحظات: " + note : ""}`;
       btn.disabled = true; const sp = btn.querySelector("span"), old = sp.textContent; sp.textContent = "يصمّم… (دقيقة تقريباً)";
-      const { ok, j } = await mediaFetch({ action: "image", prompt, ratio, quality: "pro", ref: shot, ...(insp ? { ref2: await shrink(insp, 1024) } : {}) }).catch(() => ({ ok: false, j: {} }));
+      const { ok, j } = await mediaFetch({ action: "image", prompt, ratio, quality: "pro", purpose: "decor", ref: shot, ...(insp ? { ref2: await shrink(insp, 1024) } : {}) }).catch(() => ({ ok: false, j: {} }));
       btn.disabled = false; sp.textContent = old;
       if (ok && j.data) {
         const id = "f" + Date.now().toString(36), data = await autoLevels(j.data); await idb.put(id, data);
@@ -4115,7 +4115,7 @@ if (CONFIG.trialEnabled) {
       const im = await new Promise(res => { const x = new Image(); x.onload = () => res(x.width / x.height); x.onerror = () => res(1); x.src = src; });
       const ratio = im > 1.2 ? "16:9" : im < .83 ? "9:16" : "1:1";
       btn.disabled = true; const sp = btn.querySelector("span"), old = sp.textContent; sp.textContent = "يصمّم… (دقيقة تقريباً)";
-      const { ok, j } = await mediaFetch({ action: "image", prompt, ratio, quality: "pro", ref: await autoLevels(src, 1280) }).catch(() => ({ ok: false, j: {} }));
+      const { ok, j } = await mediaFetch({ action: "image", prompt, ratio, quality: "pro", purpose: "decor", ref: await autoLevels(src, 1280) }).catch(() => ({ ok: false, j: {} }));
       btn.disabled = false; sp.textContent = old;
       if (ok && j.data) {
         const id = "f" + Date.now().toString(36), data = await autoLevels(j.data); await idb.put(id, data);
