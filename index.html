@@ -798,7 +798,7 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .fl-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
 .fl-th{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:#0B1220}.fl-th img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.fl-th figcaption{font-size:12px;padding:5px 8px;color:var(--mute)}
 .fl-view{position:fixed;inset:0;z-index:80;background:rgba(3,6,14,.88);display:grid;place-items:center;padding:16px}.fl-view[hidden]{display:none}
-.fl-items button.off{opacity:.55;text-decoration:line-through}.fl-lnk{border:0;background:none;color:var(--sky);cursor:pointer;font:inherit;text-decoration:underline}
+.fl-pj{color:#6EE7B7}.fl-items button.off{opacity:.55;text-decoration:line-through}.fl-lnk{border:0;background:none;color:var(--sky);cursor:pointer;font:inherit;text-decoration:underline}
 .fl-vb2{flex-wrap:wrap;justify-content:center;align-items:center}.fl-vb2 .fl-chk{margin:0;color:#fff}
 .fl-vin{display:grid;gap:10px;justify-items:center;max-width:min(1100px,100%)}.fl-vin img{max-width:100%;max-height:78vh;border-radius:14px}.fl-vb{display:flex;gap:8px}.fl-vb a{text-decoration:none}
 @media (max-width:640px){.fl-stage{height:52vh}}
@@ -3964,7 +3964,7 @@ if (CONFIG.trialEnabled) {
           if (!dim) furnish(r, p, r0.off);
         });
       });
-      N = V.length / 9; upload();
+      N = V.length / 9; upload(); pj.dirty = true;
     };
 
     /* ===== WebGL ===== */
@@ -3976,10 +3976,16 @@ if (CONFIG.trialEnabled) {
       if (!gl) { $("flrMsg").textContent = "جهازك ما يدعم العرض ثلاثي الأبعاد (WebGL)."; return false; }
       const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
       prog = gl.createProgram();
-      gl.attachShader(prog, sh(gl.VERTEX_SHADER, "attribute vec3 p,n,c;uniform mat4 M;varying vec3 vn,vc;varying float vy;void main(){vn=n;vc=c;vy=p.y;gl_Position=M*vec4(p,1.);}"));
-      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, "precision mediump float;varying vec3 vn,vc;varying float vy;void main(){vec3 L1=normalize(vec3(.45,.85,.3)),L2=normalize(vec3(-.6,.4,-.5));float l=.52+.36*max(dot(vn,L1),0.)+.16*max(dot(vn,L2),0.);l*=.86+.14*clamp(vy/2.8,0.,1.);gl_FragColor=vec4(vc*l,1.);}"));
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, "attribute vec3 p,n,c;uniform mat4 M;varying vec3 vn,vc,vw;void main(){vn=n;vc=c;vw=p;gl_Position=M*vec4(p,1.);}"));
+      // التصميم الواقعي ينعرض على المجسّم نفسه: نسقط الصورة من نفس مكان الكاميرا اللي تصوّرت منه (مثل جهاز عرض)، والأماكن المخفية تبقى مجسّم
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec3 vn,vc,vw;uniform int uP;uniform mat4 PM;uniform vec3 PE;uniform sampler2D T,D;float up(vec4 c){return dot(c,vec4(1.,1./255.,1./65025.,1./16581375.));}void main(){vec3 L1=normalize(vec3(.45,.85,.3)),L2=normalize(vec3(-.6,.4,-.5));float l=.52+.36*max(dot(vn,L1),0.)+.16*max(dot(vn,L2),0.);l*=.86+.14*clamp(vw.y/2.8,0.,1.);vec3 col=vc*l;if(uP==1){vec4 q=PM*vec4(vw,1.);if(q.w>0.){vec3 n=q.xyz/q.w;vec2 uv=n.xy*.5+.5;float z=n.z*.5+.5;if(uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.&&z<1.&&dot(vn,normalize(PE-vw))>.03){float dz=up(texture2D(D,uv));if(z-.004<=dz){col=texture2D(T,vec2(uv.x,1.-uv.y)).rgb;}}}}gl_FragColor=vec4(col,1.);}"));
       gl.linkProgram(prog); gl.useProgram(prog);
-      ["p", "n", "c"].forEach(k => loc[k] = gl.getAttribLocation(prog, k)); loc.M = gl.getUniformLocation(prog, "M");
+      ["p", "n", "c"].forEach(k => loc[k] = gl.getAttribLocation(prog, k)); ["M", "uP", "PM", "PE", "T", "D"].forEach(k => loc[k] = gl.getUniformLocation(prog, k));
+      gl.uniform1i(loc.T, 0); gl.uniform1i(loc.D, 1); gl.uniform1i(loc.uP, 0);
+      dprog = gl.createProgram();
+      gl.attachShader(dprog, sh(gl.VERTEX_SHADER, "attribute vec3 p;uniform mat4 M;void main(){gl_Position=M*vec4(p,1.);}"));
+      gl.attachShader(dprog, sh(gl.FRAGMENT_SHADER, "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvoid main(){vec4 e=fract(vec4(1.,255.,65025.,16581375.)*gl_FragCoord.z);e-=e.yzww*vec4(1./255.,1./255.,1./255.,0.);gl_FragColor=e;}"));
+      gl.linkProgram(dprog); loc.dp = gl.getAttribLocation(dprog, "p"); loc.dM = gl.getUniformLocation(dprog, "M");
       buf = gl.createBuffer(); gl.enable(gl.DEPTH_TEST);
       new ResizeObserver(() => { fit(); draw(); }).observe(cv);
       ctrl(); return true;
@@ -3991,11 +3997,11 @@ if (CONFIG.trialEnabled) {
     const fit = () => { const r = cv.getBoundingClientRect(), dp = Math.min(2, devicePixelRatio || 1); W = Math.max(1, Math.round(r.width * dp)); Hh = Math.max(1, Math.round(r.height * dp)); cv.width = W; cv.height = Hh; };
     const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
     const nrm = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-    const eye = () => { const cp = Math.cos(cam.pitch); return [cam.t[0] + cam.dist * cp * Math.sin(cam.yaw), cam.t[1] + cam.dist * Math.sin(cam.pitch), cam.t[2] + cam.dist * cp * Math.cos(cam.yaw)]; };
+    const eyeOf = c => { const cp = Math.cos(c.pitch); return [c.t[0] + c.dist * cp * Math.sin(c.yaw), c.t[1] + c.dist * Math.sin(c.pitch), c.t[2] + c.dist * cp * Math.cos(c.yaw)]; }, eye = () => eyeOf(cam);
     const FOV = 55 * Math.PI / 180;
-    const basis = () => { const e = eye(), f = nrm(sub(cam.t, e)), r = nrm(crs(f, [0, 1, 0])), u = crs(r, f); return { e, f, r, u }; };
-    const mvp = () => {
-      const { e, f, r, u } = basis(), a = W / Hh, nr = lvl === "r" ? .05 : .3, fr = 600, t = 1 / Math.tan(FOV / 2);
+    const basisOf = c => { const e = eyeOf(c), f = nrm(sub(c.t, e)), r = nrm(crs(f, [0, 1, 0])), u = crs(r, f); return { e, f, r, u }; }, basis = () => basisOf(cam);
+    const mvp = (c = cam, a = W / Hh, k = 1, nr = lvl === "r" ? .05 : .3) => {
+      const { e, f, r, u } = basisOf(c), fr = 600, t = 1 / (Math.tan(FOV / 2) * k);
       const Vw = [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, -dot(r, e), -dot(u, e), dot(f, e), 1];
       const Pm = [t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (fr + nr) / (nr - fr), -1, 0, 0, 2 * fr * nr / (nr - fr), 0];
       const o = new Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += Pm[k * 4 + j] * Vw[i * 4 + k]; o[i * 4 + j] = s; }
@@ -4006,10 +4012,43 @@ if (CONFIG.trialEnabled) {
     const frame = now => {
       rq = 0; if (!gl || el.hidden) return;
       if (tw) { const k = Math.min(1, (now - tw.s) / 750), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; for (const key of ["yaw", "pitch", "dist"]) cam[key] = tw.a[key] + (tw.b[key] - tw.a[key]) * e; cam.t = tw.a.t.map((v, i) => v + (tw.b.t[i] - v) * e); if (k < 1) draw(); else tw = null; }
+      const PJ = lvl === "r" && selR && selR.proj && pj.id === selR.proj && pj.tex ? pj : null;
+      if (PJ && pj.dirty) depthPass();
+      gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER, buf); [["p", 0], ["n", 3], ["c", 6]].forEach(([k, o]) => { gl.enableVertexAttribArray(loc[k]); gl.vertexAttribPointer(loc[k], 3, gl.FLOAT, false, 36, o * 4); });
+      gl.uniform1i(loc.uP, PJ ? 1 : 0);
+      if (PJ) { gl.uniformMatrix4fv(loc.PM, false, new Float32Array(pj.M)); gl.uniform3fv(loc.PE, new Float32Array(pj.E)); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, pj.tex); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, pj.dtex); }
       gl.viewport(0, 0, W, Hh); const L = document.documentElement.classList.contains("light");
       gl.clearColor(L ? .93 : .03, L ? .95 : .05, L ? .97 : .1, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniformMatrix4fv(loc.M, false, new Float32Array(mvp())); gl.drawArrays(gl.TRIANGLES, 0, N);
       labels();
+    };
+    // ===== عرض التصميم على المجسّم =====
+    let dprog, pj = { id: null, tex: null, dtex: null, fbo: null, M: null, E: null, dirty: true };
+    const depthPass = () => {
+      const S = 1024;
+      if (!pj.fbo) {
+        pj.fbo = gl.createFramebuffer(); pj.dtex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, pj.dtex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, S, S, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST));
+        [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+        const rb = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, rb); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, S, S);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, pj.fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, pj.dtex, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb);
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, pj.fbo); gl.viewport(0, 0, S, S); gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(dprog); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(loc.dp); gl.vertexAttribPointer(loc.dp, 3, gl.FLOAT, false, 36, 0);
+      gl.uniformMatrix4fv(loc.dM, false, new Float32Array(pj.M)); gl.drawArrays(gl.TRIANGLES, 0, N);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); pj.dirty = false;
+    };
+    const setProj = async m => {
+      if (!m || !m.cam) { pj.id = null; draw(); return; }
+      const d = await idb.get(m.id); if (!d || !gl) return;
+      const im = await new Promise(res => { const x = new Image(); x.onload = () => res(x); x.onerror = () => res(null); x.src = d; }); if (!im) return;
+      if (!pj.tex) pj.tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, pj.tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+      pj.id = m.id; pj.M = mvp(m.cam, m.a, m.k || 1, .05); pj.E = eyeOf(m.cam); pj.dirty = true; draw();
     };
     const go = (b, now) => { const a = { t: cam.t.slice(), yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist }; let dy = b.yaw - a.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); b.yaw = a.yaw + dy; if (now) { Object.assign(cam, b); tw = null; } else tw = { a, b, s: performance.now() }; draw(); };
 
@@ -4055,7 +4094,15 @@ if (CONFIG.trialEnabled) {
     /* ===== التنقل: الدور ← الشقة ← الغرفة ===== */
     const viewAll = now => { lvl = "b"; selU = null; selR = null; build(); const p = cur.plan; go({ t: [p.W / 2, 0, p.D / 2], yaw: .55, pitch: 1.0, dist: Math.max(p.W, p.D) * 1.25 + 6 }, now); panel(); };
     const openUnit = u => { lvl = "u"; selU = u; selR = null; build(); go({ t: [u.x + u.w / 2, 0, u.z + u.d / 2], yaw: u.flip ? Math.PI + .35 : .35, pitch: .95, dist: Math.max(u.w, u.d) * 1.15 + 3 }); panel(); };
-    const openRoom = r => { lvl = "r"; selR = r; build(); const u = selU; go({ t: [u.x + r.x + r.w / 2, 1.15, u.z + r.z + r.d / 2], yaw: r.door === "-" ? Math.PI : 0, pitch: .16, dist: Math.max(.6, Math.min(r.w, r.d) * .42) }); panel(); };
+    // أفضل زاوية: الكاميرا في زاوية الغرفة جهة الباب، على ارتفاع عين الإنسان، وتشوف الجدار اللي قدّامها كامل (مثل مصوّر العقارات)
+    const bestView = (r, side = 1) => {
+      const u = selU, base = r.door === "-" ? Math.PI : 0, yaw = base + side * .62, pitch = .2;
+      const hx = r.w / 2 - .35, hz = r.d / 2 - .35, sy = Math.abs(Math.sin(yaw)) || 1e-3, cy = Math.abs(Math.cos(yaw)) || 1e-3;
+      const dist = Math.max(.5, Math.min(hx / sy, hz / cy) / Math.cos(pitch));
+      return { t: [u.x + r.x + r.w / 2, 1.05, u.z + r.z + r.d / 2], yaw, pitch, dist };
+    };
+    let bvSide = 1;
+    const openRoom = r => { lvl = "r"; selR = r; build(); bvSide = 1; const m = r.proj && r.imgs.find(q => q.id === r.proj); if (m && m.cam) { setProj(m); go({ ...m.cam, t: m.cam.t.slice() }); } else { pj.id = null; go(bestView(r, bvSide)); } panel(); };
 
     /* ===== اللوحة اللي تحت المجسّم ===== */
     const crumbs = () => `<button type="button" data-f="all">${esc(cur.name)}</button>` + (selU ? ` › <button type="button" data-f="unit">${esc(selU.name)}</button>` : "") + (selR ? ` › <b>${esc(selR.name)}</b>` : "");
@@ -4067,8 +4114,9 @@ if (CONFIG.trialEnabled) {
       else {
         const keepNote = ($("flrNote") || {}).value || "";
         p.innerHTML = `<p class="fl-hint">لف الكاميرا للزاوية اللي تبيها، وبعدها اضغط «صمّمها واقعي» — نحوّل نفس اللقطة لصورة واقعية بستايل ${esc(selU.sty)}</p>
-          <div class="fl-acts"><button type="button" class="st-go" data-f="ai">${IC.sparkles}<span>صمّمها واقعي · 5 نقاط</span></button><label class="fl-up">${IC.images}<span>أضف صور</span><input type="file" accept="image/*" multiple hidden data-f="photo"></label></div>
+          <div class="fl-acts"><button type="button" class="st-go" data-f="ai">${IC.sparkles}<span>صمّمها واقعي · 5 نقاط</span></button><button type="button" class="fl-up" data-f="best">📐 <span>أفضل زاوية</span></button><label class="fl-up">${IC.images}<span>أضف صور</span><input type="file" accept="image/*" multiple hidden data-f="photo"></label></div>
           ${ITEMS[selR.t] ? `<p class="fl-sub">الأثاث في هذي الغرفة — اضغط عشان تشيل أو ترجع</p><div class="st-sug fl-items">${ITEMS[selR.t].map(k => `<button type="button" data-item="${esc(k)}" class="${(selR.off || []).includes(k) ? "off" : "on"}">${(selR.off || []).includes(k) ? "＋ " : "✓ "}${esc(k)}</button>`).join("")}</div>` : ""}
+          ${selR.proj && selR.imgs.some(q => q.id === selR.proj) ? `<p class="fl-sub fl-pj">🧊 التصميم معروض على المجسّم — لف وشوفه من زوايا ثانية · <button type="button" class="fl-lnk" data-f="pjcam">ارجع لزاوية التصميم</button> · <button type="button" class="fl-lnk" data-f="pjoff">إخفاء</button></p>` : ""}
           ${selR.inspo ? `<p class="fl-sub">⭐ التصميم يستلهم الديكور من صورتك المختارة <button type="button" class="fl-lnk" data-f="noinspo">إلغاء</button></p>` : ""}
           <textarea class="fl-note" id="flrNote" rows="2" maxlength="400" placeholder="ملاحظات للتصميم (اختياري): ألوان، خامات، إضاءة…"></textarea>
           <div class="fl-strip" id="flrStrip"></div>`;
@@ -4079,27 +4127,37 @@ if (CONFIG.trialEnabled) {
       const s = $("flrStrip"); if (!s || !selR) return;
       if (!selR.imgs.length) { s.innerHTML = `<p class="fl-empty">ما فيه صور لهذي الغرفة للحين — صمّمها بالذكاء أو أضف صورك.</p>`; return; }
       const rows = await Promise.all(selR.imgs.map(async (m, i) => ({ m, i, d: await idb.get(m.id) })));
-      s.innerHTML = rows.map(({ m, i, d }) => d ? `<figure class="fl-th" data-th="${i}"><img src="${d}" alt=""><figcaption>${m.ai ? "✨ تصميم" : selR.inspo === m.id ? "⭐ مرجع الستايل" : "📷 صورتك"}</figcaption></figure>` : "").join("");
+      s.innerHTML = rows.map(({ m, i, d }) => d ? `<figure class="fl-th" data-th="${i}"><img src="${d}" alt=""><figcaption>${m.ai ? (selR.proj === m.id ? "🧊 على المجسّم" : "✨ تصميم") : selR.inspo === m.id ? "⭐ مرجع الستايل" : "📷 صورتك"}</figcaption></figure>` : "").join("");
     };
     const view = async i => {
       const m = selR.imgs[i], d = m && await idb.get(m.id); if (!d) return;
-      const v = $("flrView"); v.innerHTML = `<div class="fl-vin"><img src="${d}" alt="">${m.ai ? "" : `<div class="fl-vb fl-vb2"><button type="button" class="st-go" data-fromp="${i}">${IC.sparkles}<span>صمّم من هذي الصورة · 5 نقاط</span></button><label class="fl-chk"><input type="checkbox" id="flrKeep"> حافظ على الأثاث الموجود وغيّر الستايل بس</label><button type="button" class="st-back" data-inspo="${i}">${selR.inspo === m.id ? "⭐ هي مرجع الستايل" : "⭐ خلها مرجع ستايل للمجسّم"}</button></div>`}<div class="fl-vb"><a class="st-back" href="${d}" download="suhaylai-${m.id}.jpg">تحميل</a><button type="button" class="st-back" data-del="${i}">حذف</button><button type="button" class="st-back" data-close>إغلاق</button></div></div>`; v.hidden = false;
+      const v = $("flrView"); v.innerHTML = `<div class="fl-vin"><img src="${d}" alt="">${m.ai ? (m.cam ? `<div class="fl-vb fl-vb2"><button type="button" class="st-go" data-pjon="${i}">🧊 <span>${selR.proj === m.id ? "معروض على المجسّم — شوفه" : "اعرضه على المجسّم"}</span></button></div>` : "") : `<div class="fl-vb fl-vb2"><button type="button" class="st-go" data-fromp="${i}">${IC.sparkles}<span>صمّم من هذي الصورة · 5 نقاط</span></button><label class="fl-chk"><input type="checkbox" id="flrKeep"> حافظ على الأثاث الموجود وغيّر الستايل بس</label><button type="button" class="st-back" data-inspo="${i}">${selR.inspo === m.id ? "⭐ هي مرجع الستايل" : "⭐ خلها مرجع ستايل للمجسّم"}</button></div>`}<div class="fl-vb"><a class="st-back" href="${d}" download="suhaylai-${m.id}.jpg">تحميل</a><button type="button" class="st-back" data-del="${i}">حذف</button><button type="button" class="st-back" data-close>إغلاق</button></div></div>`; v.hidden = false;
     };
     const persist = () => { cur.at = Date.now(); const i = P.findIndex(q => q.id === cur.id); if (i >= 0) P[i] = cur; else P.unshift(cur); saveP(); };
 
     const aiDesign = async btn => {
       if (!phone) return; if (!selR) return;
       draw(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-      frame(performance.now()); const shot = cv.toDataURL("image/jpeg", .9);
-      const a = W / Hh, ratio = a > 1.2 ? "16:9" : a < .83 ? "9:16" : "1:1", note = ($("flrNote") || {}).value || "";
+      const ppj = pj.id; pj.id = null; frame(performance.now());
+      const a = W / Hh, ratio = a > 1.2 ? "16:9" : a < .83 ? "9:16" : "1:1", ra = ratio === "16:9" ? 16 / 9 : ratio === "9:16" ? 9 / 16 : 1, note = ($("flrNote") || {}).value || "";
+      // نقص اللقطة على نفس مقاس الصورة اللي بترجع، ونحفظ مكان الكاميرا عشان نعرض التصميم على المجسّم بالضبط
+      const cw = a > ra ? Math.round(Hh * ra) : W, ch = a > ra ? Hh : Math.round(W / ra), cc = document.createElement("canvas"); cc.width = cw; cc.height = ch;
+      cc.getContext("2d").drawImage(cv, (W - cw) / 2, (Hh - ch) / 2, cw, ch, 0, 0, cw, ch);
+      const shot = cc.toDataURL("image/jpeg", .9), shotCam = { t: cam.t.slice(), yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist }, shotK = ch / Hh;
+      pj.id = ppj; draw();
       const off = (selR.off || []).filter(k => (ITEMS[selR.t] || []).includes(k)), insp = selR.inspo ? await idb.get(selR.inspo) : "";
       const prompt = `حوّل هذي اللقطة ثلاثية الأبعاد البسيطة إلى صورة تصميم داخلي واقعية جداً لـ${selR.name} بستايل ${selU.sty}. حافظ على نفس زاوية الكاميرا ونفس أماكن الجدران والأبواب والنوافذ ونفس توزيع الأثاث، وحوّل الأشكال البسيطة إلى أثاث حقيقي فاخر بخامات واقعية، إضاءة طبيعية ناعمة، أحجام واقعية ومتناسبة، ألوان غنية وتباين واضح، بدون أي كتابة.${off.length ? ` الغرفة بدون: ${off.join("، ")} — لا تضفها.` : ""}${insp ? " استلهم الديكور والألوان والخامات وشكل الأثاث من الصورة المرجعية الثانية." : ""}${note ? " ملاحظات: " + note : ""}`;
       btn.disabled = true; const sp = btn.querySelector("span"), old = sp.textContent; sp.textContent = "يصمّم… (دقيقة تقريباً)";
-      const { ok, j } = await mediaFetch({ action: "image", prompt, ratio, quality: "pro", purpose: "decor", ref: shot, ...(insp ? { ref2: await shrink(insp, 1024) } : {}) }).catch(() => ({ ok: false, j: {} }));
+      const EN_R = { bed: "bedroom", living: "living room", majlis: "traditional Arabian majlis sitting room", kitchen: "kitchen", bath: "bathroom" };
+      const EN_S = { "مودرن": "modern", "خليجي فاخر": "luxury Gulf Arabian", "نيو كلاسيك": "neoclassical", "مينيمال": "minimalist", "اسكندنافي": "Scandinavian", "صناعي": "industrial" };
+      const EN_I = { "سرير": "a double bed with headboard", "كمودينات": "two nightstands", "دولاب": "a tall wardrobe", "سجادة": "a rug", "كنب": "an L-shaped sofa", "طاولة": "a low table", "تلفزيون": "a TV on a low TV unit", "نبتة": "a potted plant", "جلسة": "U-shaped low floor seating with back cushions", "خزائن": "kitchen cabinets with countertop and upper cabinets", "ثلاجة": "a tall fridge", "طاولة طعام": "a small dining table with chairs", "مغسلة": "a vanity sink with mirror", "كرسي حمام": "a toilet", "شاور": "a glass shower" };
+      const all = ITEMS[selR.t] || [], here = all.filter(k => !off.includes(k)).map(k => EN_I[k]).filter(Boolean), gone = off.map(k => EN_I[k]).filter(Boolean);
+      const scene = `Turn this untextured 3D blockout render into a photorealistic interior photograph of a ${EN_S[selU.sty] || "modern"} ${EN_R[selR.t] || "room"}. CRITICAL: keep EXACTLY the same camera position, viewing angle, lens and framing as the input image; keep the same room shape, the same walls, and the same window and door openings in the same places. Every block in the input is a piece of furniture: keep each one in the same position with the same size and proportions, just make it real.${here.length ? " The blocks are: " + here.join(", ") + "." : ""}${gone.length ? " There is NO " + gone.join(", no ") + " in this room — do not add them." : ""} The flat colored surfaces are walls, floor and rug. Use realistic high-end materials and textures, soft natural daylight through the window, warm ambient lighting, rich contrast, sharp details, professional interior photography.${insp ? " Take the decor style, colors, materials and furniture design from the second reference image, but keep the layout and camera of the first image." : ""} No text, no watermark.`;
+      const { ok, j } = await mediaFetch({ action: "image", prompt, scene, note, ratio, quality: "pro", purpose: "decor", ref: shot, ...(insp ? { ref2: await shrink(insp, 1024) } : {}) }).catch(() => ({ ok: false, j: {} }));
       btn.disabled = false; sp.textContent = old;
       if (ok && j.data) {
         const id = "f" + Date.now().toString(36), data = await autoLevels(j.data); await idb.put(id, data);
-        selR.imgs.unshift({ id, ai: 1 }); persist(); strip();
+        const it = { id, ai: 1, cam: shotCam, a: ra, k: shotK }; selR.imgs.unshift(it); selR.proj = id; persist(); strip(); setProj(it); panel();
         GAL.unshift({ type: "image", id, ratio, prompt: `${selU.name} · ${selR.name} · ${selU.sty}`, base: prompt, decor: 1 }); galSave();
         if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); if (j.cost) toast(`انخصم ${j.cost} نقطة · باقي ${fmtN(j.points)} نقطة`, "info"); }
         view(0);
@@ -4148,14 +4206,17 @@ if (CONFIG.trialEnabled) {
     el.addEventListener("click", e => {
       const t = e.target;
       const g = t.closest("[data-go]"); if (g && cur) { const id = g.dataset.go, u = cur.plan.units.find(q => q.id === id); if (u) return openUnit(u); for (const U of cur.plan.units) { const r = U.rooms.find(q => q.id === id); if (r) { if (selU !== U) selU = U; return openRoom(r); } } }
-      const f = t.closest("[data-f]"); if (f) { const k = f.dataset.f; if (k === "all") return viewAll(); if (k === "unit") return openUnit(selU); if (k === "ai") return aiDesign(f); if (k === "home") return home(); if (k === "noinspo" && selR) { selR.inspo = null; persist(); return panel(); } }
+      const f = t.closest("[data-f]"); if (f) { const k = f.dataset.f; if (k === "all") return viewAll(); if (k === "unit") return openUnit(selU); if (k === "ai") return aiDesign(f); if (k === "home") return home();
+        if (k === "pjoff" && selR) { selR.proj = null; persist(); setProj(null); return panel(); }
+        if (k === "pjcam" && selR) { const m = selR.imgs.find(q => q.id === selR.proj); if (m && m.cam) go({ ...m.cam, t: m.cam.t.slice() }); return; } if (k === "best" && selR) { bvSide = -bvSide; return go(bestView(selR, bvSide)); } if (k === "noinspo" && selR) { selR.inspo = null; persist(); return panel(); } }
       const s2 = t.closest("[data-sty2]"); if (s2 && selU) { selU.sty = s2.dataset.sty2; persist(); build(); draw(); return panel(); }
       const sf = t.closest("[data-styf]"); if (sf) { $("flrStyF").querySelectorAll("button").forEach(b => b.classList.toggle("on", b === sf)); return; }
       const th = t.closest("[data-th]"); if (th) return view(+th.dataset.th);
       const it = t.closest("[data-item]"); if (it && selR) { const k = it.dataset.item, o = selR.off || (selR.off = []), x = o.indexOf(k); if (x >= 0) o.splice(x, 1); else o.push(k); persist(); build(); draw(); return panel(); }
+      const po = t.closest("[data-pjon]"); if (po && selR) { const m = selR.imgs[+po.dataset.pjon]; selR.proj = m.id; persist(); $("flrView").hidden = true; setProj(m); go({ ...m.cam, t: m.cam.t.slice() }); return panel(); }
       const fp = t.closest("[data-fromp]"); if (fp) return fromPhoto(+fp.dataset.fromp, fp);
       const ins = t.closest("[data-inspo]"); if (ins && selR) { const m = selR.imgs[+ins.dataset.inspo]; selR.inspo = selR.inspo === m.id ? null : m.id; persist(); $("flrView").hidden = true; toast(selR.inspo ? "تمام ⭐ «صمّمها واقعي» بيستلهم الديكور من هذي الصورة" : "شلنا مرجع الستايل", "info"); return panel(); }
-      const del = t.closest("[data-del]"); if (del) { const dm = selR.imgs[+del.dataset.del]; if (dm && selR.inspo === dm.id) selR.inspo = null; selR.imgs.splice(+del.dataset.del, 1); persist(); $("flrView").hidden = true; return strip(); }
+      const del = t.closest("[data-del]"); if (del) { const dm = selR.imgs[+del.dataset.del]; if (dm && selR.inspo === dm.id) selR.inspo = null; if (dm && selR.proj === dm.id) { selR.proj = null; setProj(null); } selR.imgs.splice(+del.dataset.del, 1); persist(); $("flrView").hidden = true; return strip(); }
       if (t.closest("[data-close]") || t.id === "flrView") { $("flrView").hidden = true; return; }
       const op = t.closest("[data-open]"); if (op) return openProj(P[+op.dataset.open]);
       const pd = t.closest("[data-pdel]"); if (pd) { if (confirm("تحذف هذا المشروع؟")) { P.splice(+pd.dataset.pdel, 1); saveP(); home(); } return; }
