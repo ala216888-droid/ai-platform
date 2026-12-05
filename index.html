@@ -1709,7 +1709,8 @@ Authorization: Bearer sk_suhayl_••••
             <h3><span class="chr-n">1</span> صمّم شخصيتك</h3>
             <label class="dec-up" id="chUp"><input type="file" id="chFile" accept="image/*" hidden><img id="chImg" alt="" hidden><span class="dec-ph"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><b>صورتك (اختياري)</b><small>نحوّلك أنت لشخصية بنفس ملامحك — أو خلها فاضية ونصمم من الوصف</small></span><button type="button" class="dec-x" id="chX" hidden aria-label="شيل الصورة">×</button></label>
             <div class="dec-g"><p>الستايل</p><div class="st-sug" id="chSty"></div></div>
-            <textarea id="chDesc" rows="2" maxlength="400" placeholder="وصف الشخصية: شاب بثوب أبيض وشماغ أحمر، مبتسم، يحمل جوال…"></textarea>
+            <div id="chOpts"></div>
+            <textarea id="chDesc" rows="2" maxlength="400" placeholder="تفاصيل زيادة (اختياري): مبتسم، يلبس نظارة، يحمل جوال، لون الثوب كحلي…"></textarea>
             <button type="button" class="st-go" id="chGo"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/><path d="M10 7h.01"/><path d="M14 7h.01"/><path d="M10 10a2.5 2.5 0 0 0 4 0"/></svg><span>صمّم الشخصية · 5 نقاط</span></button>
           </section>
           <p class="ap-lbl st-lbl">شخصياتي</p><div class="chr-list" id="chList"></div>
@@ -4020,10 +4021,21 @@ if (CONFIG.trialEnabled) {
     const STY = [["كرتون 3D", "high quality 3D animated feature film character, soft studio lighting, smooth stylized shapes, expressive eyes"], ["أنمي", "anime style character, clean line art, cel shading, vibrant colors"], ["كرتون مسطح", "flat 2D cartoon illustration character, bold clean outlines, simple shapes, bright colors"], ["واقعي", "photorealistic character, cinematic lighting, high detail"], ["صلصال", "claymation character, handmade clay texture, stop-motion look"], ["ألوان مائية", "watercolor illustrated character, soft painted textures"]];
     let L = []; try { L = JSON.parse(localStorage.getItem("ai_chars") || "[]"); } catch (e) {}
     const saveL = () => { try { localStorage.setItem("ai_chars", JSON.stringify(L.slice(0, 40))); } catch (e) {} };
-    const st = { sty: STY[0][0], img: "", sel: null, vid: "", ratio: "9:16" };
+    // اختيارات جاهزة للملامح والسمات (يختار بدل ما يكتب)
+    const OPT = [
+      ["الشخص", [["رجل", "an adult man"], ["امرأة", "an adult woman"], ["ولد", "a young boy about 9 years old"], ["بنت", "a young girl about 9 years old"], ["شاب", "a young man in his early 20s"], ["جد", "an elderly grandfather"], ["جدة", "an elderly grandmother"]]],
+      ["البنية", [["نحيف", "slim build"], ["متوسط", "average build"], ["رياضي", "athletic muscular build"], ["ممتلئ", "chubby full build"], ["طويل", "tall"], ["قصير", "short"]]],
+      ["البشرة", [["فاتحة", "fair skin"], ["حنطية", "olive wheat-toned skin"], ["سمراء", "tan brown skin"], ["داكنة", "dark skin"]]],
+      ["الشعر", [["قصير", "short neat hair"], ["طويل", "long hair"], ["مجعّد", "curly hair"], ["أصلع", "bald head"], ["غترة وعقال", "wearing a white ghutra with black agal on the head"], ["شماغ أحمر", "wearing a red-and-white shemagh on the head"], ["حجاب", "wearing a modest hijab"]]],
+      ["اللحية", [["بدون", "clean-shaven"], ["خفيفة", "light stubble beard"], ["كاملة", "full neat beard"], ["شنب", "mustache"]]],
+      ["اللبس", [["ثوب", "a white Saudi thobe"], ["عباية", "an elegant black abaya"], ["كاجوال", "casual t-shirt and jeans"], ["رسمي", "a formal suit"], ["رياضي", "sportswear and sneakers"], ["زي مدرسي", "a school uniform"], ["بشت", "a brown bisht cloak over a white thobe"]]],
+    ];
+    const st = { sty: STY[0][0], img: "", sel: null, vid: "", ratio: "9:16", opt: {} };
+    const optTxt = () => OPT.map(([g, xs]) => { const v = st.opt[g]; const x = v && xs.find(q => q[0] === v); return x ? x : null; }).filter(Boolean);
     const pts = j => { if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); if (j.cost) toast(`انخصم ${j.cost} نقطة · باقي ${fmtN(j.points)} نقطة`, "info"); } };
     const draw = async () => {
       $("chSty").innerHTML = STY.map(x => `<button type="button" data-chs class="${st.sty === x[0] ? "on" : ""}">${esc(x[0])}</button>`).join("");
+      $("chOpts").innerHTML = OPT.map(([g, xs]) => `<div class="dec-g"><p>${esc(g)}</p><div class="st-sug">${xs.map(x => `<button type="button" data-cho="${esc(g)}" class="${st.opt[g] === x[0] ? "on" : ""}">${esc(x[0])}</button>`).join("")}</div></div>`).join("");
       $("chImg").hidden = !st.img; if (st.img) $("chImg").src = st.img; $("chUp").querySelector(".dec-ph").hidden = !!st.img; $("chX").hidden = !st.img;
       if (st.sel && !L.some(c => c.id === st.sel)) st.sel = null;
       if (!st.sel && L[0]) st.sel = L[0].id;
@@ -4080,22 +4092,26 @@ if (CONFIG.trialEnabled) {
     $("cvX").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); st.vid = ""; draw(); });
     $("chr").addEventListener("click", e => {
       const s = e.target.closest("[data-chs]"); if (s) { st.sty = s.textContent; return draw(); }
+      const o = e.target.closest("[data-cho]"); if (o) { const g = o.dataset.cho; st.opt[g] = st.opt[g] === o.textContent ? undefined : o.textContent; return draw(); }
       const d = e.target.closest("[data-chd]"); if (d) { e.stopPropagation(); if (!confirm("تحذف هذي الشخصية؟")) return; L = L.filter(c => c.id !== d.dataset.chd); saveL(); return draw(); }
       if (e.target.closest("a[download]")) return;
       const c = e.target.closest("[data-chp]"); if (c) { st.sel = c.dataset.chp; draw(); }
     });
     $("chGo").addEventListener("click", async () => {
       if (!phone) return; const btn = $("chGo"), sp = btn.querySelector("span"), old = sp.textContent, desc = $("chDesc").value.trim();
-      if (!st.img && desc.length < 3) { toast("اكتب وصف للشخصية أو ارفع صورتك", "info"); return $("chDesc").focus(); }
+      const tr = optTxt();
+      if (!st.img && desc.length < 3 && !tr.length) { toast("اختر ملامح الشخصية أو اكتب وصف", "info"); return $("chDesc").focus(); }
       const sty = STY.find(x => x[0] === st.sty) || STY[0];
-      const scene = `Character design: one single character, full body from head to feet, standing and facing the camera, relaxed neutral pose, centered, plain soft light-gray studio background, nothing else in the scene. Style: ${sty[1]}.${st.img ? " Base the character's face, hair, skin tone, age and features on the person in the reference photo so it clearly looks like them, transformed into this style." : ""} Clean, consistent design that can be animated. No text, no watermark.`;
+      const trEn = tr.length ? ` The character: ${tr.map(x => x[1]).join(", ")}.` : "", trAr = tr.map(x => x[0]).join("، ");
+      const scene = `Character design: one single character, full body from head to feet, standing and facing the camera, relaxed neutral pose, centered, plain soft light-gray studio background, nothing else in the scene. Style: ${sty[1]}.${trEn}${st.img ? " Base the character's face, hair, skin tone, age and features on the person in the reference photo so it clearly looks like them, transformed into this style." : ""} Clean, consistent design that can be animated. No text, no watermark.`;
       btn.disabled = true; sp.textContent = "يصمّم… (دقيقة تقريباً)";
-      const { ok, j } = await mediaFetch({ action: "image", prompt: desc || "شخصية من صورتي", scene, note: desc, ratio: "9:16", quality: "pro", purpose: "char", ...(st.img ? { ref: st.img } : {}) }).catch(() => ({ ok: false, j: {} }));
+      const full = [trAr, desc].filter(Boolean).join("، ");
+      const { ok, j } = await mediaFetch({ action: "image", prompt: full || "شخصية من صورتي", scene, note: desc, ratio: "9:16", quality: "pro", purpose: "char", ...(st.img ? { ref: st.img } : {}) }).catch(() => ({ ok: false, j: {} }));
       btn.disabled = false; sp.textContent = old;
       if (ok && j.data) {
         const id = "ch" + Date.now().toString(36); await idb.put(id, j.data);
-        L.unshift({ id, sty: st.sty, desc, at: Date.now() }); saveL(); st.sel = id; pts(j); draw();
-        GAL.unshift({ type: "image", id, ratio: "9:16", prompt: `شخصية · ${st.sty}${desc ? " · " + desc : ""}`, base: desc }); galSave();
+        L.unshift({ id, sty: st.sty, desc: full, at: Date.now() }); saveL(); st.sel = id; pts(j); draw();
+        GAL.unshift({ type: "image", id, ratio: "9:16", prompt: `شخصية · ${st.sty}${full ? " · " + full : ""}`, base: full }); galSave();
         toast("جاهزة 🎉 اختارها وارفع مقطعك تحت عشان نركّبها مكانك", "info");
       } else { authErr(j); toast(window.__qErr(j) || errs[j.error] || "تعذّر التصميم، حاول مرة ثانية.", "info"); }
     });
@@ -4107,14 +4123,15 @@ if (CONFIG.trialEnabled) {
       const note = $("cvNote").value.trim();
       btn.disabled = true; sp.textContent = "يرفع المقطع…";
       const t1 = setTimeout(() => { sp.textContent = "يرسله للذكاء… (ممكن دقيقة)"; }, 8000);
-      const { ok, j } = await mediaFetch({ action: "char_video", prompt: note || "ركّب الشخصية", ratio: st.ratio, video: st.vid, char: await shrink(cimg, 1024) }).catch(() => ({ ok: false, j: {} }));
+      const cc = L.find(x => x.id === st.sel), cdesc = cc ? `${cc.sty}${cc.desc ? "، " + cc.desc : ""}` : "";
+      const { ok, j } = await mediaFetch({ action: "char_video", prompt: note || "ركّب الشخصية", ratio: st.ratio, video: st.vid, char: await shrink(cimg, 1024), desc: cdesc }).catch(() => ({ ok: false, j: {} }));
       clearTimeout(t1); btn.disabled = false; sp.textContent = old;
       if (ok && j.job) {
         const c = L.find(x => x.id === st.sel);
         GAL.unshift({ type: "video", job: j.job, status: "pending", ratio: st.ratio, prompt: `مقطعي بشخصية ${c ? c.sty : ""}${note ? " · " + note : ""}`, base: note, char: 1 }); galSave();
         pts(j); st.vid = ""; $("cvNote").value = ""; draw();
         toast("بدأ التركيب 🎬 ياخذ من دقيقتين إلى 5 دقائق، ويطلع تحت", "info");
-      } else { authErr(j); toast(j.error === "video_subs" ? "تركيب الشخصيات للمشتركين 🌟" : j.error === "bad_video" ? "المقطع ما انقرأ، جرّب مقطع MP4 أصغر" : window.__qErr(j) || errs[j.error] || "تعذّر التركيب، حاول مرة ثانية.", "info"); }
+      } else { authErr(j); toast(j.error === "video_subs" ? "تركيب الشخصيات للمشتركين 🌟" : j.error === "bad_video" ? "المقطع ما انقرأ، جرّب مقطع MP4 أصغر" : window.__qErr(j) || (j.error === "media_failed" ? `ما قدرنا نركّب الشخصية الحين (رمز ${j.detail || "؟"}) — رجّعنا نقاطك. جرّب مقطع أقصر أو شخصية بصورة وحدة من الأمام.` : errs[j.error]) || "تعذّر التركيب، حاول مرة ثانية.", "info"); }
     });
     return { open: () => draw() };
   })();
