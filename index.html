@@ -1771,7 +1771,7 @@ Authorization: Bearer sk_suhayl_••••
           </div>
           <div id="chPaneMotion" hidden>
             <section class="ch-card"><p class="ch-h">مقطع الحركة <small>اختياري — لو رفعته الحركة تنقل كما هي، وبدونه نصنع المقطع من الصور والوصف</small></p>
-              <label class="ch-up ch-vid" id="cvUp"><input type="file" id="cvFile" accept="video/*" hidden><video id="cvVid" muted playsinline loop hidden></video><span class="ch-dur" id="cvDur" hidden></span><span class="ch-ph"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><b>ارفع مقطعك</b><small>لين 10 ثواني — استخدم مقاطعك أنت بس</small></span><button type="button" class="dec-x" id="cvX" hidden aria-label="شيل المقطع">×</button></label>
+              <label class="ch-up ch-vid" id="cvUp"><input type="file" id="cvFile" accept="video/*" hidden><video id="cvVid" muted playsinline loop hidden></video><span class="ch-dur" id="cvDur" hidden></span><span class="ch-ph"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><b>ارفع مقطعك</b><small>من 3 لين 30 ثانية — استخدم مقاطعك أنت بس</small></span><button type="button" class="dec-x" id="cvX" hidden aria-label="شيل المقطع">×</button></label>
               <div class="cv-len" id="cvLen"></div></section>
             <section class="ch-card"><p class="ch-h">الشخصيات والصور <small id="cvCount">0/8</small></p>
               <div id="cvRefs"></div><input type="file" id="cvRefFile" accept="image/*" multiple hidden></section>
@@ -4116,7 +4116,7 @@ if (CONFIG.trialEnabled) {
     const optSel = () => OPT.map(([g, xs]) => { const v = st.opt[g]; return v ? xs.find(q => q[0] === v) : null; }).filter(Boolean);
     const pts = j => { if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); if (j.cost) toast(`انخصم ${j.cost} نقطة · باقي ${fmtN(j.points)} نقطة`, "info"); } };
   const ROLE = { product: ["", "منتج"], place: ["", "المكان"], object: ["", "شي ثاني"] };
-    const secs = () => st.vid ? Math.max(3, Math.min(10, Math.round(st.dur || 5))) : st.len;
+    const secs = () => st.vid ? Math.max(3, Math.min(30, Math.round(st.dur || 5))) : st.len;
     const draw = async () => {
       document.querySelectorAll("[data-cht]").forEach(b => b.classList.toggle("on", b.dataset.cht === st.tab));
       $("chPaneChar").hidden = st.tab !== "char"; $("chPaneMotion").hidden = st.tab !== "motion";
@@ -4153,14 +4153,14 @@ if (CONFIG.trialEnabled) {
     };
     const readFile = f => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => res(""); fr.readAsDataURL(f); });
     // مقاطع الجوال ثقيلة: نصغّرها في المتصفح لـ720p (بدون صوت) قبل الرفع
-    const shrinkVideo = (f, onP) => new Promise(res => {
+    const shrinkVideo = (f, long, onP) => new Promise(res => {
       const mime = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
       if (!mime) return res(null);
       const url = URL.createObjectURL(f), v = document.createElement("video"); v.muted = true; v.playsInline = true; v.src = url;
       v.onloadedmetadata = () => {
-        const k = Math.min(1, 720 / Math.min(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");
+        const k = Math.min(1, (long ? 540 : 720) / Math.min(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");
         c.width = Math.round(v.videoWidth * k / 2) * 2; c.height = Math.round(v.videoHeight * k / 2) * 2;
-        const x = c.getContext("2d"), rec = new MediaRecorder(c.captureStream(24), { mimeType: mime, videoBitsPerSecond: 2_500_000 }), parts = [];
+        const x = c.getContext("2d"), rec = new MediaRecorder(c.captureStream(24), { mimeType: mime, videoBitsPerSecond: long ? 1_800_000 : 2_500_000 }), parts = [];
         rec.ondataavailable = e => e.data.size && parts.push(e.data);
         rec.onstop = () => { URL.revokeObjectURL(url); res(new Blob(parts, { type: mime.split(";")[0] })); };
         let raf = 0; const loop = () => { x.drawImage(v, 0, 0, c.width, c.height); onP && onP(Math.min(99, Math.round(v.currentTime / v.duration * 100))); if (!v.ended) raf = requestAnimationFrame(loop); };
@@ -4191,13 +4191,13 @@ if (CONFIG.trialEnabled) {
       const meta = await new Promise(res => { const v = document.createElement("video"); v.preload = "metadata"; v.onloadedmetadata = () => res({ d: v.duration, w: v.videoWidth, h: v.videoHeight }); v.onerror = () => res(null); v.src = url; });
       URL.revokeObjectURL(url);
       if (!meta) return toast("ما قدرنا نفتح المقطع، جرّب مقطع ثاني", "info");
-      if (meta.d > 10.5) return toast(`المقطع ${Math.round(meta.d)} ثانية — لازم يكون لين 10 ثواني. قصّه وارجع ارفعه`, "info");
+      if (meta.d > 30.5) return toast(`المقطع ${Math.round(meta.d)} ثانية — لازم يكون لين 30 ثانية. قصّه وارجع ارفعه`, "info");
       st.ratio = meta.w > meta.h * 1.2 ? "16:9" : meta.h > meta.w * 1.2 ? "9:16" : "1:1"; st.dur = meta.d;
       let blob = f;
-      if (f.size > 4 * 1024 * 1024) {
+      if (f.size > (meta.d > 12 ? 9 : 4) * 1024 * 1024) {
         const ph = $("cvUp").querySelector(".ch-ph b"), old = ph.textContent;
         ph.textContent = "نجهّز المقطع…"; $("cvGo").disabled = true;
-        const sm = await shrinkVideo(f, p => { ph.textContent = `نجهّز المقطع… ${p}%`; }).catch(() => null);
+        const sm = await shrinkVideo(f, meta.d > 12, p => { ph.textContent = `نجهّز المقطع… ${p}%`; }).catch(() => null);
         ph.textContent = old; $("cvGo").disabled = false;
         if (sm && sm.size > 50000 && sm.size < f.size) blob = sm;
       }
@@ -4269,6 +4269,36 @@ if (CONFIG.trialEnabled) {
         $("chRes").scrollIntoView({ behavior: "smooth", block: "center" });
       } else { authErr(j); draw(); toast(window.__qErr(j) || errs[j.error] || "تعذّر التصميم، حاول مرة ثانية.", "info"); }
     });
+    // المقطع الطويل (أكثر من 10 ثواني) نقسمه قطع متساوية (كل قطعة لين 10 ثواني) — كل قطعة تنرسل لحالها
+    const PART = 10;
+    const splitVideo = (dataUrl, dur, onP) => new Promise(res => {
+      const n = Math.ceil(dur / PART - 0.05), seg = dur / n;
+      const mime = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+      if (!mime) return res(null);
+      const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = dataUrl;
+      v.onerror = () => res(null);
+      v.onloadedmetadata = async () => {
+        const k = Math.min(1, 720 / Math.min(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");
+        c.width = Math.round(v.videoWidth * k / 2) * 2; c.height = Math.round(v.videoHeight * k / 2) * 2;
+        const x = c.getContext("2d"), out = [];
+        for (let i = 0; i < n; i++) {
+          const a = i * seg, b = Math.min(dur, (i + 1) * seg);
+          await new Promise(r => { v.onseeked = r; v.currentTime = a; });
+          x.drawImage(v, 0, 0, c.width, c.height);
+          const rec = new MediaRecorder(c.captureStream(24), { mimeType: mime, videoBitsPerSecond: 2_500_000 }), parts = [];
+          rec.ondataavailable = e => e.data.size && parts.push(e.data);
+          const done = new Promise(r => { rec.onstop = r; });
+          rec.start(250);
+          await v.play().catch(() => {});
+          await new Promise(r => { const loop = () => { x.drawImage(v, 0, 0, c.width, c.height); onP && onP(Math.min(99, Math.round(v.currentTime / dur * 100))); if (v.currentTime >= b - 0.02 || v.ended) return r(); requestAnimationFrame(loop); }; loop(); });
+          v.pause(); rec.stop(); await done;
+          const blob = new Blob(parts, { type: mime.split(";")[0] });
+          if (blob.size < 20000) return res(null);
+          out.push({ data: await readFile(blob), secs: b - a });
+        }
+        res(out);
+      };
+    });
     $("cvGo").addEventListener("click", async () => {
       if (!phone) return; const btn = $("cvGo"), sp = btn.querySelector("span"), old = sp.textContent;
       const IT = st.resolved || [];
@@ -4279,13 +4309,29 @@ if (CONFIG.trialEnabled) {
       btn.disabled = true; sp.textContent = st.vid ? "يرفع المقطع…" : "يجهّز…";
       const t1 = setTimeout(() => { sp.textContent = "يرسله للذكاء…"; }, 8000);
       const items = await Promise.all(IT.map(async it => ({ role: it.role, img: it.role === "char" ? await shrink(it.img, 1280) : it.img })));
-      const { ok, j } = await mediaFetch({ action: "char_video", prompt: note || "عدّل المقطع", ratio: st.vid ? st.ratio : (st.ratio || "9:16"), ...(st.vid ? { video: st.vid } : {}), secs: secs(), cq: st.q, items, desc: cdesc }).catch(() => ({ ok: false, j: {} }));
+      // مقطع طويل؟ نقسمه قطع
+      let segs = [{ data: st.vid, secs: secs() }];
+      if (st.vid && st.dur > PART + 0.5) {
+        const sl = await splitVideo(st.vid, st.dur, p => { sp.textContent = `يقسّم المقطع… ${p}%`; }).catch(() => null);
+        if (!sl || !sl.length) { clearTimeout(t1); btn.disabled = false; sp.textContent = old; return toast("ما قدرنا نقسم المقطع في متصفحك — جرّب كروم أو قصّه لين 10 ثواني", "info"); }
+        segs = sl;
+      }
+      const label = (note || (cc ? "مقطع بشخصية " + (cc.name || cc.sty) : "مقطع جديد")).slice(0, 110);
+      let made = 0, j = {}, ok = false;
+      for (let i = 0; i < segs.length; i++) {
+        if (segs.length > 1) sp.textContent = `يرسل الجزء ${i + 1} من ${segs.length}…`;
+        const partNote = segs.length > 1 ? `${note || "عدّل المقطع"} (هذا الجزء ${i + 1} من ${segs.length} من نفس المقطع — حافظ على نفس الشكل والمنتج والمكان بالضبط)` : (note || "عدّل المقطع");
+        ({ ok, j } = await mediaFetch({ action: "char_video", prompt: partNote, ratio: st.vid ? st.ratio : (st.ratio || "9:16"), ...(st.vid ? { video: segs[i].data } : {}), secs: Math.round(segs[i].secs) || secs(), cq: st.q, items, desc: cdesc }).catch(() => ({ ok: false, j: {} })));
+        if (!(ok && j.job)) break;
+        GAL.unshift({ type: "video", job: j.job, status: "pending", ratio: st.ratio, prompt: segs.length > 1 ? `${label} · الجزء ${i + 1}/${segs.length}` : label, base: note.slice(0, 900), char: 1 }); galSave(); pts(j); made++;
+      }
       clearTimeout(t1); btn.disabled = false; sp.textContent = old;
-      if (ok && j.job) {
-        GAL.unshift({ type: "video", job: j.job, status: "pending", ratio: st.ratio, prompt: (note || (cc ? "مقطع بشخصية " + (cc.name || cc.sty) : "مقطع جديد")).slice(0, 120), base: note.slice(0, 900), char: 1 }); galSave();
-        pts(j); st.vid = ""; st.dur = 0; $("cvNote").value = ""; draw();
-    toast("بدأ ياخذ من دقيقتين إلى 5 دقائق، ويطلع تحت في «مقاطعي»", "info");
-   } else { authErr(j); toast(j.error === "video_subs" ? "هذي الميزة للمشتركين" : j.error === "bad_video" ? "المقطع ما انقرأ، جرّب مقطع MP4 أصغر" : window.__qErr(j) || (j.error === "media_failed" ? `ما قدرنا نسوي المقطع الحين (رمز ${j.detail || "؟"}) — رجّعنا نقاطك.` : errs[j.error]) || "تعذّر، حاول مرة ثانية.", "info"); }
+      if (made) {
+        st.vid = ""; st.dur = 0; $("cvNote").value = ""; draw();
+        toast(made < segs.length ? `انرسل ${made} من ${segs.length} أجزاء — الباقي ما انرسل` : segs.length > 1 ? `انرسلت ${segs.length} أجزاء — كل جزء ياخذ من دقيقتين إلى 5 دقائق ويطلع في «مقاطعي»` : "بدأ ياخذ من دقيقتين إلى 5 دقائق، ويطلع تحت في «مقاطعي»", "info");
+        if (made === segs.length) return;
+      }
+      authErr(j); toast(j.error === "video_subs" ? "هذي الميزة للمشتركين" : j.error === "bad_video" ? "المقطع ما انقرأ، جرّب مقطع MP4 أصغر" : window.__qErr(j) || (j.error === "media_failed" ? `ما قدرنا نسوي المقطع الحين (رمز ${j.detail || "؟"}) — رجّعنا نقاطك.` : errs[j.error]) || "تعذّر، حاول مرة ثانية.", "info");
     });
     return { open: () => draw() };
   })();
