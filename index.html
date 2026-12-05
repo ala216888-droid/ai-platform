@@ -771,7 +771,35 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .st-h h2{margin:0;font-size:24px}.st-h p{margin:4px 0 0;color:var(--mute);font-size:14px}
 .st-ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(56,189,248,.15);color:var(--sky)}
 .st-ic.video{background:rgba(168,85,247,.16);color:#C4B5FD}.st-ic.decor,.ap-cr .ic.d{background:rgba(245,180,80,.15);color:#F5C77A}
-.ap-create .ap-cr.dec{grid-column:1/-1}
+.ap-create .ap-cr.dec{grid-column:1/-1}.ap-cr .ic.f,.st-ic.floor{background:rgba(52,211,153,.15);color:#6EE7B7}
+.studio.wide .st-in{max-width:1180px}
+.fl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.fl-grid label{display:grid;gap:5px;font-size:13px;color:var(--mute)}
+.fl-grid input,.fl-grid select{height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);padding:0 10px;font:14px "IBM Plex Sans Arabic",sans-serif}
+.fl-grid select option{background:#0F1A33;color:#fff}
+.fl-chk{display:inline-flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:14px;color:var(--ink);cursor:pointer}
+.fl-sub{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.fl-go{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}.fl-go .st-note{margin:0}
+.fl-proj{display:flex;gap:8px;margin-bottom:8px}.fl-open{flex:1;display:grid;gap:2px;text-align:start;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;font:inherit}.fl-open small{color:var(--mute)}
+.fl-del{width:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mute);cursor:pointer;display:grid;place-items:center}.fl-del .lu{width:16px;height:16px}
+.fl-empty{color:var(--mute);font-size:14px;margin:6px 0}
+.fl-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fl-crumb{flex:1;font-size:14px;color:var(--mute)}.fl-crumb button{border:0;background:none;color:var(--sky);cursor:pointer;font:600 14px "IBM Plex Sans Arabic",sans-serif;padding:2px}.fl-crumb b{color:var(--ink)}
+.fl-stage{position:relative;height:min(62vh,560px);border-radius:18px;overflow:hidden;border:1px solid rgba(96,165,250,.25);background:#070B16;touch-action:none}
+.fl-stage canvas{display:block;width:100%;height:100%;cursor:grab}.fl-stage canvas:active{cursor:grabbing}
+.fl-lbl{position:absolute;inset:0;pointer-events:none}
+.fl-tag{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:0;border-radius:99px;padding:5px 11px;background:rgba(8,13,28,.82);color:#fff;font:600 12.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);display:inline-flex;gap:5px;align-items:center}
+.fl-tag.u{font-size:14px;padding:7px 14px;background:linear-gradient(135deg,rgba(29,78,216,.92),rgba(14,165,233,.85))}.fl-tag small{opacity:.85;font-weight:400}
+.fl-msg{position:absolute;inset:auto 0 12px;text-align:center;color:#FCA5A5;margin:0}
+.fl-panel{margin-top:12px}.fl-hint{margin:0 0 8px;font-size:13.5px;color:var(--mute)}
+.fl-acts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.fl-up{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;font:600 14px "IBM Plex Sans Arabic",sans-serif}.fl-up .lu{width:18px;height:18px}
+.fl-note{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);padding:10px 12px;font:14px "IBM Plex Sans Arabic",sans-serif;resize:vertical}
+.fl-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.fl-th{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:#0B1220}.fl-th img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.fl-th figcaption{font-size:12px;padding:5px 8px;color:var(--mute)}
+.fl-view{position:fixed;inset:0;z-index:80;background:rgba(3,6,14,.88);display:grid;place-items:center;padding:16px}.fl-view[hidden]{display:none}
+.fl-vin{display:grid;gap:10px;justify-items:center;max-width:min(1100px,100%)}.fl-vin img{max-width:100%;max-height:78vh;border-radius:14px}.fl-vb{display:flex;gap:8px}.fl-vb a{text-decoration:none}
+@media (max-width:640px){.fl-stage{height:52vh}}
 .st-dec{display:grid;gap:10px;margin-bottom:10px}
 .dec-up{position:relative;display:grid;place-items:center;min-height:150px;border:1.5px dashed rgba(148,180,255,.35);border-radius:16px;background:rgba(255,255,255,.03);cursor:pointer;overflow:hidden;text-align:center}
 .dec-up:hover{border-color:rgba(96,165,250,.6)}
@@ -1134,6 +1162,15 @@ html.light .vwrap .vp{color:#0F172A}
 html.light .mstat .mplay{background:rgba(15,23,42,0.156);color:#0F172A}
 html.light .ap-cr{background:rgba(15,23,42,0.039)}
 html.light .ap-cr:hover{background:rgba(15,23,42,0.091)}
+html.light .fl-grid input,html.light .fl-grid select{background:rgba(15,23,42,0.065)}
+html.light .fl-grid select option{background:#FFFFFF;color:#0F172A}
+html.light .fl-open{background:rgba(15,23,42,0.039)}
+html.light .fl-del{background:rgba(15,23,42,0.039)}
+html.light .fl-tag{background:rgba(255,255,255,.82);color:#0F172A}
+html.light .fl-up{background:rgba(15,23,42,0.052)}
+html.light .fl-note{background:rgba(15,23,42,0.052)}
+html.light .fl-th{background:#FFFFFF}
+html.light .fl-view{background:rgba(255,255,255,.88)}
 html.light .dec-up{border:1.5px dashed rgba(15,23,42,0.315);background:rgba(15,23,42,0.039)}
 html.light .dec-x{color:#0F172A}
 html.light .st-back{background:rgba(15,23,42,0.052);color:#1E293B}
@@ -1599,6 +1636,7 @@ Authorization: Bearer sk_suhayl_••••
       <button type="button" class="ap-cr" data-studio="image"><span class="ic i"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg></span><span><b>الصور</b><small>صور واقعية وتصاميم</small></span></button>
       <button type="button" class="ap-cr" data-studio="video"><span class="ic v"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></svg></span><span><b>المقاطع</b><small>فيديو قصير بالذكاء</small></span></button>
       <button type="button" class="ap-cr dec" data-studio="decor"><span class="ic d"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M4 18v2" /><path d="M20 18v2" /></svg></span><span><b>الديكور</b><small>صمّم غرفتك وشقتك بالذكاء</small></span></button>
+      <button type="button" class="ap-cr dec" data-studio="floor"><span class="ic f"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /><path d="M9 9v.01" /><path d="M9 12v.01" /><path d="M9 15v.01" /><path d="M9 18v.01" /></svg></span><span><b>الأدوار 3D</b><small>صمّم دور كامل بشققه وادخل كل غرفة</small></span></button>
     </div>
     <div class="ap-sscroll">
     <p class="ap-lbl">محادثاتك <small>محفوظة على جهازك</small></p>
@@ -1651,6 +1689,7 @@ Authorization: Bearer sk_suhayl_••••
     <section class="studio" id="studio" hidden aria-labelledby="stTitle">
       <div class="st-in">
         <header class="st-h"><span class="st-ic" id="stIc"></span><div><h2 id="stTitle">الصور</h2><p id="stSub"></p></div><button type="button" class="st-back" id="stBack"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg><span>رجوع للمحادثة</span></button></header>
+        <div id="stMain">
         <form class="st-form" id="stForm">
           <div class="st-dec" id="stDec" hidden>
             <label class="dec-up" id="decUp"><input type="file" id="decFile" accept="image/*" hidden><img id="decImg" alt="" hidden><span class="dec-ph"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg><b>ارفع صورة غرفتك</b><small>أو صوّرها بجوالك — وبدون صورة نصمم لك من الوصف</small></span><button type="button" class="dec-x" id="decX" hidden aria-label="شيل الصورة">×</button></label>
@@ -1674,6 +1713,29 @@ Authorization: Bearer sk_suhayl_••••
         <p class="ap-lbl st-lbl" id="stGalLbl">أعمالك</p>
         <div class="st-grid" id="stGrid"></div>
         <p class="st-empty" id="stEmpty">ما سويت شي للحين — اكتب وصف فوق واضغط «أنشئ».</p>
+        </div>
+        <div class="flr" id="flr" hidden>
+          <div id="flrHome">
+            <form class="st-form fl-form" id="flrForm">
+              <div class="fl-grid">
+                <label>اسم المشروع<input id="flrName" maxlength="40" placeholder="مثال: عمارة الياسمين"></label>
+                <label>عدد الشقق في الدور<select id="flrUnits"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></label>
+                <label>غرف النوم لكل شقة<select id="flrBeds"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+                <label>مساحة الشقة (م²)<select id="flrArea"><option>90</option><option>120</option><option selected>150</option><option>180</option><option>220</option><option>280</option><option>350</option></select></label>
+              </div>
+              <label class="fl-chk"><input type="checkbox" id="flrMaj" checked> فيها مجلس</label>
+              <p class="fl-sub">الستايل</p><div class="st-sug" id="flrStyF"></div>
+              <div class="fl-go"><p class="st-note">رسم المخطط والمجسّم مجاني · الصورة الواقعية لكل غرفة 5 نقاط</p><button type="submit" class="st-go"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /><path d="M9 9v.01" /><path d="M9 12v.01" /><path d="M9 15v.01" /><path d="M9 18v.01" /></svg><span>ارسم الدور</span></button></div>
+            </form>
+            <p class="ap-lbl st-lbl">مشاريعك</p><div id="flrList"></div>
+          </div>
+          <div id="flrWork" hidden>
+            <div class="fl-top"><div class="fl-crumb" id="flrCrumb"></div><button type="button" class="st-back" data-f="home">كل المشاريع</button></div>
+            <div class="fl-stage"><canvas id="flrCv"></canvas><div class="fl-lbl" id="flrLbl"></div><p class="fl-msg" id="flrMsg"></p></div>
+            <div class="fl-panel" id="flrPanel"></div>
+          </div>
+          <div class="fl-view" id="flrView" hidden></div>
+        </div>
       </div>
     </section>
     <div class="ap-comp" id="apComp">
@@ -1687,6 +1749,7 @@ Authorization: Bearer sk_suhayl_••••
               <button type="button" class="vi" role="menuitem" data-pm="image"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span><b>صورة</b><small>ولّد صورة بالذكاء</small></span></button>
               <button type="button" class="vi" role="menuitem" data-pm="video"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></svg><span><b>مقطع</b><small>فيديو قصير بالذكاء</small></span></button>
               <button type="button" class="vi" role="menuitem" data-studio="decor"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M4 18v2" /><path d="M20 18v2" /></svg><span><b>ديكور</b><small>صمّم غرفتك بصورة واقعية</small></span></button>
+              <button type="button" class="vi" role="menuitem" data-studio="floor"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /><path d="M9 9v.01" /><path d="M9 12v.01" /><path d="M9 15v.01" /><path d="M9 18v.01" /></svg><span><b>دور 3D</b><small>مخطط شقق ومجسّم تدخله</small></span></button>
               <button type="button" class="vi" role="menuitem" data-pm="gallery"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /> <circle cx="13" cy="7" r="1" fill="currentColor" /> <rect x="8" y="2" width="14" height="14" rx="2" /></svg><span><b>من أعمالك</b><small>اختر صورة أو مقطع سويته وعدّله</small></span></button>
             <button type="button" class="vi" role="menuitem" data-pm="shot" hidden><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 8h3"/><path d="M7 8v3"/><path d="M17 12h-3"/><path d="M17 12V9"/></svg><span><b>لقطة شاشة</b><small>صوّر شاشتك واسأل عنها</small></span></button>
             <button type="button" class="vi" role="menuitem" data-pm="cam" hidden><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span><b>التقاط صورة</b><small>صوّر بالكاميرا واسأل عنها</small></span></button>
@@ -2711,6 +2774,7 @@ if (CONFIG.trialEnabled) {
   let chats = [], cur = null;
   const LOGO = '<svg viewBox="0 0 80 80" fill="none"><use href="#logo"/></svg>';
   const IC = {
+    cube: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /><path d="M9 9v.01" /><path d="M9 12v.01" /><path d="M9 15v.01" /><path d="M9 18v.01" /></svg>',
     home: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M4 18v2" /><path d="M20 18v2" /></svg>',
     images: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /> <circle cx="13" cy="7" r="1" fill="currentColor" /> <rect x="8" y="2" width="14" height="14" rx="2" /></svg>', plus: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg>', clip: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg>', x: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>', wand: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></svg>',
     up: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /> <path d="M7 10v12" /></svg>', down: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" /> <path d="M17 14V2" /></svg>', edit: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></svg>', again: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg>',
@@ -3676,6 +3740,7 @@ if (CONFIG.trialEnabled) {
     image: { t: "الصور", sub: "اوصف الصورة بالتفصيل، وكل ما وصفت أكثر طلعت أحلى.", ph: "مثال: صورة واقعية لعطر عود على رخام أسود، إضاءة ذهبية ناعمة، خلفية داكنة فخمة", ic: "img", note: "كل رقم له عدد محدود من الصور باليوم.", sug: ["منتج على خلفية فخمة", "إعلان مطعم شاورما", "شعار بسيط لمتجر عطور", "صورة واقعية لقهوة عربية"] },
     video: { t: "المقاطع", sub: "اوصف المشهد والحركة، والمقطع ياخذ عادة من دقيقة إلى 3 دقائق.", ph: "مثال: لقطة سينمائية بطيئة لفنجان قهوة عربية يتصاعد منه البخار على طاولة خشب", ic: "clap", note: "المقاطع للمشتركين: 480p بـ 8 نقاط، HD بـ 15، Full HD بـ 35 — الباقة الأساسية فيها 60 نقطة.", sug: ["فنجان قهوة يتصاعد بخاره", "عطر يدور ببطء مع إضاءة", "مدينة ليلية بإضاءات", "أمواج على شاطئ وقت الغروب"] },
   };
+  ST.floor = { t: "الأدوار 3D", sub: "ارسم دور كامل بشققه، وادخل كل شقة وغرفة، وصمّمها بصور واقعية أو أضف صورك", ph: "", note: "", sug: [], ic: "cube" };
   ST.decor = { t: "الديكور", sub: "ارفع صورة غرفتك واختر الستايل، ونصمّمها لك بصورة واقعية · 5 نقاط للصورة", ph: "ملاحظات (اختياري): ألوان تحبها، أثاث معيّن، إضاءة، كنب أرضي…", note: "نحافظ على شكل غرفتك وجدرانها ونوافذها، ونغيّر الديكور والأثاث. الصورة تصميم مقترح وليست مخطط تنفيذ.", sug: [], ic: "home" };
   const DEC_ROOM = ["صالة", "مجلس", "غرفة نوم", "غرفة أطفال", "مطبخ", "حمام", "مكتب", "مدخل", "محل تجاري", "واجهة فيلا"];
   const DEC_STY = ["مودرن", "نيو كلاسيك", "خليجي فاخر", "مغربي", "مينيمال", "اسكندنافي", "بوهو", "صناعي", "ريفي دافئ", "فندقي فاخر"];
@@ -3696,10 +3761,35 @@ if (CONFIG.trialEnabled) {
     $("stSug").innerHTML = c.sug.map(s => `<button type="button" data-sug>${esc(s)}</button>`).join("");
     studio.hidden = false; ap.classList.add("in-studio"); ap.classList.remove("side");
     document.querySelectorAll(".ap-cr").forEach(b => b.classList.toggle("on", b.dataset.studio === kind));
+    const isFl = kind === "floor"; $("stMain").hidden = isFl; $("flr").hidden = !isFl; studio.classList.toggle("wide", isFl);
+    if (isFl) { studio.hidden = false; ap.classList.add("in-studio"); ap.classList.remove("side"); return FLR.open(); }
     const isDec = kind === "decor"; $("stDec").hidden = !isDec; $("stPrompt").required = !isDec; $("stPrompt").rows = isDec ? 2 : 3;
     if (isDec) decDraw();
     stRatioDraw(); stDraw(); if (!isDec) $("stPrompt").focus();
   };
+  // تصحيح الألوان: يمدّ التباين لو الصورة باهتة (الأسود صاير رمادي)، ويكبّر الصورة الصغيرة
+  const autoLevels = (src, size = 0) => new Promise(res => {
+    const im = new Image();
+    im.onload = () => {
+      const k = size ? size / Math.max(im.width, im.height) : 1, c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(im, 0, 0, c.width, c.height);
+      try {
+        const d = x.getImageData(0, 0, c.width, c.height), a = d.data, n = a.length / 4, H = [new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)];
+        for (let i = 0; i < a.length; i += 4) { H[0][a[i]]++; H[1][a[i + 1]]++; H[2][a[i + 2]]++; }
+        const pct = (h, p) => { let t = 0; for (let v = 0; v < 256; v++) { t += h[v]; if (t >= n * p) return v; } return 255; };
+        const lo = Math.min(pct(H[0], .005), pct(H[1], .005), pct(H[2], .005)), hi = Math.max(pct(H[0], .995), pct(H[1], .995), pct(H[2], .995));
+        if (lo > 22 && hi - lo > 40) {
+          const m = 255 / (hi - lo), L = new Uint8ClampedArray(256);
+          for (let v = 0; v < 256; v++) L[v] = Math.pow(Math.max(0, Math.min(1, (v - lo) * m / 255)), 1.05) * 255;
+          for (let i = 0; i < a.length; i += 4) { a[i] = L[a[i]]; a[i + 1] = L[a[i + 1]]; a[i + 2] = L[a[i + 2]]; }
+          x.putImageData(d, 0, 0);
+        } else if (!size) return res(src);
+      } catch (e) { if (!size) return res(src); }
+      res(c.toDataURL("image/jpeg", .92));
+    };
+    im.onerror = () => res(src); im.src = src;
+  });
   const decDraw = () => {
     $("decRoom").innerHTML = DEC_ROOM.map(r => `<button type="button" data-room class="${dec.room === r ? "on" : ""}">${esc(r)}</button>`).join("");
     $("decSty").innerHTML = DEC_STY.map(r => `<button type="button" data-sty class="${dec.sty === r ? "on" : ""}">${esc(r)}</button>`).join("");
@@ -3709,7 +3799,7 @@ if (CONFIG.trialEnabled) {
     const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
     if (!/^image\//.test(f.type)) return toast("اختر صورة", "info");
     const raw = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => res(""); fr.readAsDataURL(f); });
-    dec.img = raw ? await shrink(raw, 1280) : ""; decDraw();
+    dec.img = raw ? await autoLevels(raw, 1280) : ""; decDraw();
   });
   $("decX").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); dec.img = ""; decDraw(); });
   const closeStudio = () => { studio.hidden = true; ap.classList.remove("in-studio"); document.querySelectorAll(".ap-cr").forEach(b => b.classList.remove("on")); };
@@ -3738,12 +3828,318 @@ if (CONFIG.trialEnabled) {
     go.disabled = false; go.querySelector("span").textContent = "أنشئ";
     if (ok && (j.data || j.job)) {
       const g = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt: cap, base: prompt, ...(isDec ? { decor: 1 } : {}) } : { type: "video", job: j.job, status: "pending", ratio, prompt, base: prompt };
-      if (g.type === "image") await idb.put(g.id, j.data);
+      if (g.type === "image") await idb.put(g.id, isDec ? await autoLevels(j.data) : j.data);
       GAL.unshift(g); galSave(); $("stPrompt").value = "";
       if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); if (j.cost) toast(`انخصم ${j.cost} نقطة · باقي ${fmtN(j.points)} نقطة`, "info"); }
       const w = document.createElement("div"); w.innerHTML = mediaHTML(g); const fig = w.firstChild; ph.replaceWith(fig); bindMedia({ querySelector: () => fig }, { media: g }, galSave);
     } else { authErr(j); ph.remove(); stDraw(); toast(window.__qErr(j) || (errs[j.error] || "تعذّر الاتصال، حاول مرة ثانية.") + ` (رمز: ${j.error || "no-connection"}${j.detail ? " " + j.detail : ""})`, "info"); }
   });
+  /* ---------- الأدوار 3D: مخطط الدور + مجسّم + تصميم كل غرفة ---------- */
+  // محرك 3D صغير مكتوب هنا (بدون مكتبات خارجية) — يرسم بس لما يتحرك شي، عشان ما يتعب الجهاز
+  const FLR = (() => {
+    const el = $("flr");
+    const PAL = {
+      "مودرن": { wall: "#E6E2DC", floor: "#C6B399", fab: "#8C939C", wood: "#6B4F3A", acc: "#2F3640", soft: "#EDEBE7" },
+      "خليجي فاخر": { wall: "#E9DFCF", floor: "#D9CCB4", fab: "#C9A97C", wood: "#7A4E2D", acc: "#B8893A", soft: "#F3ECDF" },
+      "نيو كلاسيك": { wall: "#EFE8DC", floor: "#E6DCCB", fab: "#D8C6A6", wood: "#B08D57", acc: "#C9A45C", soft: "#F6F1E8" },
+      "مينيمال": { wall: "#F2F2F0", floor: "#D8D3CB", fab: "#CFCAC2", wood: "#A88B6A", acc: "#3A3A3A", soft: "#FAFAF8" },
+      "اسكندنافي": { wall: "#F4F1EB", floor: "#D9C39F", fab: "#B7C3C7", wood: "#C9A77C", acc: "#4E6E68", soft: "#FBF8F3" },
+      "صناعي": { wall: "#A39C96", floor: "#6E6660", fab: "#5C4B3F", wood: "#4A3426", acc: "#1F1F1F", soft: "#C9C2BA" },
+    };
+    const STYS = Object.keys(PAL);
+    const TINT = ["#7DB8F0", "#F2B880", "#8FD3A8", "#E8A0C0", "#B9A6F2", "#F0D27A", "#86D4D9", "#F29B8F"];
+    let P = []; try { P = JSON.parse(localStorage.getItem("ai_floors") || "[]"); } catch (e) {}
+    const saveP = () => { try { localStorage.setItem("ai_floors", JSON.stringify(P.slice(0, 20))); } catch (e) { toast("المساحة على جهازك امتلت", "info"); } };
+    let cur = null, lvl = "b", selU = null, selR = null;
+
+    /* ===== توليد المخطط (بدون ذكاء = بدون تكلفة، والمقاسات دايماً منطقية) ===== */
+    const gen = o => {
+      const n = Math.max(1, Math.min(8, o.units | 0)), beds = Math.max(1, Math.min(5, o.beds | 0)), area = Math.max(70, Math.min(400, o.area | 0));
+      const w = Math.max(9, Math.sqrt(area * 1.3)), d = area / w, cols = Math.ceil(n / (n > 1 ? 2 : 1)), cor = 2;
+      const units = [];
+      for (let i = 0; i < n; i++) {
+        const row = n > 1 ? i % 2 : 0, col = n > 1 ? Math.floor(i / 2) : 0, flip = row === 1;
+        const u = { id: "u" + i, name: "شقة " + (i + 1), x: col * w, z: row ? d + cor : 0, w, d, flip, sty: o.sty || "مودرن", rooms: [] };
+        const back = d * .5, hall = 1.2, front = d - back - hall, bathW = 2.4;
+        const R = (name, t, x, z, rw, rd, door, win) => u.rooms.push({ id: u.id + "r" + u.rooms.length, name, t, x, z, w: rw, d: rd, door, win, imgs: [] });
+        const bw = (w - bathW) / beds;
+        for (let b = 0; b < beds; b++) R(beds > 1 ? "غرفة نوم " + (b + 1) : "غرفة النوم", "bed", b * bw, 0, bw, back, "+", "-");
+        R("حمام", "bath", w - bathW, 0, bathW, back, "+", "-");
+        R("ممر", "hall", 0, back, w, hall, "", "");
+        const fz = back + hall, gb = area >= 150 ? 1.9 : 0, kw = Math.max(2.6, Math.min(4, w * .28));
+        let x = 0;
+        if (o.majlis) { const mw = (w - kw - gb) * .45; R("مجلس", "majlis", x, fz, mw, front, "-", ""); x += mw; }
+        const lw = w - kw - gb - x; R("صالة", "living", x, fz, lw, front, "-", ""); u.rooms[u.rooms.length - 1].ent = 1; x += lw;
+        R("مطبخ", "kitchen", x, fz, kw, front, "-", ""); x += kw;
+        if (gb) R("حمام ضيوف", "bath", x, fz, gb, front, "-", "");
+        if (flip) u.rooms.forEach(r => { r.z = d - r.z - r.d; r.door = r.door === "+" ? "-" : r.door === "-" ? "+" : ""; r.win = r.win === "-" ? "+" : r.win; });
+        units.push(u);
+      }
+      return { W: cols * w, D: n > 1 ? d * 2 + cor : d, cor: n > 1 ? { z: d, d: cor } : null, units };
+    };
+
+    /* ===== بناء المجسّم: كل شي مكعبات ملوّنة ===== */
+    let V = [], N = 0;
+    const hex = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
+    const FACES = [[0, 1, 0, [[0, 1, 0], [0, 1, 1], [1, 1, 1], [1, 1, 0]]], [0, -1, 0, [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]]], [1, 0, 0, [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]]], [-1, 0, 0, [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]]], [0, 0, 1, [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]]], [0, 0, -1, [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 0]]]];
+    const boxW = (x, y, z, sx, sy, sz, col) => {
+      if (sx <= 0 || sy <= 0 || sz <= 0) return; const c = typeof col === "string" ? hex(col) : col;
+      for (const [nx, ny, nz, q] of FACES) for (const k of [0, 1, 2, 0, 2, 3]) { const p = q[k]; V.push(x + p[0] * sx, y + p[1] * sy, z + p[2] * sz, nx, ny, nz, c[0], c[1], c[2]); }
+    };
+    const mix = (a, b, t) => { const A = hex(a), B = hex(b); return A.map((v, i) => v + (B[i] - v) * t); };
+    const H = 2.8, T = .1, DW = .9, DH = 2.1;
+    // جدار على ضلع غرفة، مع فتحة باب أو شباك
+    const wall = (r, side, kind, col, glass) => {
+      const along = side === "x0" || side === "x1" ? r.d : r.w, gap = kind === "door" ? DW : kind === "win" ? Math.min(along * .5, 2.4) : 0;
+      const seg = (a, b, y0, y1, c) => {
+        if (b - a <= .01) return; const len = b - a;
+        if (side === "z0") boxW(r.x + a, y0, r.z, len, y1 - y0, T, c); else if (side === "z1") boxW(r.x + a, y0, r.z + r.d - T, len, y1 - y0, T, c);
+        else if (side === "x0") boxW(r.x, y0, r.z + a, T, y1 - y0, len, c); else boxW(r.x + r.w - T, y0, r.z + a, T, y1 - y0, len, c);
+      };
+      if (!gap) return seg(0, along, 0, H, col);
+      const a = (along - gap) / 2, b = a + gap;
+      seg(0, a, 0, H, col); seg(b, along, 0, H, col);
+      if (kind === "door") seg(a, b, DH, H, col);
+      else { seg(a, b, 0, .9, col); seg(a, b, 2.2, H, col); seg(a, b, .9, 2.2, glass); }
+    };
+    // يحط قطعة أثاث داخل الغرفة: u من يسار الجدار الخلفي، v بعدها عن الجدار الخلفي (الجدار المقابل للباب)
+    const put = (r, u, v, sw, sd, y, h, col) => {
+      if (u < 0 || v < 0 || u + sw > r.w + .01 || v + sd > r.d + .01) return;
+      if (r.door === "-") boxW(r.x + r.w - u - sw, y, r.z + r.d - v - sd, sw, h, sd, col); else boxW(r.x + u, y, r.z + v, sw, h, sd, col);
+    };
+    const furnish = (r, p) => {
+      const w = r.w - .2, d = r.d - .2, R = { ...r, x: r.x + .1, z: r.z + .1, w, d }, F = (u, v, sw, sd, y, h, c) => put(R, u, v, sw, sd, y, h, c);
+      const white = "#F4F2EE", black = "#1E2228", green = "#5E8F5A", metal = "#B9BEC4";
+      if (r.t === "bed") {
+        const bw = w < 3 ? 1.2 : 1.6, bu = (w - bw) / 2;
+        F(bu - .3, .3, bw + .6, 2.4, 0, .02, p.acc);                       // سجادة
+        F(bu - .05, 0, bw + .1, .1, 0, 1.15, p.wood);                      // ظهر السرير
+        F(bu, .1, bw, 2, 0, .42, p.fab); F(bu + .05, .12, bw - .1, 1.95, .42, .14, white);
+        F(bu + .12, .2, bw / 2 - .17, .35, .56, .14, p.soft); F(bu + bw / 2 + .05, .2, bw / 2 - .17, .35, .56, .14, p.soft);
+        F(bu - .55, .05, .45, .4, 0, .5, p.wood); F(bu + bw + .1, .05, .45, .4, 0, .5, p.wood);
+        if (d > 3.2 && w > 2.6) F(0, d - 1.1 - Math.min(2, d * .4), .6, Math.min(2, d * .4), 0, 2.2, p.wood); // دولاب
+      } else if (r.t === "living") {
+        const sw = Math.min(2.8, w - 1.2), su = (w - sw) / 2;
+        F(su - .2, .9, sw + .4, Math.min(2.2, d - 1.6), 0, .02, p.acc);
+        F(su, .05, sw, .9, 0, .42, p.fab); F(su, .05, sw, .22, .42, .45, p.fab);
+        F(su, .95, .9, Math.min(1.5, d - 1.5), 0, .42, p.fab);
+        F(su + .9, 1.2, Math.min(1.2, sw - 1.2), .6, 0, .4, p.wood);
+        if (w > 3.4) { F(w - .45, (d - 1.8) / 2, .45, 1.8, 0, .5, p.wood); F(w - .5, (d - 1.2) / 2, .05, 1.2, .9, .7, black); }
+        F(.05, .05, .45, .45, 0, .45, "#8B6B4A"); F(.08, .08, .4, .4, .45, .8, green);
+      } else if (r.t === "majlis") {
+        const s = .75, h = .38, bk = .16;
+        F(0, 0, w, s, 0, h, p.fab); F(0, 0, w, bk, h, .5, p.fab);
+        F(0, s, s, d - s - 1, 0, h, p.fab); F(0, s, bk, d - s - 1, h, .5, p.fab);
+        F(w - s, s, s, d - s - 1, 0, h, p.fab); F(w - bk, s, bk, d - s - 1, h, .5, p.fab);
+        F(s + .2, s + .2, w - 2 * s - .4, d - s - 1.4, 0, .02, p.acc);
+        F(w / 2 - .4, (d - .6) / 2, .8, .8, 0, .32, p.wood);
+      } else if (r.t === "kitchen") {
+        F(0, 0, w, .6, 0, .88, p.wood); F(0, 0, w, .62, .88, .04, p.soft); F(0, 0, w, .35, 1.5, .72, p.wood);
+        if (d > 3) { F(0, .6, .6, Math.min(2.2, d - 1.6), 0, .88, p.wood); F(0, .6, .62, Math.min(2.2, d - 1.6), .88, .04, p.soft); }
+        F(w - .75, .62, .72, .7, 0, 1.9, metal);
+        if (w > 3 && d > 3.4) { F(w / 2 - .4, d - 1.9, 1.1, .8, .72, .04, p.wood); F(w / 2 - .35, d - 1.85, .08, .7, 0, .72, p.wood); F(w / 2 + .6, d - 1.85, .08, .7, 0, .72, p.wood); F(w / 2 - .35, d - 1.15, .45, .45, 0, .45, p.fab); F(w / 2 + .2, d - 1.15, .45, .45, 0, .45, p.fab); }
+      } else if (r.t === "bath") {
+        F(.05, 0, .9, .5, 0, .85, p.wood); F(.1, 0, .8, .45, .85, .05, white); F(.15, 0, .7, .03, 1.1, .8, "#C9D6DF");
+        F(w - .55, 0, .4, .6, 0, .42, white); F(w - .55, 0, .4, .18, .42, .35, white);
+        if (d > 2.2) F(w - .95, d - .95, .9, .9, 0, 2, [.75, .85, .92]);
+      }
+    };
+    const build = () => {
+      V = []; const pl = cur.plan, gray = "#3B4352";
+      boxW(-6, -.06, -6, pl.W + 12, .05, pl.D + 12, document.documentElement.classList.contains("light") ? "#D5DBE3" : "#1C2433");
+      if (pl.cor) boxW(0, -.02, pl.cor.z, pl.W, .02, pl.cor.d, gray);
+      pl.units.forEach((u, i) => {
+        const p = PAL[u.sty] || PAL["مودرن"], on = selU === u, dim = lvl !== "b" && !on;
+        const flo = lvl === "b" ? mix(p.floor, TINT[i % TINT.length], .55) : dim ? mix(p.floor, "#2A3242", .6) : hex(p.floor);
+        const wc = dim ? mix(p.wall, "#2A3242", .55) : hex(p.wall), glass = [.62, .78, .9];
+        u.rooms.forEach(r0 => {
+          const r = { ...r0, x: r0.x + u.x, z: r0.z + u.z };
+          boxW(r.x, -.02, r.z, r.w, .02, r.d, r0 === selR ? mix(p.floor, "#FFFFFF", .25) : flo);
+          // الباب على الجدار اللي جهة الممر، والشباك على الجدار الخارجي، والصالة لها باب مدخل من جهة الدرج
+          const ds = r0.door === "+" ? "z1" : r0.door === "-" ? "z0" : "", ws = r0.win === "-" ? "z0" : r0.win === "+" ? "z1" : "", es = r0.ent ? (ds === "z0" ? "z1" : "z0") : "";
+          (r0.t === "hall" ? ["x0", "x1"] : ["z0", "z1", "x0", "x1"]).forEach(s => wall(r, s, s === ds || s === es ? "door" : s === ws ? "win" : "", wc, glass));
+          if (!dim) furnish(r, p);
+        });
+      });
+      N = V.length / 9; upload();
+    };
+
+    /* ===== WebGL ===== */
+    let cv, gl, prog, buf, loc = {}, W = 1, Hh = 1;
+    const cam = { t: [0, 0, 0], yaw: .5, pitch: 1.05, dist: 30 };
+    const init = () => {
+      if (gl) return true;
+      cv = $("flrCv"); gl = cv.getContext("webgl", { antialias: true, preserveDrawingBuffer: false }) || cv.getContext("experimental-webgl");
+      if (!gl) { $("flrMsg").textContent = "جهازك ما يدعم العرض ثلاثي الأبعاد (WebGL)."; return false; }
+      const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, "attribute vec3 p,n,c;uniform mat4 M;varying vec3 vn,vc;varying float vy;void main(){vn=n;vc=c;vy=p.y;gl_Position=M*vec4(p,1.);}"));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, "precision mediump float;varying vec3 vn,vc;varying float vy;void main(){vec3 L1=normalize(vec3(.45,.85,.3)),L2=normalize(vec3(-.6,.4,-.5));float l=.52+.36*max(dot(vn,L1),0.)+.16*max(dot(vn,L2),0.);l*=.86+.14*clamp(vy/2.8,0.,1.);gl_FragColor=vec4(vc*l,1.);}"));
+      gl.linkProgram(prog); gl.useProgram(prog);
+      ["p", "n", "c"].forEach(k => loc[k] = gl.getAttribLocation(prog, k)); loc.M = gl.getUniformLocation(prog, "M");
+      buf = gl.createBuffer(); gl.enable(gl.DEPTH_TEST);
+      new ResizeObserver(() => { fit(); draw(); }).observe(cv);
+      ctrl(); return true;
+    };
+    const upload = () => {
+      if (!gl) return; gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW);
+      [["p", 0], ["n", 3], ["c", 6]].forEach(([k, o]) => { gl.enableVertexAttribArray(loc[k]); gl.vertexAttribPointer(loc[k], 3, gl.FLOAT, false, 36, o * 4); });
+    };
+    const fit = () => { const r = cv.getBoundingClientRect(), dp = Math.min(2, devicePixelRatio || 1); W = Math.max(1, Math.round(r.width * dp)); Hh = Math.max(1, Math.round(r.height * dp)); cv.width = W; cv.height = Hh; };
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const nrm = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const eye = () => { const cp = Math.cos(cam.pitch); return [cam.t[0] + cam.dist * cp * Math.sin(cam.yaw), cam.t[1] + cam.dist * Math.sin(cam.pitch), cam.t[2] + cam.dist * cp * Math.cos(cam.yaw)]; };
+    const FOV = 55 * Math.PI / 180;
+    const basis = () => { const e = eye(), f = nrm(sub(cam.t, e)), r = nrm(crs(f, [0, 1, 0])), u = crs(r, f); return { e, f, r, u }; };
+    const mvp = () => {
+      const { e, f, r, u } = basis(), a = W / Hh, nr = lvl === "r" ? .05 : .3, fr = 600, t = 1 / Math.tan(FOV / 2);
+      const Vw = [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, -dot(r, e), -dot(u, e), dot(f, e), 1];
+      const Pm = [t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (fr + nr) / (nr - fr), -1, 0, 0, 2 * fr * nr / (nr - fr), 0];
+      const o = new Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += Pm[k * 4 + j] * Vw[i * 4 + k]; o[i * 4 + j] = s; }
+      return o;
+    };
+    let rq = 0, tw = null;
+    const draw = () => { if (!rq && gl) rq = requestAnimationFrame(frame); };
+    const frame = now => {
+      rq = 0; if (!gl || el.hidden) return;
+      if (tw) { const k = Math.min(1, (now - tw.s) / 750), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; for (const key of ["yaw", "pitch", "dist"]) cam[key] = tw.a[key] + (tw.b[key] - tw.a[key]) * e; cam.t = tw.a.t.map((v, i) => v + (tw.b.t[i] - v) * e); if (k < 1) draw(); else tw = null; }
+      gl.viewport(0, 0, W, Hh); const L = document.documentElement.classList.contains("light");
+      gl.clearColor(L ? .93 : .03, L ? .95 : .05, L ? .97 : .1, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniformMatrix4fv(loc.M, false, new Float32Array(mvp())); gl.drawArrays(gl.TRIANGLES, 0, N);
+      labels();
+    };
+    const go = (b, now) => { const a = { t: cam.t.slice(), yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist }; let dy = b.yaw - a.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); b.yaw = a.yaw + dy; if (now) { Object.assign(cam, b); tw = null; } else tw = { a, b, s: performance.now() }; draw(); };
+
+    /* ===== أسماء الشقق والغرف فوق المجسّم ===== */
+    const project = p => { const m = mvp(), x = m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], y = m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; if (w <= .01) return null; return [(x / w * .5 + .5) * 100, (.5 - y / w * .5) * 100]; };
+    const labels = () => {
+      const box = $("flrLbl"); if (!cur || tw) { box.innerHTML = ""; return; }
+      const items = lvl === "b" ? cur.plan.units.map(u => ({ t: u.name, p: [u.x + u.w / 2, 3.2, u.z + u.d / 2], k: "u", id: u.id, n: u.rooms.reduce((s, r) => s + r.imgs.length, 0) }))
+        : lvl === "u" && selU ? selU.rooms.filter(r => r.t !== "hall").map(r => ({ t: r.name, p: [selU.x + r.x + r.w / 2, 1.6, selU.z + r.z + r.d / 2], k: "r", id: r.id, n: r.imgs.length })) : [];
+      box.innerHTML = items.map(it => { const s = project(it.p); return s && s[0] > -5 && s[0] < 105 && s[1] > -5 && s[1] < 105 ? `<button type="button" class="fl-tag ${it.k}" data-go="${it.id}" style="left:${s[0]}%;top:${s[1]}%">${esc(it.t)}${it.n ? `<small>${it.n} 🖼️</small>` : ""}</button>` : ""; }).join("");
+    };
+
+    /* ===== التحكم: سحب = لف، سحب بإصبعين أو الزر اليمين = تحريك، العجلة أو القرص = تقريب ===== */
+    const ctrl = () => {
+      const pts = new Map(); let moved = 0, last = null, pinch = 0;
+      cv.addEventListener("contextmenu", e => e.preventDefault());
+      cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; last = [e.clientX, e.clientY]; tw = null; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+      cv.addEventListener("pointermove", e => {
+        if (!pts.has(e.pointerId)) return; const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+        const dx = e.clientX - prev[0], dy = e.clientY - prev[1]; moved += Math.abs(dx) + Math.abs(dy);
+        if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom(pinch / d); pinch = d; pan(dx / 2, dy / 2); }
+        else if (e.buttons === 2 || e.shiftKey) pan(dx, dy);
+        else { cam.yaw -= dx * .006; cam.pitch = Math.max(lvl === "r" ? -.5 : .08, Math.min(1.53, cam.pitch + dy * .005)); }
+        draw();
+      });
+      const up = e => { const was = pts.has(e.pointerId); pts.delete(e.pointerId); pinch = 0; if (was && moved < 7 && e.type === "pointerup") pick(e); };
+      cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+      cv.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(e.deltaY * .0012)); draw(); }, { passive: false });
+    };
+    const zoom = k => { cam.dist = Math.max(lvl === "r" ? .3 : 1.5, Math.min(140, cam.dist * k)); };
+    const pan = (dx, dy) => { const { r, f } = basis(), fl = nrm([f[0], 0, f[2]]), s = cam.dist * .0016 * (devicePixelRatio || 1); cam.t = [cam.t[0] - r[0] * dx * s + fl[0] * dy * s, cam.t[1], cam.t[2] - r[2] * dx * s + fl[2] * dy * s]; };
+    const pick = e => {
+      if (!cur || lvl === "r") return;
+      const rc = cv.getBoundingClientRect(), nx = ((e.clientX - rc.left) / rc.width) * 2 - 1, ny = 1 - ((e.clientY - rc.top) / rc.height) * 2;
+      const { e: E, f, r, u } = basis(), t = Math.tan(FOV / 2), a = rc.width / rc.height, d = nrm([f[0] + r[0] * nx * t * a + u[0] * ny * t, f[1] + r[1] * nx * t * a + u[1] * ny * t, f[2] + r[2] * nx * t * a + u[2] * ny * t]);
+      if (d[1] >= 0) return; const k = -E[1] / d[1], X = E[0] + d[0] * k, Z = E[2] + d[2] * k;
+      const U = cur.plan.units.find(q => X >= q.x && X <= q.x + q.w && Z >= q.z && Z <= q.z + q.d);
+      if (lvl === "b") { if (U) openUnit(U); return; }
+      if (U && U !== selU) return openUnit(U);
+      if (U) { const R = U.rooms.find(q => q.t !== "hall" && X - U.x >= q.x && X - U.x <= q.x + q.w && Z - U.z >= q.z && Z - U.z <= q.z + q.d); if (R) openRoom(R); }
+    };
+
+    /* ===== التنقل: الدور ← الشقة ← الغرفة ===== */
+    const viewAll = now => { lvl = "b"; selU = null; selR = null; build(); const p = cur.plan; go({ t: [p.W / 2, 0, p.D / 2], yaw: .55, pitch: 1.0, dist: Math.max(p.W, p.D) * 1.25 + 6 }, now); panel(); };
+    const openUnit = u => { lvl = "u"; selU = u; selR = null; build(); go({ t: [u.x + u.w / 2, 0, u.z + u.d / 2], yaw: u.flip ? Math.PI + .35 : .35, pitch: .95, dist: Math.max(u.w, u.d) * 1.15 + 3 }); panel(); };
+    const openRoom = r => { lvl = "r"; selR = r; build(); const u = selU; go({ t: [u.x + r.x + r.w / 2, 1.15, u.z + r.z + r.d / 2], yaw: r.door === "-" ? Math.PI : 0, pitch: .16, dist: Math.max(.6, Math.min(r.w, r.d) * .42) }); panel(); };
+
+    /* ===== اللوحة اللي تحت المجسّم ===== */
+    const crumbs = () => `<button type="button" data-f="all">${esc(cur.name)}</button>` + (selU ? ` › <button type="button" data-f="unit">${esc(selU.name)}</button>` : "") + (selR ? ` › <b>${esc(selR.name)}</b>` : "");
+    const panel = () => {
+      $("flrCrumb").innerHTML = crumbs();
+      const p = $("flrPanel");
+      if (lvl === "b") p.innerHTML = `<p class="fl-hint">اضغط على أي شقة عشان تدخلها · اسحب عشان تلف · قرّب بالعجلة أو بإصبعين</p><div class="st-sug">${cur.plan.units.map(u => `<button type="button" data-go="${u.id}">${esc(u.name)}</button>`).join("")}</div>`;
+      else if (lvl === "u") p.innerHTML = `<p class="fl-hint">اختر غرفة عشان تدخلها وتصممها، أو غيّر ستايل الشقة كاملة</p><div class="st-sug">${selU.rooms.filter(r => r.t !== "hall").map(r => `<button type="button" data-go="${r.id}">${esc(r.name)}${r.imgs.length ? ` · ${r.imgs.length} 🖼️` : ""}</button>`).join("")}</div><p class="fl-sub">ستايل ${esc(selU.name)}</p><div class="st-sug">${STYS.map(s => `<button type="button" data-sty2="${esc(s)}" class="${selU.sty === s ? "on" : ""}">${esc(s)}</button>`).join("")}</div>`;
+      else {
+        p.innerHTML = `<p class="fl-hint">لف الكاميرا للزاوية اللي تبيها، وبعدها اضغط «صمّمها واقعي» — نحوّل نفس اللقطة لصورة واقعية بستايل ${esc(selU.sty)}</p>
+          <div class="fl-acts"><button type="button" class="st-go" data-f="ai">${IC.sparkles}<span>صمّمها واقعي · 5 نقاط</span></button><label class="fl-up">${IC.images}<span>أضف صور</span><input type="file" accept="image/*" multiple hidden data-f="photo"></label></div>
+          <textarea class="fl-note" id="flrNote" rows="2" maxlength="400" placeholder="ملاحظات للتصميم (اختياري): ألوان، خامات، إضاءة…"></textarea>
+          <div class="fl-strip" id="flrStrip"></div>`;
+        strip();
+      }
+    };
+    const strip = async () => {
+      const s = $("flrStrip"); if (!s || !selR) return;
+      if (!selR.imgs.length) { s.innerHTML = `<p class="fl-empty">ما فيه صور لهذي الغرفة للحين — صمّمها بالذكاء أو أضف صورك.</p>`; return; }
+      const rows = await Promise.all(selR.imgs.map(async (m, i) => ({ m, i, d: await idb.get(m.id) })));
+      s.innerHTML = rows.map(({ m, i, d }) => d ? `<figure class="fl-th" data-th="${i}"><img src="${d}" alt=""><figcaption>${m.ai ? "✨ تصميم" : "📷 صورة"}</figcaption></figure>` : "").join("");
+    };
+    const view = async i => {
+      const m = selR.imgs[i], d = m && await idb.get(m.id); if (!d) return;
+      const v = $("flrView"); v.innerHTML = `<div class="fl-vin"><img src="${d}" alt=""><div class="fl-vb"><a class="st-back" href="${d}" download="suhaylai-${m.id}.jpg">تحميل</a><button type="button" class="st-back" data-del="${i}">حذف</button><button type="button" class="st-back" data-close>إغلاق</button></div></div>`; v.hidden = false;
+    };
+    const persist = () => { cur.at = Date.now(); const i = P.findIndex(q => q.id === cur.id); if (i >= 0) P[i] = cur; else P.unshift(cur); saveP(); };
+
+    const aiDesign = async btn => {
+      if (!phone) return; if (!selR) return;
+      draw(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      frame(performance.now()); const shot = cv.toDataURL("image/jpeg", .9);
+      const a = W / Hh, ratio = a > 1.2 ? "16:9" : a < .83 ? "9:16" : "1:1", note = ($("flrNote") || {}).value || "";
+      const prompt = `حوّل هذي اللقطة ثلاثية الأبعاد البسيطة إلى صورة تصميم داخلي واقعية جداً لـ${selR.name} بستايل ${selU.sty}. حافظ على نفس زاوية الكاميرا ونفس أماكن الجدران والأبواب والنوافذ ونفس توزيع الأثاث، وحوّل الأشكال البسيطة إلى أثاث حقيقي فاخر بخامات واقعية، إضاءة طبيعية ناعمة، أحجام واقعية ومتناسبة، ألوان غنية وتباين واضح، بدون أي كتابة.${note ? " ملاحظات: " + note : ""}`;
+      btn.disabled = true; const sp = btn.querySelector("span"), old = sp.textContent; sp.textContent = "يصمّم… (دقيقة تقريباً)";
+      const { ok, j } = await mediaFetch({ action: "image", prompt, ratio, quality: "pro", ref: shot }).catch(() => ({ ok: false, j: {} }));
+      btn.disabled = false; sp.textContent = old;
+      if (ok && j.data) {
+        const id = "f" + Date.now().toString(36), data = await autoLevels(j.data); await idb.put(id, data);
+        selR.imgs.unshift({ id, ai: 1 }); persist(); strip();
+        GAL.unshift({ type: "image", id, ratio, prompt: `${selU.name} · ${selR.name} · ${selU.sty}`, base: prompt, decor: 1 }); galSave();
+        if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); if (j.cost) toast(`انخصم ${j.cost} نقطة · باقي ${fmtN(j.points)} نقطة`, "info"); }
+        view(0);
+      } else { authErr(j); toast(window.__qErr(j) || errs[j.error] || "تعذّر التصميم، حاول مرة ثانية.", "info"); }
+    };
+    const addPhotos = async files => {
+      for (const f of [...files].slice(0, 8)) {
+        if (!/^image\//.test(f.type)) continue;
+        const raw = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => res(""); fr.readAsDataURL(f); });
+        if (!raw) continue; const id = "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+        await idb.put(id, await shrink(raw, 1600)); selR.imgs.unshift({ id });
+      }
+      persist(); strip(); labels();
+    };
+
+    /* ===== المشاريع ===== */
+    const home = () => {
+      cur = null; $("flrHome").hidden = false; $("flrWork").hidden = true;
+      $("flrList").innerHTML = P.length ? P.map((q, i) => `<div class="fl-proj"><button type="button" class="fl-open" data-open="${i}"><b>${esc(q.name)}</b><small>${q.plan.units.length} ${q.plan.units.length > 2 ? "شقق" : "شقة"} · ${q.opt.beds} غرف نوم · ${q.opt.area} م² للشقة</small></button><button type="button" class="fl-del" data-pdel="${i}" aria-label="حذف">${IC.x}</button></div>`).join("") : `<p class="fl-empty">ما عندك مشاريع للحين.</p>`;
+      $("flrStyF").innerHTML = STYS.map((s, i) => `<button type="button" data-styf="${esc(s)}" class="${i ? "" : "on"}">${esc(s)}</button>`).join("");
+    };
+    const openProj = q => {
+      cur = q; $("flrHome").hidden = true; $("flrWork").hidden = false; $("flrMsg").textContent = "";
+      requestAnimationFrame(() => { if (!init()) return; fit(); viewAll(true); });
+    };
+    el.addEventListener("click", e => {
+      const t = e.target;
+      const g = t.closest("[data-go]"); if (g && cur) { const id = g.dataset.go, u = cur.plan.units.find(q => q.id === id); if (u) return openUnit(u); for (const U of cur.plan.units) { const r = U.rooms.find(q => q.id === id); if (r) { if (selU !== U) selU = U; return openRoom(r); } } }
+      const f = t.closest("[data-f]"); if (f) { const k = f.dataset.f; if (k === "all") return viewAll(); if (k === "unit") return openUnit(selU); if (k === "ai") return aiDesign(f); if (k === "home") return home(); }
+      const s2 = t.closest("[data-sty2]"); if (s2 && selU) { selU.sty = s2.dataset.sty2; persist(); build(); draw(); return panel(); }
+      const sf = t.closest("[data-styf]"); if (sf) { $("flrStyF").querySelectorAll("button").forEach(b => b.classList.toggle("on", b === sf)); return; }
+      const th = t.closest("[data-th]"); if (th) return view(+th.dataset.th);
+      const del = t.closest("[data-del]"); if (del) { selR.imgs.splice(+del.dataset.del, 1); persist(); $("flrView").hidden = true; return strip(); }
+      if (t.closest("[data-close]") || t.id === "flrView") { $("flrView").hidden = true; return; }
+      const op = t.closest("[data-open]"); if (op) return openProj(P[+op.dataset.open]);
+      const pd = t.closest("[data-pdel]"); if (pd) { if (confirm("تحذف هذا المشروع؟")) { P.splice(+pd.dataset.pdel, 1); saveP(); home(); } return; }
+    });
+    el.addEventListener("change", e => { if (e.target.matches('[data-f="photo"]')) { addPhotos(e.target.files); e.target.value = ""; } });
+    $("flrForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const opt = { units: +$("flrUnits").value, beds: +$("flrBeds").value, area: +$("flrArea").value, majlis: $("flrMaj").checked, sty: ($("flrStyF").querySelector(".on") || {}).textContent || "مودرن" };
+      const name = $("flrName").value.trim() || "مشروع " + (P.length + 1);
+      const q = { id: "fp" + Date.now().toString(36), name, opt, plan: gen(opt), at: Date.now() };
+      P.unshift(q); saveP(); openProj(q);
+    });
+    return { open: () => { if (cur) { $("flrHome").hidden = true; $("flrWork").hidden = false; requestAnimationFrame(() => { fit(); draw(); }); } else home(); }, redraw: () => { if (cur && gl) { build(); draw(); } } };
+  })();
   /* ---------- معرفة المساعد ---------- */
   const KN_MAX = 8000, knEl = $("kn");
   let KN = { rules: "", items: [] };
