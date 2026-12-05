@@ -798,6 +798,8 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .fl-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
 .fl-th{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:#0B1220}.fl-th img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.fl-th figcaption{font-size:12px;padding:5px 8px;color:var(--mute)}
 .fl-view{position:fixed;inset:0;z-index:80;background:rgba(3,6,14,.88);display:grid;place-items:center;padding:16px}.fl-view[hidden]{display:none}
+.fl-items button.off{opacity:.55;text-decoration:line-through}.fl-lnk{border:0;background:none;color:var(--sky);cursor:pointer;font:inherit;text-decoration:underline}
+.fl-vb2{flex-wrap:wrap;justify-content:center;align-items:center}.fl-vb2 .fl-chk{margin:0;color:#fff}
 .fl-vin{display:grid;gap:10px;justify-items:center;max-width:min(1100px,100%)}.fl-vin img{max-width:100%;max-height:78vh;border-radius:14px}.fl-vb{display:flex;gap:8px}.fl-vb a{text-decoration:none}
 @media (max-width:640px){.fl-stage{height:52vh}}
 .st-dec{display:grid;gap:10px;margin-bottom:10px}
@@ -1171,6 +1173,7 @@ html.light .fl-up{background:rgba(15,23,42,0.052)}
 html.light .fl-note{background:rgba(15,23,42,0.052)}
 html.light .fl-th{background:#FFFFFF}
 html.light .fl-view{background:rgba(255,255,255,.88)}
+html.light .fl-vb2 .fl-chk{color:#0F172A}
 html.light .dec-up{border:1.5px dashed rgba(15,23,42,0.315);background:rgba(15,23,42,0.039)}
 html.light .dec-x{color:#0F172A}
 html.light .st-back{background:rgba(15,23,42,0.052);color:#1E293B}
@@ -3907,41 +3910,41 @@ if (CONFIG.trialEnabled) {
       if (u < 0 || v < 0 || u + sw > r.w + .01 || v + sd > r.d + .01) return;
       if (r.door === "-") boxW(r.x + r.w - u - sw, y, r.z + r.d - v - sd, sw, h, sd, col); else boxW(r.x + u, y, r.z + v, sw, h, sd, col);
     };
-    const furnish = (r, p) => {
+    // قطع الأثاث لكل نوع غرفة — المستخدم يقدر يشيل أي قطعة
+    const ITEMS = { bed: ["سرير", "كمودينات", "دولاب", "سجادة"], living: ["كنب", "طاولة", "تلفزيون", "سجادة", "نبتة"], majlis: ["جلسة", "طاولة", "سجادة"], kitchen: ["خزائن", "ثلاجة", "طاولة طعام"], bath: ["مغسلة", "كرسي حمام", "شاور"] };
+    const furnish = (r, p, off) => {
       const w = r.w - .2, d = r.d - .2, R = { ...r, x: r.x + .1, z: r.z + .1, w, d }, F = (u, v, sw, sd, y, h, c) => put(R, u, v, sw, sd, y, h, c);
+      const has = k => !(off || []).includes(k);
       const white = "#F4F2EE", black = "#1E2228", green = "#5E8F5A", metal = "#B9BEC4";
       if (r.t === "bed") {
         const bw = w < 3 ? 1.2 : 1.6, bu = (w - bw) / 2;
-        F(bu - .3, .3, bw + .6, 2.4, 0, .02, p.acc);                       // سجادة
-        F(bu - .05, 0, bw + .1, .1, 0, 1.15, p.wood);                      // ظهر السرير
-        F(bu, .1, bw, 2, 0, .42, p.fab); F(bu + .05, .12, bw - .1, 1.95, .42, .14, white);
-        F(bu + .12, .2, bw / 2 - .17, .35, .56, .14, p.soft); F(bu + bw / 2 + .05, .2, bw / 2 - .17, .35, .56, .14, p.soft);
-        F(bu - .55, .05, .45, .4, 0, .5, p.wood); F(bu + bw + .1, .05, .45, .4, 0, .5, p.wood);
-        if (d > 3.2 && w > 2.6) F(0, d - 1.1 - Math.min(2, d * .4), .6, Math.min(2, d * .4), 0, 2.2, p.wood); // دولاب
+        if (has("سجادة")) F(bu - .3, .3, bw + .6, 2.4, 0, .02, p.acc);
+        if (has("سرير")) { F(bu - .05, 0, bw + .1, .1, 0, 1.15, p.wood); F(bu, .1, bw, 2, 0, .42, p.fab); F(bu + .05, .12, bw - .1, 1.95, .42, .14, white);
+          F(bu + .12, .2, bw / 2 - .17, .35, .56, .14, p.soft); F(bu + bw / 2 + .05, .2, bw / 2 - .17, .35, .56, .14, p.soft); }
+        if (has("كمودينات")) { F(bu - .55, .05, .45, .4, 0, .5, p.wood); F(bu + bw + .1, .05, .45, .4, 0, .5, p.wood); }
+        if (has("دولاب") && d > 3.2 && w > 2.6) F(0, d - 1.1 - Math.min(2, d * .4), .6, Math.min(2, d * .4), 0, 2.2, p.wood);
       } else if (r.t === "living") {
         const sw = Math.min(2.8, w - 1.2), su = (w - sw) / 2;
-        F(su - .2, .9, sw + .4, Math.min(2.2, d - 1.6), 0, .02, p.acc);
-        F(su, .05, sw, .9, 0, .42, p.fab); F(su, .05, sw, .22, .42, .45, p.fab);
-        F(su, .95, .9, Math.min(1.5, d - 1.5), 0, .42, p.fab);
-        F(su + .9, 1.2, Math.min(1.2, sw - 1.2), .6, 0, .4, p.wood);
-        if (w > 3.4) { F(w - .45, (d - 1.8) / 2, .45, 1.8, 0, .5, p.wood); F(w - .5, (d - 1.2) / 2, .05, 1.2, .9, .7, black); }
-        F(.05, .05, .45, .45, 0, .45, "#8B6B4A"); F(.08, .08, .4, .4, .45, .8, green);
+        if (has("سجادة")) F(su - .2, .9, sw + .4, Math.min(2.2, d - 1.6), 0, .02, p.acc);
+        if (has("كنب")) { F(su, .05, sw, .9, 0, .42, p.fab); F(su, .05, sw, .22, .42, .45, p.fab); F(su, .95, .9, Math.min(1.5, d - 1.5), 0, .42, p.fab); }
+        if (has("طاولة")) F(su + .9, 1.2, Math.min(1.2, sw - 1.2), .6, 0, .4, p.wood);
+        if (has("تلفزيون") && w > 3.4) { F(w - .45, (d - 1.8) / 2, .45, 1.8, 0, .5, p.wood); F(w - .5, (d - 1.2) / 2, .05, 1.2, .9, .7, black); }
+        if (has("نبتة")) { F(.05, .05, .45, .45, 0, .45, "#8B6B4A"); F(.08, .08, .4, .4, .45, .8, green); }
       } else if (r.t === "majlis") {
         const s = .75, h = .38, bk = .16;
-        F(0, 0, w, s, 0, h, p.fab); F(0, 0, w, bk, h, .5, p.fab);
-        F(0, s, s, d - s - 1, 0, h, p.fab); F(0, s, bk, d - s - 1, h, .5, p.fab);
-        F(w - s, s, s, d - s - 1, 0, h, p.fab); F(w - bk, s, bk, d - s - 1, h, .5, p.fab);
-        F(s + .2, s + .2, w - 2 * s - .4, d - s - 1.4, 0, .02, p.acc);
-        F(w / 2 - .4, (d - .6) / 2, .8, .8, 0, .32, p.wood);
+        if (has("جلسة")) { F(0, 0, w, s, 0, h, p.fab); F(0, 0, w, bk, h, .5, p.fab); F(0, s, s, d - s - 1, 0, h, p.fab); F(0, s, bk, d - s - 1, h, .5, p.fab);
+          F(w - s, s, s, d - s - 1, 0, h, p.fab); F(w - bk, s, bk, d - s - 1, h, .5, p.fab); }
+        if (has("سجادة")) F(s + .2, s + .2, w - 2 * s - .4, d - s - 1.4, 0, .02, p.acc);
+        if (has("طاولة")) F(w / 2 - .4, (d - .6) / 2, .8, .8, 0, .32, p.wood);
       } else if (r.t === "kitchen") {
-        F(0, 0, w, .6, 0, .88, p.wood); F(0, 0, w, .62, .88, .04, p.soft); F(0, 0, w, .35, 1.5, .72, p.wood);
-        if (d > 3) { F(0, .6, .6, Math.min(2.2, d - 1.6), 0, .88, p.wood); F(0, .6, .62, Math.min(2.2, d - 1.6), .88, .04, p.soft); }
-        F(w - .75, .62, .72, .7, 0, 1.9, metal);
-        if (w > 3 && d > 3.4) { F(w / 2 - .4, d - 1.9, 1.1, .8, .72, .04, p.wood); F(w / 2 - .35, d - 1.85, .08, .7, 0, .72, p.wood); F(w / 2 + .6, d - 1.85, .08, .7, 0, .72, p.wood); F(w / 2 - .35, d - 1.15, .45, .45, 0, .45, p.fab); F(w / 2 + .2, d - 1.15, .45, .45, 0, .45, p.fab); }
+        if (has("خزائن")) { F(0, 0, w, .6, 0, .88, p.wood); F(0, 0, w, .62, .88, .04, p.soft); F(0, 0, w, .35, 1.5, .72, p.wood);
+          if (d > 3) { F(0, .6, .6, Math.min(2.2, d - 1.6), 0, .88, p.wood); F(0, .6, .62, Math.min(2.2, d - 1.6), .88, .04, p.soft); } }
+        if (has("ثلاجة")) F(w - .75, .62, .72, .7, 0, 1.9, metal);
+        if (has("طاولة طعام") && w > 3 && d > 3.4) { F(w / 2 - .4, d - 1.9, 1.1, .8, .72, .04, p.wood); F(w / 2 - .35, d - 1.85, .08, .7, 0, .72, p.wood); F(w / 2 + .6, d - 1.85, .08, .7, 0, .72, p.wood); F(w / 2 - .35, d - 1.15, .45, .45, 0, .45, p.fab); F(w / 2 + .2, d - 1.15, .45, .45, 0, .45, p.fab); }
       } else if (r.t === "bath") {
-        F(.05, 0, .9, .5, 0, .85, p.wood); F(.1, 0, .8, .45, .85, .05, white); F(.15, 0, .7, .03, 1.1, .8, "#C9D6DF");
-        F(w - .55, 0, .4, .6, 0, .42, white); F(w - .55, 0, .4, .18, .42, .35, white);
-        if (d > 2.2) F(w - .95, d - .95, .9, .9, 0, 2, [.75, .85, .92]);
+        if (has("مغسلة")) { F(.05, 0, .9, .5, 0, .85, p.wood); F(.1, 0, .8, .45, .85, .05, white); F(.15, 0, .7, .03, 1.1, .8, "#C9D6DF"); }
+        if (has("كرسي حمام")) { F(w - .55, 0, .4, .6, 0, .42, white); F(w - .55, 0, .4, .18, .42, .35, white); }
+        if (has("شاور") && d > 2.2) F(w - .95, d - .95, .9, .9, 0, 2, [.75, .85, .92]);
       }
     };
     const build = () => {
@@ -3958,7 +3961,7 @@ if (CONFIG.trialEnabled) {
           // الباب على الجدار اللي جهة الممر، والشباك على الجدار الخارجي، والصالة لها باب مدخل من جهة الدرج
           const ds = r0.door === "+" ? "z1" : r0.door === "-" ? "z0" : "", ws = r0.win === "-" ? "z0" : r0.win === "+" ? "z1" : "", es = r0.ent ? (ds === "z0" ? "z1" : "z0") : "";
           (r0.t === "hall" ? ["x0", "x1"] : ["z0", "z1", "x0", "x1"]).forEach(s => wall(r, s, s === ds || s === es ? "door" : s === ws ? "win" : "", wc, glass));
-          if (!dim) furnish(r, p);
+          if (!dim) furnish(r, p, r0.off);
         });
       });
       N = V.length / 9; upload();
@@ -4062,22 +4065,25 @@ if (CONFIG.trialEnabled) {
       if (lvl === "b") p.innerHTML = `<p class="fl-hint">اضغط على أي شقة عشان تدخلها · اسحب عشان تلف · قرّب بالعجلة أو بإصبعين</p><div class="st-sug">${cur.plan.units.map(u => `<button type="button" data-go="${u.id}">${esc(u.name)}</button>`).join("")}</div>`;
       else if (lvl === "u") p.innerHTML = `<p class="fl-hint">اختر غرفة عشان تدخلها وتصممها، أو غيّر ستايل الشقة كاملة</p><div class="st-sug">${selU.rooms.filter(r => r.t !== "hall").map(r => `<button type="button" data-go="${r.id}">${esc(r.name)}${r.imgs.length ? ` · ${r.imgs.length} 🖼️` : ""}</button>`).join("")}</div><p class="fl-sub">ستايل ${esc(selU.name)}</p><div class="st-sug">${STYS.map(s => `<button type="button" data-sty2="${esc(s)}" class="${selU.sty === s ? "on" : ""}">${esc(s)}</button>`).join("")}</div>`;
       else {
+        const keepNote = ($("flrNote") || {}).value || "";
         p.innerHTML = `<p class="fl-hint">لف الكاميرا للزاوية اللي تبيها، وبعدها اضغط «صمّمها واقعي» — نحوّل نفس اللقطة لصورة واقعية بستايل ${esc(selU.sty)}</p>
           <div class="fl-acts"><button type="button" class="st-go" data-f="ai">${IC.sparkles}<span>صمّمها واقعي · 5 نقاط</span></button><label class="fl-up">${IC.images}<span>أضف صور</span><input type="file" accept="image/*" multiple hidden data-f="photo"></label></div>
+          ${ITEMS[selR.t] ? `<p class="fl-sub">الأثاث في هذي الغرفة — اضغط عشان تشيل أو ترجع</p><div class="st-sug fl-items">${ITEMS[selR.t].map(k => `<button type="button" data-item="${esc(k)}" class="${(selR.off || []).includes(k) ? "off" : "on"}">${(selR.off || []).includes(k) ? "＋ " : "✓ "}${esc(k)}</button>`).join("")}</div>` : ""}
+          ${selR.inspo ? `<p class="fl-sub">⭐ التصميم يستلهم الديكور من صورتك المختارة <button type="button" class="fl-lnk" data-f="noinspo">إلغاء</button></p>` : ""}
           <textarea class="fl-note" id="flrNote" rows="2" maxlength="400" placeholder="ملاحظات للتصميم (اختياري): ألوان، خامات، إضاءة…"></textarea>
           <div class="fl-strip" id="flrStrip"></div>`;
-        strip();
+        $("flrNote").value = keepNote; strip();
       }
     };
     const strip = async () => {
       const s = $("flrStrip"); if (!s || !selR) return;
       if (!selR.imgs.length) { s.innerHTML = `<p class="fl-empty">ما فيه صور لهذي الغرفة للحين — صمّمها بالذكاء أو أضف صورك.</p>`; return; }
       const rows = await Promise.all(selR.imgs.map(async (m, i) => ({ m, i, d: await idb.get(m.id) })));
-      s.innerHTML = rows.map(({ m, i, d }) => d ? `<figure class="fl-th" data-th="${i}"><img src="${d}" alt=""><figcaption>${m.ai ? "✨ تصميم" : "📷 صورة"}</figcaption></figure>` : "").join("");
+      s.innerHTML = rows.map(({ m, i, d }) => d ? `<figure class="fl-th" data-th="${i}"><img src="${d}" alt=""><figcaption>${m.ai ? "✨ تصميم" : selR.inspo === m.id ? "⭐ مرجع الستايل" : "📷 صورتك"}</figcaption></figure>` : "").join("");
     };
     const view = async i => {
       const m = selR.imgs[i], d = m && await idb.get(m.id); if (!d) return;
-      const v = $("flrView"); v.innerHTML = `<div class="fl-vin"><img src="${d}" alt=""><div class="fl-vb"><a class="st-back" href="${d}" download="suhaylai-${m.id}.jpg">تحميل</a><button type="button" class="st-back" data-del="${i}">حذف</button><button type="button" class="st-back" data-close>إغلاق</button></div></div>`; v.hidden = false;
+      const v = $("flrView"); v.innerHTML = `<div class="fl-vin"><img src="${d}" alt="">${m.ai ? "" : `<div class="fl-vb fl-vb2"><button type="button" class="st-go" data-fromp="${i}">${IC.sparkles}<span>صمّم من هذي الصورة · 5 نقاط</span></button><label class="fl-chk"><input type="checkbox" id="flrKeep"> حافظ على الأثاث الموجود وغيّر الستايل بس</label><button type="button" class="st-back" data-inspo="${i}">${selR.inspo === m.id ? "⭐ هي مرجع الستايل" : "⭐ خلها مرجع ستايل للمجسّم"}</button></div>`}<div class="fl-vb"><a class="st-back" href="${d}" download="suhaylai-${m.id}.jpg">تحميل</a><button type="button" class="st-back" data-del="${i}">حذف</button><button type="button" class="st-back" data-close>إغلاق</button></div></div>`; v.hidden = false;
     };
     const persist = () => { cur.at = Date.now(); const i = P.findIndex(q => q.id === cur.id); if (i >= 0) P[i] = cur; else P.unshift(cur); saveP(); };
 
@@ -4086,13 +4092,34 @@ if (CONFIG.trialEnabled) {
       draw(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       frame(performance.now()); const shot = cv.toDataURL("image/jpeg", .9);
       const a = W / Hh, ratio = a > 1.2 ? "16:9" : a < .83 ? "9:16" : "1:1", note = ($("flrNote") || {}).value || "";
-      const prompt = `حوّل هذي اللقطة ثلاثية الأبعاد البسيطة إلى صورة تصميم داخلي واقعية جداً لـ${selR.name} بستايل ${selU.sty}. حافظ على نفس زاوية الكاميرا ونفس أماكن الجدران والأبواب والنوافذ ونفس توزيع الأثاث، وحوّل الأشكال البسيطة إلى أثاث حقيقي فاخر بخامات واقعية، إضاءة طبيعية ناعمة، أحجام واقعية ومتناسبة، ألوان غنية وتباين واضح، بدون أي كتابة.${note ? " ملاحظات: " + note : ""}`;
+      const off = (selR.off || []).filter(k => (ITEMS[selR.t] || []).includes(k)), insp = selR.inspo ? await idb.get(selR.inspo) : "";
+      const prompt = `حوّل هذي اللقطة ثلاثية الأبعاد البسيطة إلى صورة تصميم داخلي واقعية جداً لـ${selR.name} بستايل ${selU.sty}. حافظ على نفس زاوية الكاميرا ونفس أماكن الجدران والأبواب والنوافذ ونفس توزيع الأثاث، وحوّل الأشكال البسيطة إلى أثاث حقيقي فاخر بخامات واقعية، إضاءة طبيعية ناعمة، أحجام واقعية ومتناسبة، ألوان غنية وتباين واضح، بدون أي كتابة.${off.length ? ` الغرفة بدون: ${off.join("، ")} — لا تضفها.` : ""}${insp ? " استلهم الديكور والألوان والخامات وشكل الأثاث من الصورة المرجعية الثانية." : ""}${note ? " ملاحظات: " + note : ""}`;
       btn.disabled = true; const sp = btn.querySelector("span"), old = sp.textContent; sp.textContent = "يصمّم… (دقيقة تقريباً)";
-      const { ok, j } = await mediaFetch({ action: "image", prompt, ratio, quality: "pro", ref: shot }).catch(() => ({ ok: false, j: {} }));
+      const { ok, j } = await mediaFetch({ action: "image", prompt, ratio, quality: "pro", ref: shot, ...(insp ? { ref2: await shrink(insp, 1024) } : {}) }).catch(() => ({ ok: false, j: {} }));
       btn.disabled = false; sp.textContent = old;
       if (ok && j.data) {
         const id = "f" + Date.now().toString(36), data = await autoLevels(j.data); await idb.put(id, data);
         selR.imgs.unshift({ id, ai: 1 }); persist(); strip();
+        GAL.unshift({ type: "image", id, ratio, prompt: `${selU.name} · ${selR.name} · ${selU.sty}`, base: prompt, decor: 1 }); galSave();
+        if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); if (j.cost) toast(`انخصم ${j.cost} نقطة · باقي ${fmtN(j.points)} نقطة`, "info"); }
+        view(0);
+      } else { authErr(j); toast(window.__qErr(j) || errs[j.error] || "تعذّر التصميم، حاول مرة ثانية.", "info"); }
+    };
+    // تصميم من صورة حقيقية رفعها المستخدم (نفس طريقة قسم الديكور)
+    const fromPhoto = async (i, btn) => {
+      const m = selR.imgs[i], src = m && await idb.get(m.id); if (!src || !phone) return;
+      const keep = ($("flrKeep") || {}).checked, note = ($("flrNote") || {}).value || "", off = (selR.off || []).filter(k => (ITEMS[selR.t] || []).includes(k));
+      const prompt = keep
+        ? `حسّن ديكور هذي الصورة (${selR.name}) بستايل ${selU.sty}: حافظ على نفس الأثاث الموجود وأماكنه وشكل المكان وزاوية التصوير، وغيّر الألوان والخامات والإضاءة والإكسسوارات بس. صورة واقعية احترافية، ألوان غنية، بدون كتابة.${note ? " ملاحظات: " + note : ""}`
+        : `أعد تصميم ديكور هذي الصورة (${selR.name}) بستايل ${selU.sty}. حافظ على نفس شكل المكان وأبعاده والجدران والنوافذ والأبواب وزاوية التصوير، وغيّر الأثاث والألوان والإضاءة. صورة تصميم داخلي واقعية احترافية، أحجام واقعية ومتناسبة، ألوان غنية، بدون كتابة.${off.length ? ` بدون: ${off.join("، ")}.` : ""}${note ? " ملاحظات: " + note : ""}`;
+      const im = await new Promise(res => { const x = new Image(); x.onload = () => res(x.width / x.height); x.onerror = () => res(1); x.src = src; });
+      const ratio = im > 1.2 ? "16:9" : im < .83 ? "9:16" : "1:1";
+      btn.disabled = true; const sp = btn.querySelector("span"), old = sp.textContent; sp.textContent = "يصمّم… (دقيقة تقريباً)";
+      const { ok, j } = await mediaFetch({ action: "image", prompt, ratio, quality: "pro", ref: await autoLevels(src, 1280) }).catch(() => ({ ok: false, j: {} }));
+      btn.disabled = false; sp.textContent = old;
+      if (ok && j.data) {
+        const id = "f" + Date.now().toString(36), data = await autoLevels(j.data); await idb.put(id, data);
+        selR.imgs.unshift({ id, ai: 1 }); persist(); strip(); labels();
         GAL.unshift({ type: "image", id, ratio, prompt: `${selU.name} · ${selR.name} · ${selU.sty}`, base: prompt, decor: 1 }); galSave();
         if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); if (j.cost) toast(`انخصم ${j.cost} نقطة · باقي ${fmtN(j.points)} نقطة`, "info"); }
         view(0);
@@ -4121,11 +4148,14 @@ if (CONFIG.trialEnabled) {
     el.addEventListener("click", e => {
       const t = e.target;
       const g = t.closest("[data-go]"); if (g && cur) { const id = g.dataset.go, u = cur.plan.units.find(q => q.id === id); if (u) return openUnit(u); for (const U of cur.plan.units) { const r = U.rooms.find(q => q.id === id); if (r) { if (selU !== U) selU = U; return openRoom(r); } } }
-      const f = t.closest("[data-f]"); if (f) { const k = f.dataset.f; if (k === "all") return viewAll(); if (k === "unit") return openUnit(selU); if (k === "ai") return aiDesign(f); if (k === "home") return home(); }
+      const f = t.closest("[data-f]"); if (f) { const k = f.dataset.f; if (k === "all") return viewAll(); if (k === "unit") return openUnit(selU); if (k === "ai") return aiDesign(f); if (k === "home") return home(); if (k === "noinspo" && selR) { selR.inspo = null; persist(); return panel(); } }
       const s2 = t.closest("[data-sty2]"); if (s2 && selU) { selU.sty = s2.dataset.sty2; persist(); build(); draw(); return panel(); }
       const sf = t.closest("[data-styf]"); if (sf) { $("flrStyF").querySelectorAll("button").forEach(b => b.classList.toggle("on", b === sf)); return; }
       const th = t.closest("[data-th]"); if (th) return view(+th.dataset.th);
-      const del = t.closest("[data-del]"); if (del) { selR.imgs.splice(+del.dataset.del, 1); persist(); $("flrView").hidden = true; return strip(); }
+      const it = t.closest("[data-item]"); if (it && selR) { const k = it.dataset.item, o = selR.off || (selR.off = []), x = o.indexOf(k); if (x >= 0) o.splice(x, 1); else o.push(k); persist(); build(); draw(); return panel(); }
+      const fp = t.closest("[data-fromp]"); if (fp) return fromPhoto(+fp.dataset.fromp, fp);
+      const ins = t.closest("[data-inspo]"); if (ins && selR) { const m = selR.imgs[+ins.dataset.inspo]; selR.inspo = selR.inspo === m.id ? null : m.id; persist(); $("flrView").hidden = true; toast(selR.inspo ? "تمام ⭐ «صمّمها واقعي» بيستلهم الديكور من هذي الصورة" : "شلنا مرجع الستايل", "info"); return panel(); }
+      const del = t.closest("[data-del]"); if (del) { const dm = selR.imgs[+del.dataset.del]; if (dm && selR.inspo === dm.id) selR.inspo = null; selR.imgs.splice(+del.dataset.del, 1); persist(); $("flrView").hidden = true; return strip(); }
       if (t.closest("[data-close]") || t.id === "flrView") { $("flrView").hidden = true; return; }
       const op = t.closest("[data-open]"); if (op) return openProj(P[+op.dataset.open]);
       const pd = t.closest("[data-pdel]"); if (pd) { if (confirm("تحذف هذا المشروع؟")) { P.splice(+pd.dataset.pdel, 1); saveP(); home(); } return; }
