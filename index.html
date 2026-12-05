@@ -564,14 +564,15 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .lockd{opacity:.7}
 .ver{position:relative}
 .vbtn .lu:last-child{width:14px;height:14px;opacity:.7}
-.vmenu{position:absolute;bottom:calc(100% + 8px);inset-inline-end:0;width:250px;padding:6px;border-radius:16px;background:#0F1A33;border:1px solid rgba(148,180,255,.2);box-shadow:0 20px 50px -10px rgba(0,0,0,.8);display:none;z-index:5}
+.vmenu{position:absolute;bottom:calc(100% + 8px);inset-inline-end:0;width:250px;padding:6px;border-radius:16px;background:#0F1A33;border:1px solid rgba(148,180,255,.2);box-shadow:0 20px 50px -10px rgba(0,0,0,.8);display:none;z-index:5;width:270px}
 .vmenu.open{display:block;animation:mIn .2s ease}
 .vi{display:grid;grid-template-columns:20px minmax(0,1fr) 16px;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:11px;border:0;background:transparent;cursor:pointer;text-align:start;color:var(--ink)}
 .vi:hover{background:rgba(255,255,255,.06)}
 .vi .lu{width:18px;height:18px;color:var(--sky)}
 .vi b{display:block;font-size:14px}.vi small{display:block;font-size:12px;color:var(--mute)}
 .vi .ok{width:16px;height:16px;color:var(--teal)}
-.vi .lk{width:14px;height:14px;color:var(--mute)}
+.vi .lk{width:14px;height:14px;color:var(--mute);display:none}.vi.no .lk{display:block}.vi.no .ok{display:none}.vi.no{opacity:.7}.vi:not(.on) .ok{visibility:hidden}.vi .ok,.vi .lk{grid-column:3;grid-row:1}
+.mdb[data-mode] .lk{display:none}.mdb.no .lk{display:inline}.mdb.no{opacity:.75}
 .ap-box{container-type:inline-size}
 .ap-tools{flex-wrap:nowrap;min-width:0}
 @container (max-width:600px){.mdb span{display:none}.mdb.on span{display:inline}.vbtn span{display:none}.vbtn{padding:0 8px}.ap-tools{gap:5px}}
@@ -1643,9 +1644,9 @@ Authorization: Bearer sk_suhayl_••••
           <div class="st-sug" id="stSug"></div>
           <div class="st-row">
             <div class="ratio" role="radiogroup" aria-label="المقاس">
-              <button type="button" data-ratio="1:1" title="مربع — بوست"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /></svg><span>مربع</span></button>
-              <button type="button" data-ratio="9:16" title="طولي — تيك توك وستوري"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="20" x="6" y="2" rx="2" /></svg><span>طولي</span></button>
-              <button type="button" data-ratio="16:9" title="عرضي — يوتيوب"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2" /></svg><span>عرضي</span></button>
+              <button type="button" data-ratio="1:1" title="مربع — بوست انستقرام وشعار"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /></svg><span>بوست</span></button>
+              <button type="button" data-ratio="9:16" title="طولي — ستوري وتيك توك وريلز"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="20" x="6" y="2" rx="2" /></svg><span>ستوري</span></button>
+              <button type="button" data-ratio="16:9" title="عرضي — يوتيوب"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2" /></svg><span>يوتيوب</span></button>
             </div>
             <span id="stQual"></span>
             <span class="sp"></span>
@@ -1679,15 +1680,15 @@ Authorization: Bearer sk_suhayl_••••
           <div class="modes" role="radiogroup" aria-label="وضع المساعد">
             <button type="button" class="mdb on" data-mode="chat" role="radio" aria-checked="true"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>محادثة</span></button>
             <button type="button" class="mdb" data-mode="code" role="radio" aria-checked="false"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /></svg><span>برمجة</span></button>
-            <button type="button" class="mdb lockd" data-lock="التحليل العميق"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4" /> <path d="M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 012.526 5.77" /> <path d="M18 18a4 4 0 002-7.465" /> <path d="M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517" /> <path d="M6 18a4 4 0 01-2-7.465" /> <path d="M6.004 5.125a4 4 0 00-2.526 5.77" /></svg><span>تحليل عميق</span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></button>
+            <button type="button" class="mdb" data-mode="deep" role="radio" aria-checked="false" title="تحليل عميق · 3 نقاط لكل رسالة"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4" /> <path d="M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 012.526 5.77" /> <path d="M18 18a4 4 0 002-7.465" /> <path d="M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517" /> <path d="M6 18a4 4 0 01-2-7.465" /> <path d="M6.004 5.125a4 4 0 00-2.526 5.77" /></svg><span>تحليل عميق</span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></button>
           </div>
           <span class="sp"></span>
           <div class="ver">
             <button type="button" class="tb vbtn" id="verBtn" aria-haspopup="true" aria-expanded="false"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></svg><span>سريع</span><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
             <div class="vmenu" id="verMenu" role="menu">
-              <button type="button" class="vi on" role="menuitem"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></svg><span><b>سريع</b><small>للمهام اليومية · مجاني</small></span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button>
-              <button type="button" class="vi lockd" role="menuitem" data-lock="الإصدار المتقدم"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg><span><b>متقدم</b><small>أذكى وأدق في الإجابات</small></span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></button>
-              <button type="button" class="vi lockd" role="menuitem" data-lock="الإصدار الاحترافي"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /> <path d="M5 21h14" /></svg><span><b>احترافي</b><small>أقوى النماذج للمهام الصعبة</small></span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></button>
+              <button type="button" class="vi on" role="menuitem" data-tier="fast"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></svg><span><b>سريع</b><small>للمهام اليومية · مجاني</small></span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button>
+              <button type="button" class="vi" role="menuitem" data-tier="adv"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg><span><b>متقدم</b><small>أذكى وأدق · نقطة لكل رسالة</small></span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></button>
+              <button type="button" class="vi" role="menuitem" data-tier="pro"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /> <path d="M5 21h14" /></svg><span><b>احترافي</b><small>أقوى النماذج · نقطتين لكل رسالة</small></span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></button>
             </div>
           </div>
           <button class="ap-mic ap-vm" data-voice-ui type="button" id="apVm" aria-label="الوضع الصوتي" title="الوضع الصوتي"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg></button>
@@ -2172,6 +2173,8 @@ const AUTH = (() => {
     async logout() { try { if (s) await fetch(base + "/auth/v1/logout", { method: "POST", headers: { apikey: key, Authorization: "Bearer " + s.access_token } }); } catch (e) {} put(null); },
     async profile() {
       const id = this.me().id; if (!id) return null;
+      // نقاط الباقة الشهرية: نطلب التجديد (مرة كل 10 دقايق بالكثير)
+      if (Date.now() - (this._rn || 0) > 600000) { this._rn = Date.now(); try { await api("/rest/v1/rpc/renew_my_points", { method: "POST", body: "{}" }); } catch (e) {} }
       const r = await api("/rest/v1/profiles?select=email,name,avatar,phone,plan,points,plan_until,trial_started,trial_until,banned&id=eq." + id);
       if (r.status === 401 || r.status === 403) { put(null); return null; }
       if (!r.ok) throw new Error(r.status);
@@ -2704,7 +2707,8 @@ if (CONFIG.trialEnabled) {
   , help: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg>', skip: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v16" /> <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /></svg>', send: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></svg>'
   , speak: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg>', stop: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /></svg>'
   };
-  let phone = null, history = [], busy = false, remaining = 5, LIMIT = 5, tt = 0, paidPlan = null, locked = false;
+  let phone = null, history = [], busy = false, remaining = 5, LIMIT = 5, tt = 0, paidPlan = null, locked = false, tier = "fast";
+  try { tier = localStorage.getItem("ai_tier") || "fast"; } catch (e) {}
   let mode = "chat";
   let cMode = null, cRef = null, cFiles = [], cVid = null, cLoading = 0, cVis = null, pendingImg = null;
 
@@ -3088,7 +3092,7 @@ if (CONFIG.trialEnabled) {
     busy = true; updateSend();
     const d = aiShell(); toBottom();
     try {
-      const r = await fetch(URL_, { method: "POST", headers: HDR, body: JSON.stringify({ phone, mode, stream: true, messages: history.slice(-10), knowledge: fullKnow() || undefined, image: pendingImg || undefined }) });
+      const r = await fetch(URL_, { method: "POST", headers: HDR, body: JSON.stringify({ phone, mode, tier: mode === "deep" ? "deep" : tier, stream: true, messages: history.slice(-10), knowledge: fullKnow() || undefined, image: pendingImg || undefined }) });
       let j, streamed = false;
       if (r.ok && /ndjson/.test(r.headers.get("content-type") || "") && r.body) {
         // الرد يطلع وهو يُكتب
@@ -3111,13 +3115,14 @@ if (CONFIG.trialEnabled) {
       } else j = await r.json().catch(() => ({}));
       if (j.reply) {
         if (j.limit) LIMIT = j.limit; pendingImg = null;
+        if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); }
         history.push({ role: "assistant", content: j.reply }); save();
         if (!streamed) await typeOut(d, j.reply); d.classList.remove("busy"); actions(d, j.reply, history.length - 1); setLeft(j.remaining);
         if (viaVoice) { viaVoice = false; if (!vmReply(j.reply)) speak(j.reply, d.querySelector('[data-act="speak"]')); }
         if (j.cut && remaining > 0) { const c = document.createElement("button"); c.type = "button"; c.className = "cont"; c.dataset.cont = ""; c.textContent = "الرد انقطع — كمّل ↩"; d.querySelector(".body").appendChild(c); }
       } else {
         d.classList.remove("busy");
-        d.querySelector(".md").innerHTML = `<div class="cerr">${esc(errs[j.error] || "تعذّر الاتصال، حاول مرة ثانية.")}${j.error === "ai_failed" || j.error === "auth" || !j.error ? '<button type="button" data-retry>إعادة المحاولة</button>' : ""}</div>`;
+        d.querySelector(".md").innerHTML = `<div class="cerr">${esc(j.error === "no_points" ? `نقاطك ما تكفي لهذا النموذج (يحتاج ${j.need || ""} نقطة). اشحن نقاط أو ارجع للنموذج السريع ⚡` : j.error === "tier_plan" ? "هذا النموذج غير متاح في باقتك. ارجع للنموذج السريع أو رقّ باقتك ✨" : errs[j.error] || "تعذّر الاتصال، حاول مرة ثانية.")}${j.error === "ai_failed" || j.error === "auth" || !j.error ? '<button type="button" data-retry>إعادة المحاولة</button>' : ""}</div>`;
         authErr(j);
         if (j.error === "blocked" && history[history.length - 1]?.role === "user") { history.pop(); save(); }
         if (j.error === "used_up" || j.error === "day_used_up" || j.error === "trial_used_up") setLeft(0);
@@ -3203,11 +3208,24 @@ if (CONFIG.trialEnabled) {
 
 
   /* ---------- الأوضاع والإصدارات والميزات المقفلة ---------- */
-  const PH = { image: "اوصف الصورة اللي تبيها… مثال: صورة واقعية لعطر عود على رخام أسود وإضاءة ذهبية", video: "اوصف المقطع… مثال: لقطة سينمائية بطيئة لفنجان قهوة عربية يتصاعد منه البخار", chat: "اكتب رسالتك لـ SuhaylAI…", code: "اوصف الكود اللي تبيه، أو الصق كودك واسأل عنه…" };
+  // النماذج الأقوى تخصم نقاط: متقدم 1، احترافي 2، تحليل عميق 3 (نفس الأرقام في try-ai)
+  const TIER_OK = { adv: ["basic", "pro", "biz"], pro: ["pro", "biz"], deep: ["pro", "biz"] };
+  const TIER_PTS = { adv: 1, pro: 2, deep: 3 }, TIER_NAME = { fast: "سريع", adv: "متقدم", pro: "احترافي", deep: "التحليل العميق" };
+  var tierOk = t => t === "fast" || LIMIT >= 1000 || !!(paidPlan && TIER_OK[t].includes(paidPlan.trial ? "pro" : paidPlan.plan));
+  var tierPaint = () => {
+    if (!tierOk(tier)) tier = "fast";
+    document.querySelectorAll(".vi[data-tier]").forEach(b => { b.classList.toggle("on", b.dataset.tier === tier); b.classList.toggle("no", !tierOk(b.dataset.tier)); });
+    const vs = document.querySelector("#verBtn span"); if (vs) vs.textContent = TIER_NAME[tier];
+    const dp = document.querySelector('.mdb[data-mode="deep"]'); if (dp) dp.classList.toggle("no", !tierOk("deep"));
+    if (mode === "deep" && !tierOk("deep")) document.querySelector('.mdb[data-mode="chat"]').click();
+    if (mode === "code" && !cMode && !cRef) input.placeholder = tier === "fast" ? PH.code : `اوصف الكود… فريق من مبرمجين يكتبون ومحلل يختار الأفضل (${TIER_PTS[tier] + 1} نقاط)`;
+  };
+  const PH = { image: "اوصف الصورة اللي تبيها… مثال: صورة واقعية لعطر عود على رخام أسود وإضاءة ذهبية", video: "اوصف المقطع… مثال: لقطة سينمائية بطيئة لفنجان قهوة عربية يتصاعد منه البخار", chat: "اكتب رسالتك لـ SuhaylAI…", deep: "اكتب سؤالك أو مشكلتك، وسهيل يحللها بعمق خطوة خطوة… (3 نقاط)", code: "اوصف الكود اللي تبيه، أو الصق كودك واسأل عنه…" };
   document.querySelectorAll(".mdb[data-mode]").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.mode === "deep" && !tierOk("deep")) return toast("التحليل العميق متاح في الباقة الاحترافية والأعمال ✨", "lock");
     mode = b.dataset.mode;
     document.querySelectorAll(".mdb[data-mode]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); });
-    if (cMode || cRef) drawChips(); else input.placeholder = PH[mode]; input.focus();
+    if (cMode || cRef) drawChips(); else input.placeholder = PH[mode]; tierPaint(); input.focus();
   }));
 
   ap.addEventListener("click", e => {
@@ -3217,7 +3235,14 @@ if (CONFIG.trialEnabled) {
   const vb = $("verBtn"), vm = $("verMenu");
   vb.addEventListener("click", e => { e.stopPropagation(); const o = vm.classList.toggle("open"); vb.setAttribute("aria-expanded", o); });
   document.addEventListener("click", e => { if (!e.target.closest(".ver")) { vm.classList.remove("open"); vb.setAttribute("aria-expanded", "false"); } });
-  vm.querySelector(".vi.on").addEventListener("click", () => vm.classList.remove("open"));
+  vm.addEventListener("click", e => {
+    const b = e.target.closest(".vi[data-tier]"); if (!b) return; const t = b.dataset.tier;
+    if (!tierOk(t)) toast(`${TIER_NAME[t]} متاح في ${t === "adv" ? "الباقة الأساسية" : "الباقة الاحترافية"} وأعلى ✨`, "lock");
+    else { tier = t; try { localStorage.setItem("ai_tier", t); } catch (er) {} if (t !== "fast") toast(`${TIER_NAME[t]}: ${TIER_PTS[t] === 1 ? "نقطة" : "نقطتين"} لكل رسالة`, "info"); }
+    tierPaint(); vm.classList.remove("open"); vb.setAttribute("aria-expanded", "false");
+  });
+  vb.addEventListener("click", tierPaint); window.__tierPaint = tierPaint;
+  tierPaint();
 
   thread.addEventListener("click", e => {
     const o = e.target.closest(".opt"); if (!o) return;
@@ -3279,7 +3304,7 @@ if (CONFIG.trialEnabled) {
   $("apUp").addEventListener("click", () => { closeUI(); setTimeout(() => document.getElementById("plans").scrollIntoView({ behavior: "smooth" }), 250); });
   // تحديث المنصة حسب الباقة
   window.__applyPlan = (p, changed) => {
-    paidPlan = p;
+    paidPlan = p; setTimeout(() => window.__tierPaint && window.__tierPaint(), 0);
     $("apTier").textContent = p ? (PNAME[p.plan] || "مشترك") + (p.trial ? " · تجربة" : "") : "مجاني";
     $("apQT").textContent = p && !p.trial ? "رسائل اليوم" : "الحد المجاني من الرسائل";
     $("apQN").textContent = p ? (p.trial ? `تجربة الاحترافية · ${fmtN(p.points || 0)} نقطة · باقي ${hoursLeft(p.plan_until)} ساعة` : `باقة ${PNAME[p.plan] || ""} · ${fmtN(p.points || 0)} نقطة · لين ${fmtD(p.plan_until)}`) : "خصم التسجيل المبكر محجوز لك";
@@ -3391,11 +3416,11 @@ if (CONFIG.trialEnabled) {
   const qHTML = (kind, attr) => `<span class="rmini qmini" role="radiogroup" aria-label="الجودة">${QL[kind].map(([k, n, c]) => `<button type="button" ${attr}="${k}" class="${cQual[kind] === k ? "on" : ""}" role="radio" aria-checked="${cQual[kind] === k}" title="${n} — ${c ? c + " نقطة" : "مجانية"}">${n}<small>${qLbl(c)}</small></button>`).join("")}</span>`;
   window.__qErr = j => j && j.error === "no_points" ? `هذي الجودة تحتاج ${j.need} نقطة، ورصيدك ${j.points ?? 0}. اختر جودة أقل أو اشحن نقاط ✨` : null;
   const chips = $("apChips");
-  const RL = { "1:1": "مربع", "9:16": "طولي", "16:9": "عرضي" };
+  const RL = { "1:1": "بوست", "9:16": "ستوري", "16:9": "يوتيوب" };
   const drawChips = () => {
     const kind = cRef ? "image" : cMode, parts = [];
     if (kind) parts.push(`<span class="chip${kind === "video" ? " v" : ""}">${kind === "image" ? (cRef ? IC.wand : IC.img) : IC.clap}${kind === "image" ? (cRef ? "تعديل صورة" : "صورة") : (cVid ? "تعديل مقطع" : "مقطع")}<button type="button" data-chip="mode" aria-label="إلغاء">${IC.x}</button></span>`,
-      `<span class="rmini" role="radiogroup" aria-label="المقاس">${Object.keys(RL).map(k => `<button type="button" data-cr="${k}" class="${cRatio[kind] === k ? "on" : ""}" role="radio" aria-checked="${cRatio[kind] === k}">${RL[k]}</button>`).join("")}</span>` + qHTML(kind, "data-cq"));
+      `<span class="rmini" role="radiogroup" aria-label="المقاس">${Object.keys(RL).map(k => `<button type="button" data-cr="${k}" title="${({ "1:1": "مربع — بوست انستقرام وشعار", "9:16": "طولي — ستوري وتيك توك وريلز", "16:9": "عرضي — يوتيوب وغلاف وبنر" })[k]}" class="${cRatio[kind] === k ? "on" : ""}" role="radio" aria-checked="${cRatio[kind] === k}">${RL[k]}</button>`).join("")}</span>` + qHTML(kind, "data-cq"));
     if (cRef) parts.push(`<span class="chip att"><img src="${cRef.data}" alt=""><span>الصورة المرفقة</span><button type="button" data-chip="ref" aria-label="إزالة الصورة">${IC.x}</button></span>`);
     if (cVis) parts.push(`<span class="chip att"><img src="${cVis.data}" alt=""><span>صورة للتحليل</span><button type="button" class="vis2" data-chip="vis2edit" title="بدل التحليل: عدّل الصورة" aria-label="عدّل الصورة">${IC.wand}</button><button type="button" data-chip="vis" aria-label="إزالة الصورة">${IC.x}</button></span>`);
     if (cVid && kind === "video") parts.push(`<span class="chip f">${IC.clap}<span>${esc(cVid.prompt)}</span><button type="button" data-chip="vid" aria-label="إزالة">${IC.x}</button></span>`);
