@@ -2729,7 +2729,7 @@ if (CONFIG.trialEnabled) {
   let phone = null, history = [], busy = false, remaining = 5, LIMIT = 5, tt = 0, paidPlan = null, locked = false, tier = "fast";
   try { tier = localStorage.getItem("ai_tier") || "fast"; } catch (e) {}
   let mode = "chat";
-  let cMode = null, cRef = null, cFiles = [], cVid = null, cLoading = 0, cVis = null, pendingImg = null;
+  let cMode = null, cRef = null, cFiles = [], cVid = null, cLoading = 0, cVis = null, pendingImg = null, cStart = null;
 
   /* ---------- أدوات ---------- */
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -3166,10 +3166,11 @@ if (CONFIG.trialEnabled) {
       if (text.length < 3) return toast("اكتب وصف أوضح شوي", "info");
       const h = { role: "user", content: (kind === "image" ? (cRef ? "عدّل الصورة: " : "ارسم صورة: ") : "سوّ مقطع: ") + text, shown: text };
       if (cRef && cRef.id) h.refId = cRef.id;
-      const ref = kind === "image" ? cRef : (cVid ? { base: cVid.base } : null), r = cRatio[kind];
+      const ref = kind === "image" ? cRef : (cVid ? { base: cVid.base } : cStart ? { start: cStart.data } : null), r = cRatio[kind];
+      if (kind === "video" && cStart && !cVid) h.refId = cStart.id;
       if (kind === "video" && cVid) h.content = "عدّل المقطع: " + text;
       userMsg(text, history.length, h); history.push(h); save();
-      input.value = ""; grow(); cRef = null; cVid = null; cMode = null; drawChips();
+      input.value = ""; grow(); cRef = null; cVid = null; cStart = null; cMode = null; drawChips();
       return mediaReq(text, kind, r, ref);
     }
     const h = { role: "user", content: text };
@@ -3398,9 +3399,9 @@ if (CONFIG.trialEnabled) {
   thread.addEventListener("click", onDl); $("studio").addEventListener("click", onDl);
   const mediaReq = async (prompt, kind, ratio, ref) => {
     busy = true; updateSend();
-    const d = aiShell(); d.querySelector(".thinking").firstChild.textContent = kind === "image" ? (ref ? "يعدّل الصورة" : "يرسم") : (ref ? "يعدّل المقطع" : "يجهّز المقطع"); toBottom();
+    const d = aiShell(); d.querySelector(".thinking").firstChild.textContent = kind === "image" ? (ref ? "يعدّل الصورة" : "يرسم") : (ref && !ref.start ? "يعدّل المقطع" : "يجهّز المقطع"); toBottom();
     const body = { action: kind, prompt, ratio, quality: cQual[kind] };
-    if (ref) { if (ref.data) body.ref = ref.data; if (ref.base) body.base = ref.base; if (ref.region) body.region = ref.region; if (ref.crop) body.crop = ref.crop; if (ref.job) { body.action = "video_edit"; body.job = ref.job; } }
+    if (ref) { if (ref.data) body.ref = ref.data; if (ref.base) body.base = ref.base; if (ref.region) body.region = ref.region; if (ref.crop) body.crop = ref.crop; if (ref.job) { body.action = "video_edit"; body.job = ref.job; } if (ref.start) body.start = ref.start; }
     const { ok, j } = await mediaFetch(body).catch(() => ({ ok: false, j: {} }));
     d.classList.remove("busy");
     if (ok && (j.data || j.job)) {
@@ -3442,17 +3443,19 @@ if (CONFIG.trialEnabled) {
       `<span class="rmini" role="radiogroup" aria-label="المقاس">${Object.keys(RL).map(k => `<button type="button" data-cr="${k}" title="${({ "1:1": "مربع — بوست انستقرام وشعار", "9:16": "طولي — ستوري وتيك توك وريلز", "16:9": "عرضي — يوتيوب وغلاف وبنر" })[k]}" class="${cRatio[kind] === k ? "on" : ""}" role="radio" aria-checked="${cRatio[kind] === k}">${RL[k]}</button>`).join("")}</span>` + qHTML(kind, "data-cq"));
     if (cRef) parts.push(`<span class="chip att"><img src="${cRef.data}" alt=""><span>الصورة المرفقة</span><button type="button" data-chip="ref" aria-label="إزالة الصورة">${IC.x}</button></span>`);
     if (cVis) parts.push(`<span class="chip att"><img src="${cVis.data}" alt=""><span>صورة للتحليل</span><button type="button" class="vis2" data-chip="vis2edit" title="بدل التحليل: عدّل الصورة" aria-label="عدّل الصورة">${IC.wand}</button><button type="button" data-chip="vis" aria-label="إزالة الصورة">${IC.x}</button></span>`);
+    if (cStart && kind === "video" && !cVid) parts.push(`<span class="chip att"><img src="${cStart.data}" alt=""><span>المقطع يبدأ من هذي الصورة</span><button type="button" data-chip="start" aria-label="إزالة الصورة">${IC.x}</button></span>`);
     if (cVid && kind === "video") parts.push(`<span class="chip f">${IC.clap}<span>${esc(cVid.prompt)}</span><button type="button" data-chip="vid" aria-label="إزالة">${IC.x}</button></span>`);
     if (cLoading) parts.push(`<span class="chip f ld">${IC.loader}<span>يتحمّل الملف…</span></span>`);
     cFiles.forEach((f, i) => parts.push(`<span class="chip f">${IC.clip}<span>${esc(f.name)}</span><button type="button" data-chip="f" data-k="${i}" aria-label="إزالة الملف">${IC.x}</button></span>`));
     chips.innerHTML = parts.join(""); chips.hidden = !parts.length; updateSend();
-    input.placeholder = kind === "image" ? (cRef ? "اكتب التعديل اللي تبيه… مثال: خلّ الخلفية سوداء وزيد الإضاءة الذهبية" : PH.image) : kind === "video" ? (cVid ? "اكتب التعديل على المقطع… مثال: خلّه وقت الليل وأبطأ" : PH.video) : PH[mode];
+    input.placeholder = kind === "video" && cStart && !cVid ? "اوصف الحركة… مثال: الكاميرا تمشي ببطء داخل الغرفة وتلف حولها" : kind === "image" ? (cRef ? "اكتب التعديل اللي تبيه… مثال: خلّ الخلفية سوداء وزيد الإضاءة الذهبية" : PH.image) : kind === "video" ? (cVid ? "اكتب التعديل على المقطع… مثال: خلّه وقت الليل وأبطأ" : PH.video) : PH[mode];
   };
   chips.addEventListener("click", e => {
     const r = e.target.closest("[data-cr]"); if (r) { cRatio[cRef ? "image" : cMode] = r.dataset.cr; drawChips(); return; }
     const q = e.target.closest("[data-cq]"); if (q) { cQual[cRef ? "image" : cMode] = q.dataset.cq; qSave(); drawChips(); return; }
     const c = e.target.closest("[data-chip]"); if (!c) return;
-    if (c.dataset.chip === "mode") { cMode = null; cRef = null; cVid = null; }
+    if (c.dataset.chip === "mode") { cMode = null; cRef = null; cVid = null; cStart = null; }
+    else if (c.dataset.chip === "start") { cStart = null; }
     else if (c.dataset.chip === "vid") { cVid = null; }
     else if (c.dataset.chip === "vis") { cVis = null; }
     else if (c.dataset.chip === "vis2edit") { cRef = { id: cVis.id, data: cVis.data, base: "" }; cVis = null; cMode = "image"; }
@@ -3471,7 +3474,7 @@ if (CONFIG.trialEnabled) {
     if (b.dataset.pm === "cam") return $("apCam").click();
     if (b.dataset.pm === "shot") return screenShot();
     if (b.dataset.pm === "gallery") return pkOpen(cMode === "video" ? "video" : "image");
-    cMode = b.dataset.pm; if (cMode === "video") cRef = null; else { cVid = null; if (cVis) { cRef = { id: cVis.id, data: cVis.data, base: "" }; cVis = null; } }
+    cMode = b.dataset.pm; if (cMode === "video") { if (cRef || cVis) cStart = cRef || cVis; cRef = null; cVis = null; } else { cStart = null; cVid = null; if (cVis) { cRef = { id: cVis.id, data: cVis.data, base: "" }; cVis = null; } }
     drawChips(); input.focus();
   });
   const shrink = (src, max = 1024) => new Promise(res => {
@@ -3504,7 +3507,7 @@ if (CONFIG.trialEnabled) {
   const addImage = async data => {
     if (!data) { toast("ما قدرنا نجهّز الصورة، جرّب مرة ثانية", "info"); return; }
     const id = "u" + Date.now().toString(36); await idb.put(id, data);
-    if (cMode === "image" || cRef) { cRef = { id, data, base: "" }; cVis = null; } else cVis = { id, data };
+    if (cMode === "video") { cStart = { id, data }; cVid = null; const im = new Image(); im.onload = () => { const k = im.width / im.height; cRatio.video = k > 1.2 ? "16:9" : k < .83 ? "9:16" : "1:1"; drawChips(); }; im.src = data; } else if (cMode === "image" || cRef) { cRef = { id, data, base: "" }; cVis = null; } else cVis = { id, data };
     drawChips(); input.focus();
     if (!input.value.trim()) input.placeholder = "اسأل عن الصورة… مثلاً: وش هذا؟ أو حسّن التصميم";
   };
@@ -3547,7 +3550,7 @@ if (CONFIG.trialEnabled) {
           if (!data) { toast(`ما قدرنا نفتح الصورة ${f.name}`, "info"); continue; }
           const id = "u" + Date.now().toString(36); await idb.put(id, data);
           // لو اختار «صورة» قبل → تعديل، غير كذا → تحليل الصورة في المحادثة
-          if (cMode === "image" || cRef) { cRef = { id, data, base: "" }; cVis = null; } else cVis = { id, data };
+          if (cMode === "video") { cStart = { id, data }; cVid = null; const im = new Image(); im.onload = () => { const k = im.width / im.height; cRatio.video = k > 1.2 ? "16:9" : k < .83 ? "9:16" : "1:1"; drawChips(); }; im.src = data; } else if (cMode === "image" || cRef) { cRef = { id, data, base: "" }; cVis = null; } else cVis = { id, data };
         } else {
           if (cFiles.length >= 3) { toast("بحد أقصى 3 ملفات بالرسالة", "info"); break; }
           const body = await textOf(f);
@@ -3658,8 +3661,9 @@ if (CONFIG.trialEnabled) {
     const g = GAL[+it.dataset.pi]; if (!g) return;
     if (g.type === "image") {
       const data = await idb.get(g.id); if (!data) return toast("الصورة مو محفوظة على هذا الجهاز", "info");
-      cRef = { id: g.id, data, base: g.base || g.prompt }; cMode = "image"; cVid = null; cRatio.image = g.ratio || "1:1";
-    } else { cVid = { prompt: g.prompt, base: g.base || g.prompt }; cRef = null; cMode = "video"; cRatio.video = g.ratio || "9:16"; }
+      if (cMode === "video") { cStart = { id: g.id, data }; cVid = null; cRef = null; cRatio.video = g.ratio || cRatio.video; }
+      else { cRef = { id: g.id, data, base: g.base || g.prompt }; cMode = "image"; cVid = null; cStart = null; cRatio.image = g.ratio || "1:1"; }
+    } else { cVid = { prompt: g.prompt, base: g.base || g.prompt }; cRef = null; cStart = null; cMode = "video"; cRatio.video = g.ratio || "9:16"; }
     pkClose(); closeStudio(); drawChips(); input.focus();
   });
   document.addEventListener("click", e => {
@@ -3723,8 +3727,8 @@ if (CONFIG.trialEnabled) {
     e.preventDefault();
     const isDec = stKind === "decor", note = $("stPrompt").value.trim(), ratio = stRatio[stKind], kind = isDec ? "image" : stKind;
     const prompt = !isDec ? note : dec.img
-      ? `أعد تصميم ديكور هذي الصورة (${dec.room}) بستايل ${dec.sty}. حافظ على نفس شكل المكان وأبعاده والجدران والنوافذ والأبواب وزاوية التصوير، وغيّر الأثاث والألوان والإضاءة والإكسسوارات فقط. صورة تصميم داخلي واقعية واحترافية مثل مجلات الديكور، إضاءة طبيعية ناعمة.${note ? " ملاحظات: " + note : ""}`
-      : `تصميم داخلي واقعي لـ${dec.room} بستايل ${dec.sty}، صورة احترافية مثل مجلات الديكور، زاوية واسعة، إضاءة طبيعية ناعمة، تفاصيل وأثاث متناسق.${note ? " ملاحظات: " + note : ""}`;
+      ? `أعد تصميم ديكور هذي الصورة (${dec.room}) بستايل ${dec.sty}. حافظ على نفس شكل المكان وأبعاده والجدران والنوافذ والأبواب وزاوية التصوير، وغيّر الأثاث والألوان والإضاءة والإكسسوارات فقط. صورة تصميم داخلي واقعية واحترافية مثل مجلات الديكور، إضاءة طبيعية ناعمة. أحجام الأثاث واقعية ومتناسبة مع مساحة المكان، ألوان غنية وتباين واضح بدون بهتان، وبدون أي كتابة أو حروف عشوائية على السجاد أو الجدران.${note ? " ملاحظات: " + note : ""}`
+      : `تصميم داخلي واقعي لـ${dec.room} بستايل ${dec.sty}، صورة احترافية مثل مجلات الديكور، زاوية واسعة، إضاءة طبيعية ناعمة، تفاصيل وأثاث متناسق. أحجام الأثاث واقعية ومتناسبة مع مساحة المكان، ألوان غنية وتباين واضح بدون بهتان، وبدون أي كتابة أو حروف عشوائية على السجاد أو الجدران.${note ? " ملاحظات: " + note : ""}`;
     if ((!isDec && prompt.length < 3) || !phone) return;
     const go = $("stGo"); go.disabled = true; go.querySelector("span").textContent = kind === "image" ? "يرسم…" : "يرسل…";
     const cap = isDec ? `${dec.room} · ${dec.sty}${note ? " · " + note : ""}` : prompt;
