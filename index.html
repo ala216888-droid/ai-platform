@@ -4317,12 +4317,13 @@ if (CONFIG.trialEnabled) {
         segs = sl;
       }
       const label = (note || (cc ? "مقطع بشخصية " + (cc.name || cc.sty) : "مقطع جديد")).slice(0, 110);
-      let made = 0, j = {}, ok = false;
+      let made = 0, j = {}, ok = false, lockM = "";
       for (let i = 0; i < segs.length; i++) {
         if (segs.length > 1) sp.textContent = `يرسل الجزء ${i + 1} من ${segs.length}…`;
         const partNote = segs.length > 1 ? `${note || "عدّل المقطع"} (هذا الجزء ${i + 1} من ${segs.length} من نفس المقطع — حافظ على نفس الشكل والمنتج والمكان بالضبط)` : (note || "عدّل المقطع");
-        ({ ok, j } = await mediaFetch({ action: "char_video", prompt: partNote, ratio: st.vid ? st.ratio : (st.ratio || "9:16"), ...(st.vid ? { video: segs[i].data } : {}), secs: Math.round(segs[i].secs) || secs(), cq: st.q, items, desc: cdesc }).catch(() => ({ ok: false, j: {} })));
+        ({ ok, j } = await mediaFetch({ action: "char_video", prompt: partNote, ratio: st.vid ? st.ratio : (st.ratio || "9:16"), ...(st.vid ? { video: segs[i].data } : {}), secs: Math.round(segs[i].secs) || secs(), cq: st.q, items, desc: cdesc, ...(segs.length > 1 ? { part: i + 1, parts: segs.length, ...(lockM ? { lock: lockM } : {}) } : {}) }).catch(() => ({ ok: false, j: {} })));
         if (!(ok && j.job)) break;
+        if (!lockM && j.model) lockM = j.model;
         GAL.unshift({ type: "video", job: j.job, status: "pending", ratio: st.ratio, prompt: segs.length > 1 ? `${label} · الجزء ${i + 1}/${segs.length}` : label, base: note.slice(0, 900), char: 1 }); galSave(); pts(j); made++;
       }
       clearTimeout(t1); btn.disabled = false; sp.textContent = old;
