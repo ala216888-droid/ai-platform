@@ -559,6 +559,9 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .mdb{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:9px;border:0;background:transparent;color:var(--mute);cursor:pointer;font:13px "IBM Plex Sans Arabic",sans-serif;white-space:nowrap}
 .mdb .lu{width:15px;height:15px}
 .mdb:hover{color:var(--ink)}
+.ei{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-inline-end:5px;flex:none}
+.mdb.web{border:1px solid var(--line)}.mdb.web.on{color:var(--sky);border-color:var(--sky);background:rgba(56,189,248,.1)}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.srcs a{display:inline-flex;align-items:center;gap:6px;max-width:230px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-size:12.5px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srcs a:hover{color:var(--ink);border-color:var(--sky)}.srcs img{width:14px;height:14px;border-radius:3px;flex:none}.srcs .lu{width:14px;height:14px;flex:none}
 .mdb.on{background:linear-gradient(135deg,rgba(29,78,216,.6),rgba(56,189,248,.35));color:#fff}
 .lk{width:11px;height:11px;opacity:.8}
 .lockd{opacity:.7}
@@ -755,14 +758,14 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .mstat b{font-size:14px}.mstat small{color:var(--mute);font-size:12px}
 .mcard figcaption{color:var(--mute);font-size:13px;margin:8px 2px 2px;line-height:1.6}
 .mcard .acts{margin-top:4px}
-.ap-create{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 12px 6px}
-.ap-cr{display:flex;align-items:center;gap:9px;padding:10px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;text-align:start;font:inherit;transition:background .2s,border-color .2s}
+.ap-create{display:grid;grid-template-columns:1fr;gap:2px;margin:0 12px 6px}
+.ap-cr{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;border:1px solid transparent;background:none;color:var(--ink);cursor:pointer;text-align:start;font:inherit;transition:background .2s,border-color .2s}
 .ap-cr:hover{background:rgba(255,255,255,.07)}
 .ap-cr.on{border-color:rgba(96,165,250,.6);background:rgba(37,99,235,.18)}
-.ap-cr .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.ap-cr .ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
 .ap-cr .ic.i{background:rgba(56,189,248,.15);color:var(--sky)}.ap-cr .ic.v{background:rgba(168,85,247,.16);color:#C4B5FD}
 .ap-cr .ic .lu{width:18px;height:18px}
-.ap-cr b{display:block;font-size:14px}.ap-cr small{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-cr b{display:block;font-size:14px;font-weight:600}.ap-cr small{display:none;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ap-cr>span:last-child{min-width:0}
 .ap.in-studio #apScroll,.ap.in-studio #apComp,.ap.in-studio #apDown{display:none!important}
 .studio{flex:1;overflow-y:auto}
@@ -771,7 +774,7 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .st-h h2{margin:0;font-size:24px}.st-h p{margin:4px 0 0;color:var(--mute);font-size:14px}
 .st-ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(56,189,248,.15);color:var(--sky)}
 .st-ic.video{background:rgba(168,85,247,.16);color:#C4B5FD}.st-ic.decor,.ap-cr .ic.d{background:rgba(245,180,80,.15);color:#F5C77A}
-.ap-create .ap-cr.dec{grid-column:1/-1}.ap-cr .ic.c,.st-ic.char{background:rgba(244,114,182,.15);color:#F9A8D4}
+.ap-cr .ic.f,.st-ic.floor{background:rgba(45,212,191,.14);color:#5EEAD4}.ap-cr .ic.c,.st-ic.char{background:rgba(244,114,182,.15);color:#F9A8D4}
 .chr{--g:#38BDF8;--gd:#1D4ED8}
 .ch-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:14px}
 .ch-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border:0;border-radius:12px;background:none;color:var(--mute);font:700 15px inherit;font-family:inherit;cursor:pointer}.ch-tabs .lu{width:18px;height:18px}
@@ -807,6 +810,7 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .ch-q{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ch-q button{display:grid;gap:2px;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;text-align:start;font-family:inherit}.ch-q b{font:800 18px Inter,sans-serif}.ch-q small{color:var(--mute);font-size:12.5px}.ch-q button.on{border-color:var(--g);background:rgba(56,189,248,.08)}.ch-q button.on b{color:var(--g)}
 @media(max-width:600px){.ch-types{grid-template-columns:1fr}.ch-foot{flex-direction:column;align-items:stretch}.ch-go{justify-content:center}}
 .studio.wide .st-in{max-width:1180px}
+#flrHome{max-width:840px;margin-inline:auto}.studio.wide .st-h,.studio.wide .st-in>header{max-width:840px;margin-inline:auto}
 .fl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .fl-grid label{display:grid;gap:5px;font-size:13px;color:var(--mute)}
 .fl-grid input,.fl-grid select{height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);padding:0 10px;font:14px "IBM Plex Sans Arabic",sans-serif}
@@ -1246,7 +1250,6 @@ html.light .kn-it{background:rgba(15,23,42,0.033)}
 html.light .kn-meter i{background:rgba(15,23,42,0.091)}
 html.light .vwrap .vp{color:#0F172A}
 html.light .mstat .mplay{background:rgba(15,23,42,0.156);color:#0F172A}
-html.light .ap-cr{background:rgba(15,23,42,0.039)}
 html.light .ap-cr:hover{background:rgba(15,23,42,0.091)}
 html.light .ch-tabs{background:rgba(15,23,42,0.052)}
 html.light .ch-card{background:rgba(15,23,42,0.039)}
@@ -1376,14 +1379,14 @@ html.light .ap-foot,html.light .ap-hint{color:#475569}
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-txt">
-      <span class="tag"><i></i>🎁 يوم كامل مجاناً من الباقة الاحترافية</span>
+      <span class="tag"><i></i><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='8' width='18' height='4' rx='1'/><path d='M12 8v13'/><path d='M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/><path d='M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/></svg>يوم كامل مجاناً من الباقة الاحترافية</span>
       <h1>اكتب اللي تبيه… <span class="shine">وسُهيل يسويه</span></h1>
       <div class="hdo"><span><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>صور وإعلانات</span><span><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></svg>مقاطع</span><span><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/></svg>ديكور</span><span><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>مجسّم 3D</span><span><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>مواقع</span><span><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>محادثة</span></div>
 
       <div class="form" id="join">
         <form data-form novalidate>
           <h3>جرّب المنصة <span class="badge">مجاناً</span></h3>
-          <div class="trial-strip" data-trial-promo>🎁 سجّل الحين وخذ <b>يوم كامل مجاناً من الباقة الاحترافية</b></div>
+          <div class="trial-strip" data-trial-promo><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='8' width='18' height='4' rx='1'/><path d='M12 8v13'/><path d='M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/><path d='M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/></svg>سجّل الحين وخذ <b>يوم كامل مجاناً من الباقة الاحترافية</b></div>
           <p data-gstep>بضغطة وحدة تنفتح لك المنصة.</p>
           <p class="plan-msg" id="planMsg" hidden></p>
           <p class="pstep-hi" data-pstep data-hi></p>
@@ -1435,7 +1438,7 @@ html.light .ap-foot,html.light .ap-hint{color:#475569}
       <div class="bx-t"><h3>مجسّم 3D لدورك</h3><span class="bx-p">«دور فيه 4 شقق»</span></div>
     </a>
     <a class="bx bx-img reveal" href="#join">
-      <div class="bx-ads" id="shAds"><div class="fr r1"><b>☕</b><small>بوست</small></div><div class="fr r2"><b>🌸</b><small>ستوري</small></div><div class="fr r3"><b>👟</b><small>يوتيوب</small></div></div>
+      <div class="bx-ads" id="shAds"><div class="fr r1"><b><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10 2v2'/><path d='M14 2v2'/><path d='M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1'/><path d='M6 2v2'/></svg></b><small>بوست</small></div><div class="fr r2"><b><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='3'/><path d='M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5'/></svg></b><small>ستوري</small></div><div class="fr r3"><b><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z'/><path d='M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z'/></svg></b><small>يوتيوب</small></div></div>
       <div class="bx-t"><h3>صور وإعلانات</h3><span class="bx-p">«إعلان لعطر فاخر»</span></div>
     </a>
     <a class="bx bx-vid reveal" href="#join">
@@ -1451,7 +1454,7 @@ html.light .ap-foot,html.light .ap-hint{color:#475569}
       <div class="bx-t"><h3>يرد على عملائك</h3><span class="bx-p">واتساب وموقعك · 24 ساعة</span></div>
     </a>
     <a class="bx bx-chat reveal" href="#join">
-      <div class="wid"><div class="wid-b"><span class="fchip">📄 عرض-سعر.pdf</span> لخّص لي هذا</div><div class="wid-a">✓ المبلغ 12,500 ريال<br>✓ التسليم بعد 3 أسابيع</div></div>
+      <div class="wid"><div class="wid-b"><span class="fchip"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/><path d='M14 2v5a1 1 0 0 0 1 1h5'/></svg>عرض-سعر.pdf</span> لخّص لي هذا</div><div class="wid-a"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 6 9 17l-5-5'/></svg>المبلغ 12,500 ريال<br><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 6 9 17l-5-5'/></svg>التسليم بعد 3 أسابيع</div></div>
       <div class="bx-t"><h3>محادثة وملفات</h3><span class="bx-p">PDF · Word · صور</span></div>
     </a>
   </div>
@@ -1490,7 +1493,7 @@ html.light .ap-foot,html.light .ap-hint{color:#475569}
 <section class="band smp-band" id="samples" hidden>
   <div class="wrap">
     <div class="center reveal">
-      <h2>مقاطع سوّاها سُهيل بجملة وحدة 🎬</h2>
+   <h2>مقاطع سوّاها سُهيل بجملة وحدة</h2>
     </div>
     <div class="smp" id="smpGrid"></div>
   </div>
@@ -1501,7 +1504,7 @@ html.light .ap-foot,html.light .ap-hint{color:#475569}
   <div class="wrap">
     <div class="center reveal">
       <h2 style="margin-bottom:18px">الباقات</h2>
-      <div class="trial-strip big" data-trial-promo>🎁 <b>جرّب الباقة الاحترافية يوم كامل مجاناً</b> قبل ما تدفع ريال<button type="button" class="btn" data-trial-start>ابدأ يومي المجاني</button></div>
+      <div class="trial-strip big" data-trial-promo><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='8' width='18' height='4' rx='1'/><path d='M12 8v13'/><path d='M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/><path d='M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/></svg><b>جرّب الباقة الاحترافية يوم كامل مجاناً</b> قبل ما تدفع ريال<button type="button" class="btn" data-trial-start>ابدأ يومي المجاني</button></div>
       <div class="bill" role="radiogroup" aria-label="مدة الاشتراك"><button type="button" class="on" data-bill="m" role="radio" aria-checked="true">شهري</button><button type="button" data-bill="y" role="radio" aria-checked="false">سنوي <em>شهرين مجاناً</em></button></div>
     </div>
     <div class="myplan" id="myPlan" hidden></div>
@@ -1582,15 +1585,15 @@ Authorization: Bearer sk_suhayl_••••
         <button type="submit" class="sgn-next">حفظ كلمة المرور</button>
       </form>
       <p class="sgn-ok" id="sgnOk" hidden></p>
-      <ul class="sgn-pts"><li>✓ بياناتك محمية، وما ننشر شي باسمك</li><li>✓ رقمك للتواصل وتفعيل الباقات بس</li><li>✓ الدفع بالكريمي أو الفيزا لما تقرر تشترك</li></ul>
+      <ul class="sgn-pts"><li><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 6 9 17l-5-5'/></svg>بياناتك محمية، وما ننشر شي باسمك</li><li><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 6 9 17l-5-5'/></svg>رقمك للتواصل وتفعيل الباقات بس</li><li><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 6 9 17l-5-5'/></svg>الدفع بالكريمي أو الفيزا لما تقرر تشترك</li></ul>
     </div>
   </div>
   <div class="sgn-art" aria-hidden="true">
     <div class="sgn-wave"></div>
-    <div class="sgn-bub b1"><i>🎨</i><div><small>صورة</small><b>صمّم صورة لعطري على رخام</b></div></div>
-    <div class="sgn-bub b2"><i>🌐</i><div><small>موقع</small><b>سوّ لي موقع لمحل القهوة</b></div></div>
-    <div class="sgn-bub b3"><i>🎬</i><div><small>مقطع</small><b>مقطع إعلان لمتجري</b></div></div>
-    <div class="sgn-bub b4"><i>💬</i><div><small>كتابة</small><b>اكتب رد لطيف لعميل زعلان</b></div></div>
+    <div class="sgn-bub b1"><i><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z'/><circle cx='13.5' cy='6.5' r='1'/><circle cx='17.5' cy='10.5' r='1'/><circle cx='6.5' cy='12.5' r='1'/><circle cx='8.5' cy='7.5' r='1'/></svg></i><div><small>صورة</small><b>صمّم صورة لعطري على رخام</b></div></div>
+    <div class="sgn-bub b2"><i><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='10'/><path d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'/><path d='M2 12h20'/></svg></i><div><small>موقع</small><b>سوّ لي موقع لمحل القهوة</b></div></div>
+    <div class="sgn-bub b3"><i><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M7 3v18'/><path d='M3 7.5h4'/><path d='M3 12h18'/><path d='M3 16.5h4'/><path d='M17 3v18'/><path d='M17 7.5h4'/><path d='M17 16.5h4'/></svg></i><div><small>مقطع</small><b>مقطع إعلان لمتجري</b></div></div>
+    <div class="sgn-bub b4"><i><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/></svg></i><div><small>كتابة</small><b>اكتب رد لطيف لعميل زعلان</b></div></div>
     <div class="sgn-cap"><h3>ذكاء اصطناعي <span>يفهمك بالعربي.</span></h3><p>محادثة، مواقع، صور، ومقاطع… كلها بجملة وحدة في مكان واحد.</p></div>
   </div>
 </div>
@@ -1602,9 +1605,9 @@ Authorization: Bearer sk_suhayl_••••
     <div class="acc-sec"><p class="acc-t">الباقات</p><div class="acc-plans" id="accPlans"></div></div>
     <div class="acc-sec"><p class="acc-t">اشترِ نقاط</p><div class="acc-tops" id="accTops"></div><small class="acc-n">الصورة الاحترافية 5 نقاط، والمقطع من 8 إلى 35 نقطة حسب الجودة.</small></div>
     <div class="acc-sec"><p class="acc-t">مظهر المنصة</p><div class="acc-theme" id="accTheme" role="radiogroup" aria-label="مظهر المنصة">
-      <button type="button" data-theme="dark" role="radio"><i class="tp dk"></i>🌙 داكن</button>
-      <button type="button" data-theme="light" role="radio"><i class="tp lt"></i>☀️ فاتح</button>
-      <button type="button" data-theme="auto" role="radio"><i class="tp au"></i>🖥️ تلقائي</button>
+   <button type="button" data-theme="dark" role="radio"><i class="tp dk"></i> داكن</button>
+   <button type="button" data-theme="light" role="radio"><i class="tp lt"></i> فاتح</button>
+   <button type="button" data-theme="auto" role="radio"><i class="tp au"></i> تلقائي</button>
     </div></div>
     <div class="acc-row">
       <a class="acc-btn wa" data-support href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9A11.8 11.8 0 0 0 12.05 0zm0 21.79a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 0 1 9.88 9.89c0 5.45-4.43 9.88-9.89 9.88z"/></svg>الدعم الفني</a>
@@ -1637,9 +1640,9 @@ Authorization: Bearer sk_suhayl_••••
     </div>
     <div class="pmo-trial" id="payTrial" hidden>
       <svg class="lu okic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
-      <h3>🎁 هدية لك: يوم كامل من الباقة الاحترافية</h3>
+   <h3> هدية لك: يوم كامل من الباقة الاحترافية</h3>
       <p class="sub2">جرّب أقوى شي في المنصة 24 ساعة مجاناً، بدون دفع وبدون بطاقة.</p>
-      <ul><li>💬 50 رسالة بأقوى النماذج</li><li>🎨 3 صور بجودة احترافية</li><li>🖼️ 4 صور عادية</li></ul>
+      <ul><li><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/></svg>50 رسالة بأقوى النماذج</li><li><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z'/><circle cx='13.5' cy='6.5' r='1'/><circle cx='17.5' cy='10.5' r='1'/><circle cx='6.5' cy='12.5' r='1'/><circle cx='8.5' cy='7.5' r='1'/></svg>3 صور بجودة احترافية</li><li><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/></svg>4 صور عادية</li></ul>
       <button type="button" class="btn" data-trial-start>ابدأ يومي المجاني</button>
       <p class="err" id="trialErr" role="alert"></p>
       <button type="button" class="later" data-pay-close>لاحقاً</button>
@@ -1681,7 +1684,7 @@ Authorization: Bearer sk_suhayl_••••
       <div class="q-more">
       <div class="bar"><i id="apBar" style="width:100%"></i></div>
       <p><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" /></svg><span id="apQN">خصم التسجيل المبكر محجوز لك</span></p>
-      <button type="button" class="ap-trial" id="apTrial" data-trial-start hidden>🎁 جرّب الاحترافية يوم مجاناً</button>
+      <button type="button" class="ap-trial" id="apTrial" data-trial-start hidden><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='8' width='18' height='4' rx='1'/><path d='M12 8v13'/><path d='M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/><path d='M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/></svg>جرّب الاحترافية يوم مجاناً</button>
       <button type="button" class="ap-up" id="apUp">ترقية الباقة أو شحن نقاط</button>
       </div>
     </div>
@@ -1758,7 +1761,7 @@ Authorization: Bearer sk_suhayl_••••
             </section>
             <div class="ch-foot"><span>صورة للوجه والجسم كامل · <b>5 نقاط</b></span><button type="button" class="ch-go" id="chGo"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/></svg><span>اصنع الشخصية</span></button></div>
             <div id="chRes"></div>
-            <div class="ch-libh"><p class="ap-lbl st-lbl">مكتبتي</p><button type="button" class="ch-upchar" data-chupload>⬆ ارفع شخصية جاهزة · مجاناً</button></div><div class="chr-list" id="chList"></div>
+            <div class="ch-libh"><p class="ap-lbl st-lbl">مكتبتي</p><button type="button" class="ch-upchar" data-chupload><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v12'/><path d='m17 8-5-5-5 5'/><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/></svg>ارفع شخصية جاهزة · مجاناً</button></div><div class="chr-list" id="chList"></div>
             <input type="file" id="chAddFile" accept="image/*" hidden>
           </div>
           <div id="chPaneMotion" hidden>
@@ -1823,7 +1826,7 @@ Authorization: Bearer sk_suhayl_••••
           <div class="modes" role="radiogroup" aria-label="وضع المساعد">
             <button type="button" class="mdb on" data-mode="chat" role="radio" aria-checked="true"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>محادثة</span></button>
             <button type="button" class="mdb" data-mode="code" role="radio" aria-checked="false"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /></svg><span>برمجة</span></button>
-            <button type="button" class="mdb" data-mode="deep" role="radio" aria-checked="false" title="تحليل عميق · 3 نقاط لكل رسالة"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4" /> <path d="M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 012.526 5.77" /> <path d="M18 18a4 4 0 002-7.465" /> <path d="M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517" /> <path d="M6 18a4 4 0 01-2-7.465" /> <path d="M6.004 5.125a4 4 0 00-2.526 5.77" /></svg><span>تحليل عميق</span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></button>
+            <button type="button" class="mdb" data-mode="deep" role="radio" aria-checked="false" title="تحليل عميق مع بحث في الإنترنت · 3 نقاط لكل رسالة"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4" /> <path d="M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 012.526 5.77" /> <path d="M18 18a4 4 0 002-7.465" /> <path d="M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517" /> <path d="M6 18a4 4 0 01-2-7.465" /> <path d="M6.004 5.125a4 4 0 00-2.526 5.77" /></svg><span>تحليل عميق</span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></button>
           </div>
           <span class="sp"></span>
           <div class="ver">
@@ -2281,11 +2284,11 @@ const planBtn = p => {
     const days = Math.ceil((new Date(MYPLAN.plan_until) - Date.now()) / 864e5);
     return days <= 5
       ? `<a class="btn" href="#join" data-plan="${p.k}">جدّد باقتك</a><p class="till">تنتهي بعد ${days} ${days === 1 ? "يوم" : "أيام"}</p>`
-      : `<span class="btn cur">✓ باقتك الحالية</span><p class="till">فعّالة لين ${fmtD(MYPLAN.plan_until)}</p>`;
+      : `<span class="btn cur"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 6 9 17l-5-5'/></svg>باقتك الحالية</span><p class="till">فعّالة لين ${fmtD(MYPLAN.plan_until)}</p>`;
   }
   if (p.k === "free" && MYPLAN && planActive(MYPLAN)) return `<a class="btn alt" href="#join" data-plan="free">افتح المنصة</a>`;
   const up = MYPLAN && planActive(MYPLAN) && p.m > (PLANS.find(x => x.k === MYPLAN.plan) || {}).m;
-  return `<a class="btn${p.hot ? "" : " alt"}" href="#join" data-plan="${p.k}">${up ? "ترقّى لها" : p.cta}</a>` + (p.k === "pro" && (!MYPLAN || canTrial(MYPLAN)) ? `<button type="button" class="trial-link" data-trial-start>🎁 أو جرّبها يوم كامل مجاناً</button>` : "");
+  return `<a class="btn${p.hot ? "" : " alt"}" href="#join" data-plan="${p.k}">${up ? "ترقّى لها" : p.cta}</a>` + (p.k === "pro" && (!MYPLAN || canTrial(MYPLAN)) ? `<button type="button" class="trial-link" data-trial-start><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='8' width='18' height='4' rx='1'/><path d='M12 8v13'/><path d='M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/><path d='M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/></svg>أو جرّبها يوم كامل مجاناً</button>` : "");
 };
 const drawPlans = () => {
   document.getElementById("plansGrid").innerHTML = PLANS.map(p => {
@@ -2482,7 +2485,7 @@ document.addEventListener("click", e => { const n = e.target.closest("a.navcta")
   };
   $s("sgnUp").addEventListener("submit", async e => {
     e.preventDefault(); const f = e.currentTarget, er = $s("upErr");
-    if (!agreed()) { er.textContent = "لازم توافق على الشروط والسياسات أول ☝️"; return; }
+  if (!agreed()) { er.textContent = "لازم توافق على الشروط والسياسات أول"; return; }
     const name = $s("upName").value.trim(), mail = $s("upMail").value.trim().toLowerCase(), pw = $s("upPass").value, cc = $s("sgnCc").value;
     let dg = toAscii($s("sgnPhone").value); if (dg.startsWith(cc)) dg = dg.slice(cc.length); dg = dg.replace(/^0+/, "");
     if (name.length < 2) return er.textContent = "اكتب اسمك", $s("upName").focus();
@@ -2494,7 +2497,7 @@ document.addEventListener("click", e => { const n = e.target.closest("a.navcta")
     const res = await AUTH.signUp(mail, pw, name).catch(() => ({ error: "net" }));
     if (res.ok) return after(phone);
     busy(f, false, "إنشاء حساب");
-    if (res.confirm) { try { localStorage.setItem("sh_pending", JSON.stringify({ name, phone })); } catch (er2) {} $s("sgnOk").hidden = false; $s("sgnOk").textContent = `أرسلنا رابط تأكيد على ${mail} 📩 افتحه وتنفتح لك المنصة.`; return; }
+  if (res.confirm) { try { localStorage.setItem("sh_pending", JSON.stringify({ name, phone })); } catch (er2) {} $s("sgnOk").hidden = false; $s("sgnOk").textContent = `أرسلنا رابط تأكيد على ${mail} افتحه وتنفتح لك المنصة.`; return; }
     er.textContent = ERR[res.error] || "ما قدرنا ننشئ الحساب، حاول مرة ثانية.";
   });
   $s("sgnIn").addEventListener("submit", async e => {
@@ -2512,7 +2515,7 @@ document.addEventListener("click", e => { const n = e.target.closest("a.navcta")
     if (pw.length < 8) return er.textContent = "كلمة المرور لازم 8 أحرف أو أكثر";
     busy(f, true, "جاري الحفظ…"); const ok = await AUTH.setPassword(pw).catch(() => false); busy(f, false, "حفظ كلمة المرور");
     if (!ok) return er.textContent = "ما انحفظت، حاول مرة ثانية.";
-    $s("sgnOk").hidden = false; $s("sgnOk").textContent = "تم تغيير كلمة المرور ✅"; setTimeout(close, 1200);
+  $s("sgnOk").hidden = false; $s("sgnOk").textContent = "تم تغيير كلمة المرور"; setTimeout(close, 1200);
   });
   $s("sgnCc").addEventListener("change", () => { $s("sgnPhone").placeholder = rules[$s("sgnCc").value].ph; });
   box.addEventListener("input", e => { const f = e.target.closest("form"); if (f) f.querySelector(".sgn-err").textContent = ""; });
@@ -2522,7 +2525,7 @@ document.addEventListener("click", e => { const n = e.target.closest("a.navcta")
     if (e.target.closest("[data-sgn-forgot]")) {
       const mail = $s("inMail").value.trim().toLowerCase(); if (!em(mail)) { $s("inErr").textContent = "اكتب إيميلك فوق أول، وبعدها اضغط «نسيت كلمة المرور»"; $s("inMail").focus(); return; }
       const ok = await AUTH.recover(mail).catch(() => false);
-      $s("sgnOk").hidden = false; $s("sgnOk").textContent = ok ? `أرسلنا رابط تغيير كلمة المرور على ${mail} 📩` : "ما قدرنا نرسل الرابط، حاول بعد شوي."; return;
+   $s("sgnOk").hidden = false; $s("sgnOk").textContent = ok ? `أرسلنا رابط تغيير كلمة المرور على ${mail}` : "ما قدرنا نرسل الرابط، حاول بعد شوي."; return;
     }
     const g = e.target.closest("[data-sgn-google]");
     if (g) { if (!$s("sgnUp").hidden && !agreed()) return; g.disabled = true; loginNow(); }
@@ -2562,7 +2565,7 @@ const PAY = (() => {
     file = f; d.classList.add("has");
     d.querySelector("img")?.remove();
     if (f.type.startsWith("image/")) { const im = new Image(); im.src = URL.createObjectURL(f); d.insertBefore(im, t); t.textContent = "تم اختيار الإيصال — اضغط لتغييره"; }
-    else t.textContent = "📄 " + f.name;
+  else t.textContent = " " + f.name;
   };
   // الصور الكبيرة نصغّرها قبل الرفع
   const shrink = f => new Promise(res => {
@@ -2595,7 +2598,7 @@ const PAY = (() => {
     if (e.target === box || e.target.closest("[data-pay-close]")) return close();
     const pb = e.target.closest("[data-pb]"); if (pb) { bl = pb.dataset.pb; draw(); return; }
     const cp = e.target.closest("[data-cp]");
-    if (cp) { e.preventDefault(); try { await navigator.clipboard.writeText(cp.dataset.cp); } catch (er) {} cp.textContent = "تم النسخ ✓"; cp.classList.add("ok"); setTimeout(() => { cp.textContent = "نسخ الرقم"; cp.classList.remove("ok"); }, 1600); }
+  if (cp) { e.preventDefault(); try { await navigator.clipboard.writeText(cp.dataset.cp); } catch (er) {} cp.textContent = "تم النسخ"; cp.classList.add("ok"); setTimeout(() => { cp.textContent = "نسخ الرقم"; cp.classList.remove("ok"); }, 1600); }
   });
   $p("payFile").addEventListener("change", e => setFile(e.target.files[0]));
   const drop = $p("payDrop");
@@ -2730,18 +2733,18 @@ const drawMyPlan = () => {
     el.hidden = false; el.innerHTML = `<div class="mp-t">⏳ أنت في <b>يوم التجربة المجاني للباقة الاحترافية</b><small>باقي ${hoursLeft(MYPLAN.trial_until)} ساعة · اشترك قبل ما تنتهي وكمّل بنفس القوة</small></div><button type="button" class="btn" data-plan-go="pro">اشترك الآن</button>`; return;
   }
   if (isBanned(MYPLAN)) {
-    el.hidden = false; el.classList.remove("gift"); el.innerHTML = `<div class="mp-t">⛔ <b>حسابك موقوف</b><small><a data-support href="#" target="_blank" rel="noopener" style="color:inherit">تواصل معنا على واتساب</a> لو تظن إن فيه خطأ</small></div>`; return;
+    el.hidden = false; el.classList.remove("gift"); el.innerHTML = `<div class="mp-t"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='10'/><path d='m4.9 4.9 14.2 14.2'/></svg><b>حسابك موقوف</b><small><a data-support href="#" target="_blank" rel="noopener" style="color:inherit">تواصل معنا على واتساب</a> لو تظن إن فيه خطأ</small></div>`; return;
   }
   if (!act && !MYPEND.length && trialOver(MYPLAN)) {
-    el.hidden = false; el.innerHTML = `<div class="mp-t">🔒 <b>انتهى يوم التجربة المجاني</b><small>اشترك عشان تكمل استخدام المنصة — محادثاتك وأعمالك محفوظة</small></div><button type="button" class="btn" data-plan-go="pro">اشترك الآن</button>`; return;
+    el.hidden = false; el.innerHTML = `<div class="mp-t"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='18' height='11' x='3' y='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg><b>انتهى يوم التجربة المجاني</b><small>اشترك عشان تكمل استخدام المنصة — محادثاتك وأعمالك محفوظة</small></div><button type="button" class="btn" data-plan-go="pro">اشترك الآن</button>`; return;
   }
   if (!act && !MYPEND.length && canTrial(MYPLAN)) {
-    el.hidden = false; el.classList.add("gift"); el.innerHTML = `<div class="mp-t">🎁 <b>جرّب الباقة الاحترافية يوم كامل مجاناً</b><small>50 رسالة بأقوى النماذج، و3 صور احترافية — بدون دفع</small></div><button type="button" class="btn" data-trial-start>ابدأ يومي المجاني</button>`; return;
+    el.hidden = false; el.classList.add("gift"); el.innerHTML = `<div class="mp-t"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='8' width='18' height='4' rx='1'/><path d='M12 8v13'/><path d='M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/><path d='M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/></svg><b>جرّب الباقة الاحترافية يوم كامل مجاناً</b><small>50 رسالة بأقوى النماذج، و3 صور احترافية — بدون دفع</small></div><button type="button" class="btn" data-trial-start>ابدأ يومي المجاني</button>`; return;
   }
   const pend = MYPEND.length ? `<div class="mp-pend">⏳ عندك ${MYPEND.length === 1 ? "طلب" : MYPEND.length + " طلبات"} قيد المراجعة (رقم #${MYPEND[0].id} — ${MYPEND[0].amount} ريال). نفعّله لك أول ما نتأكد من التحويل، وتتحدث الصفحة لحالها.</div>` : "";
   if (!act && !pend) { el.hidden = true; return; }
   el.hidden = false;
-  el.innerHTML = (act ? `<div class="mp-t">🎉 أنت مشترك في <b>باقة ${PNAME[MYPLAN.plan] || MYPLAN.plan}</b><small>فعّالة لين ${fmtD(MYPLAN.plan_until)} · رصيدك ${fmtN(MYPLAN.points || 0)} نقطة</small></div><button type="button" class="btn" data-open-app>افتح المنصة</button>` : "") + pend;
+  el.innerHTML = (act ? `<div class="mp-t"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z'/></svg>أنت مشترك في <b>باقة ${PNAME[MYPLAN.plan] || MYPLAN.plan}</b><small>فعّالة لين ${fmtD(MYPLAN.plan_until)} · رصيدك ${fmtN(MYPLAN.points || 0)} نقطة</small></div><button type="button" class="btn" data-open-app>افتح المنصة</button>` : "") + pend;
 };
 window.__gotProfile = async p => {
   if (!p) return;
@@ -2751,8 +2754,8 @@ window.__gotProfile = async p => {
   const key = planActive(p) ? p.plan + "|" + p.plan_until : "free";
   let seen = null, pts = null;
   try { seen = localStorage.getItem("sh_plan_seen"); pts = localStorage.getItem("sh_pts_seen"); localStorage.setItem("sh_plan_seen", key); localStorage.setItem("sh_pts_seen", String(p.points || 0)); } catch (e) {}
-  if (seen !== null && seen !== key && planActive(p)) PAY.celebrate(`تم تفعيل باقة ${PNAME[p.plan] || p.plan} 🎉`, `باقتك فعّالة لين ${fmtD(p.plan_until)}، ورصيدك صار ${fmtN(p.points || 0)} نقطة. استمتع!`);
-  else if (pts !== null && (p.points || 0) > +pts && seen === key) PAY.celebrate("تمت إضافة النقاط 🎉", `رصيدك صار ${fmtN(p.points || 0)} نقطة.`);
+ if (seen !== null && seen !== key && planActive(p)) PAY.celebrate(`تم تفعيل باقة ${PNAME[p.plan] || p.plan}`, `باقتك فعّالة لين ${fmtD(p.plan_until)}، ورصيدك صار ${fmtN(p.points || 0)} نقطة. استمتع!`);
+ else if (pts !== null && (p.points || 0) > +pts && seen === key) PAY.celebrate("تمت إضافة النقاط", `رصيدك صار ${fmtN(p.points || 0)} نقطة.`);
   drawPlans(); drawMyPlan();
   document.querySelectorAll("[data-trial-promo]").forEach(x => x.hidden = !canTrial(p));
   window.__setProfile && window.__setProfile(p);
@@ -2774,7 +2777,7 @@ window.__startTrial = async btn => {
   const M = { banned: "حسابك موقوف.", used: "استخدمت يوم التجربة من قبل.", paid: "عندك باقة مفعّلة.", no_phone: "اربط رقم واتساب بحسابك أول.", auth: "ادخل بحساب Google من جديد.", net: "تعذّر البدء، تأكد من الإنترنت وحاول مرة ثانية." };
   if (res !== "ok") { if (document.getElementById("pmo").hidden || document.getElementById("payTrial").hidden) PAY.offer(); document.getElementById("trialErr").textContent = M[res] || M.net; return; }
   try { const p = await AUTH.profile(); if (p) await window.__gotProfile(p); } catch (e) {}
-  PAY.celebrate("بدأ يومك المجاني 🎉", "عندك 24 ساعة من الباقة الاحترافية: 50 رسالة بأقوى النماذج، و3 صور احترافية، و4 صور عادية. استمتع!", () => window.__openApp && window.__openApp());
+ PAY.celebrate("بدأ يومك المجاني", "عندك 24 ساعة من الباقة الاحترافية: 50 رسالة بأقوى النماذج، و3 صور احترافية، و4 صور عادية. استمتع!", () => window.__openApp && window.__openApp());
 };
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-trial-start]"); if (t && !t.closest("#pmo")) { e.preventDefault(); window.__startTrial(t); }
@@ -2808,7 +2811,7 @@ const askPhone = () => {
   const me = AUTH.me(), first = (me.name || "").split(" ")[0];
   document.querySelectorAll(".form").forEach(box => {
     box.classList.add("authed"); box.classList.remove("done");
-    box.querySelectorAll("[data-hi]").forEach(p => p.innerHTML = (me.avatar ? `<img src="${escT(me.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : "") + `<span>أهلاً ${escT(first)} 👋 خطوة أخيرة: اكتب رقم واتساب عشان نتواصل معك ونفعّل باقتك.</span>`);
+  box.querySelectorAll("[data-hi]").forEach(p => p.innerHTML = (me.avatar ? `<img src="${escT(me.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : "") + `<span>أهلاً ${escT(first)} خطوة أخيرة: اكتب رقم واتساب عشان نتواصل معك ونفعّل باقتك.</span>`);
   });
 };
 if (saved && saved.phone && AUTH.signedIn()) markDone(saved.phone);
@@ -2826,7 +2829,7 @@ document.addEventListener("click", e => {
 (async () => {
   const err = sessionStorage.getItem("sh_login_err"); sessionStorage.removeItem("sh_login_err");
   if (err) setTimeout(() => {
-    const m = /bann/i.test(err) ? "⛔ حسابك موقوف. تواصل معنا على واتساب لو تظن إن فيه خطأ." : "ما تم الدخول بحساب Google، حاول مرة ثانية.";
+  const m = /bann/i.test(err) ? " حسابك موقوف. تواصل معنا على واتساب لو تظن إن فيه خطأ." : "ما تم الدخول بحساب Google، حاول مرة ثانية.";
     const box = document.querySelector("#join .err"); if (box) box.textContent = m;
     document.getElementById("join").scrollIntoView({ behavior: "smooth", block: "center" });
   }, 400);
@@ -2979,7 +2982,7 @@ if (CONFIG.trialEnabled) {
   , help: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg>', skip: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v16" /> <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /></svg>', send: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></svg>'
   , speak: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg>', stop: '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /></svg>'
   };
-  let phone = null, history = [], busy = false, remaining = 5, LIMIT = 5, tt = 0, paidPlan = null, locked = false, tier = "fast";
+  let phone = null, history = [], busy = false, remaining = 5, LIMIT = 5, tt = 0, paidPlan = null, locked = false, tier = "fast", webOn = false;
   try { tier = localStorage.getItem("ai_tier") || "fast"; } catch (e) {}
   let mode = "chat";
   let cMode = null, cRef = null, cFiles = [], cVid = null, cLoading = 0, cVis = [], pendingImg = null, cStart = null;
@@ -3028,7 +3031,7 @@ if (CONFIG.trialEnabled) {
     const opt = { units: Math.max(1, Math.min(8, +o.units || 1)), beds: Math.max(1, Math.min(5, +o.beds || 3)), area: Math.max(70, Math.min(400, +o.area || 150)), majlis: o.majlis !== false, sty: String(o.sty || "مودرن").slice(0, 20) };
     const name = String(o.name || "مشروع من المحادثة").slice(0, 40), data = esc(JSON.stringify({ name, opt }));
     const svg = window.__FLR ? window.__FLR.svg(opt) : "";
-    return `<div class="m3d" data-m3d="${data}"><div class="m3d-pv" data-m3d-open title="افتحه 3D">${svg}</div><div class="m3d-b"><span class="m3d-t"><b>${esc(name)}</b><small>${opt.units > 1 ? opt.units + " شقق" : "شقة"} · ${opt.beds} نوم · ${opt.area} م² · ${esc(opt.sty)}${opt.majlis ? " · مجلس" : ""}</small></span><button type="button" class="pc-go" data-m3d-open>🧊 افتحه 3D</button></div></div>`;
+    return `<div class="m3d" data-m3d="${data}"><div class="m3d-pv" data-m3d-open title="افتحه 3D">${svg}</div><div class="m3d-b"><span class="m3d-t"><b>${esc(name)}</b><small>${opt.units > 1 ? opt.units + " شقق" : "شقة"} · ${opt.beds} نوم · ${opt.area} م² · ${esc(opt.sty)}${opt.majlis ? " · مجلس" : ""}</small></span><button type="button" class="pc-go" data-m3d-open><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'/><path d='m3.3 7 8.7 5 8.7-5'/><path d='M12 22V12'/></svg>افتحه 3D</button></div></div>`;
   };
   // قوالب جاهزة (مثل منصة المدرسة): الذكاء يرسل البيانات بس، ونركّبها هنا على تصميم ثابت
   const TPLS = { school: "tplSchool" };
@@ -3277,6 +3280,12 @@ if (CONFIG.trialEnabled) {
     thread.appendChild(d); return d;
   };
   const actions = (d, text, i) => {
+    const sr = history[i] && history[i].src;
+    if (Array.isArray(sr) && sr.length && !d.querySelector(".srcs")) {
+      const w = document.createElement("div"); w.className = "srcs";
+      w.innerHTML = sr.map(x => { let h = ""; try { h = new URL(x.url).hostname.replace(/^www\./, ""); } catch (e) { return ""; } return `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" title="${esc(x.title || h)}"><img src="https://www.google.com/s2/favicons?sz=32&domain=${encodeURIComponent(h)}" alt="" loading="lazy">${esc(x.title || h)}</a>`; }).join("");
+      d.querySelector(".body").appendChild(w);
+    }
     const a = document.createElement("div"); a.className = "acts"; d.dataset.i = i;
     const fb = history[i] && history[i].fb;
     a.innerHTML = `<button type="button" data-act="copy">${IC.copy}نسخ</button><button type="button" class="fbb${fb === 1 ? " on" : ""}" data-fb="1" title="رد ممتاز" aria-label="رد ممتاز" aria-pressed="${fb === 1}">${IC.up}</button><button type="button" class="fbb${fb === -1 ? " on" : ""}" data-fb="-1" title="رد غير جيد" aria-label="رد غير جيد" aria-pressed="${fb === -1}">${IC.down}</button>${TTS ? `<button type="button" data-act="speak">${IC.speak}استماع</button>` : ""}<button type="button" data-act="redo">${IC.redo}إعادة التوليد</button>`;
@@ -3301,9 +3310,9 @@ if (CONFIG.trialEnabled) {
   const setLeft = n => {
     remaining = Math.max(0, n);
     const unl = LIMIT >= 1000;
-    $("apLeft").textContent = unl ? "∞" : locked ? "🔒" : `${remaining} / ${LIMIT}`;
+    $("apLeft").textContent = unl ? "∞" : locked ? "—" : `${remaining} / ${LIMIT}`;
     $("apBar").style.width = unl ? "100%" : `${(remaining / LIMIT) * 100}%`;
-    $("apPill").textContent = unl ? "حساب المالك" : locked ? (isBanned(MYPLAN) ? "⛔ الحساب موقوف" : "🔒 اشترك عشان تكمل") : remaining > 0 ? `باقي ${remaining} ${plural(remaining)}${paidPlan ? (paidPlan.trial ? " في التجربة" : " اليوم") : ""}` : paidPlan ? (paidPlan.trial ? "خلصت رسائل التجربة" : "خلصت رسائل اليوم") : "انتهت التجربة";
+  $("apPill").textContent = unl ? "حساب المالك" : locked ? (isBanned(MYPLAN) ? " الحساب موقوف" : " اشترك عشان تكمل") : remaining > 0 ? `باقي ${remaining} ${plural(remaining)}${paidPlan ? (paidPlan.trial ? " في التجربة" : " اليوم") : ""}` : paidPlan ? (paidPlan.trial ? "خلصت رسائل التجربة" : "خلصت رسائل اليوم") : "انتهت التجربة";
     if (remaining <= 0) showEnd();
     else { const en = comp.querySelector(".ap-end"); if (en) { en.remove(); form.hidden = false; comp.querySelector(".ap-hint").hidden = false; } }
     updateSend();
@@ -3313,13 +3322,13 @@ if (CONFIG.trialEnabled) {
     if (locked && isBanned(MYPLAN)) {
       form.hidden = true; comp.querySelector(".ap-hint").hidden = true;
       const e = document.createElement("div"); e.className = "ap-end";
-      e.innerHTML = `<h3>⛔ حسابك موقوف</h3><p>ما تقدر تستخدم المنصة حالياً. لو تظن إن فيه خطأ، <a data-support href="#" target="_blank" rel="noopener">تواصل معنا على واتساب</a>.</p>`;
+      e.innerHTML = `<h3><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='10'/><path d='m4.9 4.9 14.2 14.2'/></svg>حسابك موقوف</h3><p>ما تقدر تستخدم المنصة حالياً. لو تظن إن فيه خطأ، <a data-support href="#" target="_blank" rel="noopener">تواصل معنا على واتساب</a>.</p>`;
       comp.appendChild(e); return;
     }
     if (locked) {
       form.hidden = true; comp.querySelector(".ap-hint").hidden = true;
       const e = document.createElement("div"); e.className = "ap-end";
-      e.innerHTML = `<h3>🔒 انتهى يوم التجربة</h3><p>عجبتك المنصة؟ اشترك الحين وكمّل شغلك بالاحترافية — كل محادثاتك وأعمالك محفوظة.</p><button type="button" class="btn" data-up-plans>اشترك الآن</button>`;
+      e.innerHTML = `<h3><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='18' height='11' x='3' y='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>انتهى يوم التجربة</h3><p>عجبتك المنصة؟ اشترك الحين وكمّل شغلك بالاحترافية — كل محادثاتك وأعمالك محفوظة.</p><button type="button" class="btn" data-up-plans>اشترك الآن</button>`;
       e.querySelector("[data-up-plans]").onclick = () => PAY.go("pro", "m") || $("apUp").click();
       comp.appendChild(e); return;
     }
@@ -3327,8 +3336,8 @@ if (CONFIG.trialEnabled) {
       form.hidden = true; comp.querySelector(".ap-hint").hidden = true;
       const e = document.createElement("div"); e.className = "ap-end";
       e.innerHTML = paidPlan.trial
-        ? `<h3>خلصت رسائل يوم التجربة 🎁</h3><p>عجبتك الاحترافية؟ اشترك الحين وكمّل بنفس القوة.</p><button type="button" class="btn" data-up-plans>اشترك في الاحترافية</button>`
-        : `<h3>خلصت رسائلك لليوم 🌙</h3><p>رسائل باقة ${PNAME[paidPlan.plan] || ""} تتجدد بكرة. تبي أكثر؟ ترقّى لباقة أعلى.</p><button type="button" class="btn" data-up-plans>شوف الباقات</button>`;
+    ? `<h3>خلصت رسائل يوم التجربة</h3><p>عجبتك الاحترافية؟ اشترك الحين وكمّل بنفس القوة.</p><button type="button" class="btn" data-up-plans>اشترك في الاحترافية</button>`
+    : `<h3>خلصت رسائلك لليوم</h3><p>رسائل باقة ${PNAME[paidPlan.plan] || ""} تتجدد بكرة. تبي أكثر؟ ترقّى لباقة أعلى.</p><button type="button" class="btn" data-up-plans>شوف الباقات</button>`;
       e.querySelector("[data-up-plans]").onclick = () => paidPlan.trial ? (PAY.go("pro", "m") || $("apUp").click()) : $("apUp").click();
       comp.appendChild(e); return;
     }
@@ -3351,29 +3360,29 @@ if (CONFIG.trialEnabled) {
 
   /* ---------- الإرسال ---------- */
   const errs = {
-    media_limit: "خلصت صورك العادية لليوم (4 صور). اشحن نقاط للصور الاحترافية، أو جرّب بكرة 🌙",
-    video_soon: "المقاطع للمشتركين 🎬 اشترك من 25 ريال واحصل على 60 نقطة (4 مقاطع).",
-    video_subs: "المقاطع للمشتركين 🎬 اشترك من 25 ريال واحصل على 60 نقطة (4 مقاطع).",
-    video_off: "توليد الفيديو غير مفعّل حالياً.",
-    media_failed: "ما قدرنا نولّد المطلوب الحين. جرّب وصف ثاني أو بعد شوي.",
-    no_credit: "هذي الميزة تحتاج رصيد في حساب المنصة — نفعّلها قريباً.",
-    off: "الخدمة غير مفعّلة حالياً.",
-    not_registered: "رقمك غير مسجّل. سجّل من الصفحة وارجع جرّب.",
-    auth: "انتهت جلسة الدخول، جدّدناها لك. اضغط إعادة المحاولة.",
-    no_phone: "اربط رقم واتساب بحسابك أول من صفحة التسجيل.",
-    used_up: "خلصت رسائلك التجريبية. خصمك محجوز، ونبلغك أول ما تنطلق المنصة!",
-    blocked: "عذراً، ما نقدر نساعد في هذا الطلب لأنه يخالف سياسة الاستخدام. ما انحسبت عليك الرسالة — جرّب طلب ثاني",
-    ip_limit: "وصلت للحد اليومي من هذا الجهاز. جرّب بكرة.",
-    day_limit: "التجربة وصلت حدها اليومي من كثر الإقبال — جرّب بكرة.",
-    day_used_up: "خلصت رسائلك لليوم، وتتجدد بكرة 🌙",
-    trial_used_up: "خلصت رسائل يوم التجربة 🎁 اشترك وكمّل بالاحترافية.",
-    trial_ended: "انتهى يوم التجربة. اشترك وكمّل بالاحترافية 🌟",
-    trial_over: "🔒 انتهى يوم التجربة. اشترك عشان تكمل استخدام المنصة.",
-    banned: "حسابك موقوف. تواصل معنا على واتساب لو تظن إن فيه خطأ.",
-    trial_video_used: "استخدمت مقطع التجربة 🎬 اشترك عشان تسوي مقاطع أكثر.",
-    trial_media_used: "خلصت صورك العادية (4 صور) 🎨 اشترك أو اشحن نقاط عشان تكمل.",
-    ai_failed: "صار خطأ مؤقت في الرد، ورجّعنا لك رسالتك.",
-    no_points: "المقطع يحتاج 15 نقطة ونقاطك ما تكفي. اشحن نقاط عشان تسوي مقاطع 🎬",
+  media_limit: "خلصت صورك العادية لليوم (4 صور). اشحن نقاط للصور الاحترافية، أو جرّب بكرة",
+  video_soon: "المقاطع للمشتركين اشترك من 25 ريال واحصل على 60 نقطة (4 مقاطع).",
+  video_subs: "المقاطع للمشتركين اشترك من 25 ريال واحصل على 60 نقطة (4 مقاطع).",
+  video_off: "توليد الفيديو غير مفعّل حالياً.",
+  media_failed: "ما قدرنا نولّد المطلوب الحين. جرّب وصف ثاني أو بعد شوي.",
+  no_credit: "هذي الميزة تحتاج رصيد في حساب المنصة — نفعّلها قريباً.",
+  off: "الخدمة غير مفعّلة حالياً.",
+  not_registered: "رقمك غير مسجّل. سجّل من الصفحة وارجع جرّب.",
+  auth: "انتهت جلسة الدخول، جدّدناها لك. اضغط إعادة المحاولة.",
+  no_phone: "اربط رقم واتساب بحسابك أول من صفحة التسجيل.",
+  used_up: "خلصت رسائلك التجريبية. خصمك محجوز، ونبلغك أول ما تنطلق المنصة!",
+  blocked: "عذراً، ما نقدر نساعد في هذا الطلب لأنه يخالف سياسة الاستخدام. ما انحسبت عليك الرسالة — جرّب طلب ثاني",
+  ip_limit: "وصلت للحد اليومي من هذا الجهاز. جرّب بكرة.",
+  day_limit: "التجربة وصلت حدها اليومي من كثر الإقبال — جرّب بكرة.",
+  day_used_up: "خلصت رسائلك لليوم، وتتجدد بكرة",
+  trial_used_up: "خلصت رسائل يوم التجربة اشترك وكمّل بالاحترافية.",
+  trial_ended: "انتهى يوم التجربة. اشترك وكمّل بالاحترافية",
+  trial_over: " انتهى يوم التجربة. اشترك عشان تكمل استخدام المنصة.",
+  banned: "حسابك موقوف. تواصل معنا على واتساب لو تظن إن فيه خطأ.",
+  trial_video_used: "استخدمت مقطع التجربة اشترك عشان تسوي مقاطع أكثر.",
+  trial_media_used: "خلصت صورك العادية (4 صور) اشترك أو اشحن نقاط عشان تكمل.",
+  ai_failed: "صار خطأ مؤقت في الرد، ورجّعنا لك رسالتك.",
+  no_points: "المقطع يحتاج 15 نقطة ونقاطك ما تكفي. اشحن نقاط عشان تسوي مقاطع",
   };
   // التوكن انتهى: نجدده، ولو ما تجدد نرجعه لصفحة الدخول
   const authErr = j => { if (j && j.error === "auth") AUTH.refresh().then(x => { if (!x) window.__logout(); }); };
@@ -3416,13 +3425,14 @@ if (CONFIG.trialEnabled) {
       if (j.reply) {
         if (j.limit) LIMIT = j.limit; pendingImg = null;
         if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); }
-        history.push({ role: "assistant", content: j.reply }); save();
+        history.push({ role: "assistant", content: j.reply, ...(Array.isArray(j.src) && j.src.length ? { src: j.src.slice(0, 8) } : {}) }); save();
+        if (j.web_skip) toast("البحث يحتاج نقطة — جاوبتك بدون بحث", "info");
         if (!streamed) await typeOut(d, j.reply); d.classList.remove("busy"); actions(d, j.reply, history.length - 1); setLeft(j.remaining);
         if (viaVoice) { viaVoice = false; if (!vmReply(j.reply)) speak(j.reply, d.querySelector('[data-act="speak"]')); }
-        if (j.cut && remaining > 0) { const c = document.createElement("button"); c.type = "button"; c.className = "cont"; c.dataset.cont = ""; c.textContent = "الرد انقطع — كمّل ↩"; d.querySelector(".body").appendChild(c); }
+    if (j.cut && remaining > 0) { const c = document.createElement("button"); c.type = "button"; c.className = "cont"; c.dataset.cont = ""; c.textContent = "الرد انقطع — كمّل"; d.querySelector(".body").appendChild(c); }
       } else {
         d.classList.remove("busy");
-        d.querySelector(".md").innerHTML = `<div class="cerr">${esc(j.error === "no_points" ? `نقاطك ما تكفي لهذا النموذج (يحتاج ${j.need || ""} نقطة). اشحن نقاط أو ارجع للنموذج السريع ⚡` : j.error === "tier_plan" ? "هذا النموذج غير متاح في باقتك. ارجع للنموذج السريع أو رقّ باقتك ✨" : errs[j.error] || "تعذّر الاتصال، حاول مرة ثانية.")}${j.error === "ai_failed" || j.error === "auth" || !j.error ? '<button type="button" data-retry>إعادة المحاولة</button>' : ""}</div>`;
+    d.querySelector(".md").innerHTML = `<div class="cerr">${esc(j.error === "no_points" ? `نقاطك ما تكفي لهذا النموذج (يحتاج ${j.need || ""} نقطة). اشحن نقاط أو ارجع للنموذج السريع` : j.error === "tier_plan" ? "هذا النموذج غير متاح في باقتك. ارجع للنموذج السريع أو رقّ باقتك" : errs[j.error] || "تعذّر الاتصال، حاول مرة ثانية.")}${j.error === "ai_failed" || j.error === "auth" || !j.error ? '<button type="button" data-retry>إعادة المحاولة</button>' : ""}</div>`;
         authErr(j);
         if (j.error === "blocked" && history[history.length - 1]?.role === "user") { history.pop(); save(); }
         if (j.error === "used_up" || j.error === "day_used_up" || j.error === "trial_used_up") setLeft(0);
@@ -3522,8 +3532,10 @@ if (CONFIG.trialEnabled) {
     if (mode === "code" && !cMode && !cRef) input.placeholder = tier === "fast" ? PH.code : `اوصف الكود… فريق من مبرمجين يكتبون ومحلل يختار الأفضل (${TIER_PTS[tier] + 1} نقاط)`;
   };
   const PH = { image: "اوصف الصورة اللي تبيها… مثال: صورة واقعية لعطر عود على رخام أسود وإضاءة ذهبية", video: "اوصف المقطع… مثال: لقطة سينمائية بطيئة لفنجان قهوة عربية يتصاعد منه البخار", chat: "اكتب رسالتك لـ SuhaylAI…", deep: "اكتب سؤالك أو مشكلتك، وسهيل يحللها بعمق خطوة خطوة… (3 نقاط)", code: "اوصف الكود اللي تبيه، أو الصق كودك واسأل عنه…" };
+  const webB = document.getElementById("webBtn");
+  if (webB) webB.addEventListener("click", () => { webOn = !webOn; webB.classList.toggle("on", webOn); webB.setAttribute("aria-pressed", webOn); });
   document.querySelectorAll(".mdb[data-mode]").forEach(b => b.addEventListener("click", () => {
-    if (b.dataset.mode === "deep" && !tierOk("deep")) return toast("التحليل العميق متاح في الباقة الاحترافية والأعمال ✨", "lock");
+  if (b.dataset.mode === "deep" && !tierOk("deep")) return toast("التحليل العميق متاح في الباقة الاحترافية والأعمال", "lock");
     mode = b.dataset.mode;
     document.querySelectorAll(".mdb[data-mode]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); });
     if (cMode || cRef) drawChips(); else input.placeholder = PH[mode]; tierPaint(); input.focus();
@@ -3538,7 +3550,7 @@ if (CONFIG.trialEnabled) {
   document.addEventListener("click", e => { if (!e.target.closest(".ver")) { vm.classList.remove("open"); vb.setAttribute("aria-expanded", "false"); } });
   vm.addEventListener("click", e => {
     const b = e.target.closest(".vi[data-tier]"); if (!b) return; const t = b.dataset.tier;
-    if (!tierOk(t)) toast(`${TIER_NAME[t]} متاح في ${t === "adv" ? "الباقة الأساسية" : "الباقة الاحترافية"} وأعلى ✨`, "lock");
+  if (!tierOk(t)) toast(`${TIER_NAME[t]} متاح في ${t === "adv" ? "الباقة الأساسية" : "الباقة الاحترافية"} وأعلى`, "lock");
     else { tier = t; try { localStorage.setItem("ai_tier", t); } catch (er) {} if (t !== "fast") toast(`${TIER_NAME[t]}: ${TIER_PTS[t] === 1 ? "نقطة" : "نقطتين"} لكل رسالة`, "info"); }
     tierPaint(); vm.classList.remove("open"); vb.setAttribute("aria-expanded", "false");
   });
@@ -3689,7 +3701,7 @@ if (CONFIG.trialEnabled) {
       const base = ref && ref.base ? (ref.base + "، " + prompt).slice(-900) : prompt;
       const media = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt, base, approx: !!(ref && ref.data) && j.ref_used === false } : { type: "video", job: j.job, status: "pending", ratio, prompt, base };
       if (media.type === "image") await idb.put(media.id, j.data);
-      const h = { role: "assistant", content: (kind === "image" ? "🖼️ صورة: " : "🎬 فيديو: ") + prompt, media };
+   const h = { role: "assistant", content: (kind === "image" ? " صورة: " : " فيديو: ") + prompt, media };
       history.push(h); save();
       GAL.unshift(Object.assign({}, media)); galSave();
       d.querySelector(".md").innerHTML = mediaHTML(media); bindMedia(d, h);
@@ -3697,7 +3709,7 @@ if (CONFIG.trialEnabled) {
       if (typeof j.points === "number") {
         if (MYPLAN) MYPLAN.points = j.points;
         window.__refreshProfile && window.__refreshProfile();
-        if (kind === "image" && j.quality === "normal" && body.quality !== "normal") toast("خلصت نقاطك، فطلعت الصورة بجودة عادية. اشحن نقاط وترجع الجودة الاحترافية ✨", "info");
+    if (kind === "image" && j.quality === "normal" && body.quality !== "normal") toast("خلصت نقاطك، فطلعت الصورة بجودة عادية. اشحن نقاط وترجع الجودة الاحترافية", "info");
         else if (j.cost) toast(`انخصم ${j.cost} نقطة · باقي ${fmtN(j.points)} نقطة`, "info");
       }
     } else {
@@ -3721,7 +3733,7 @@ if (CONFIG.trialEnabled) {
   const dqHTML = () => `<div class="dq-row"><small>جودة التصميم</small>${qHTML("decor", "data-dq")}</div>`;
   const dqPaint = () => { document.querySelectorAll("[data-dq]").forEach(b => { const on = b.dataset.dq === cQual.decor; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); }); document.querySelectorAll("[data-dqpts]").forEach(e => e.textContent = ptW(dqPts())); };
   document.addEventListener("click", e => { const b = e.target.closest("[data-dq]"); if (!b) return; cQual.decor = b.dataset.dq; qSave(); dqPaint(); });
-  window.__qErr = j => j && j.error === "no_points" ? `هذي الجودة تحتاج ${j.need} نقطة، ورصيدك ${j.points ?? 0}. اختر جودة أقل أو اشحن نقاط ✨` : null;
+ window.__qErr = j => j && j.error === "no_points" ? `هذي الجودة تحتاج ${j.need} نقطة، ورصيدك ${j.points ?? 0}. اختر جودة أقل أو اشحن نقاط` : null;
   const chips = $("apChips");
   const RL = { "1:1": "بوست", "9:16": "ستوري", "16:9": "يوتيوب" };
   const drawChips = () => {
@@ -3820,7 +3832,7 @@ if (CONFIG.trialEnabled) {
       cLoading++; drawChips();
       const data = await shrink(c.toDataURL("image/png"), 1600);
       cLoading--; await addImage(data);
-      toast("تمت لقطة الشاشة 📸 اكتب سؤالك عنها", "info");
+   toast("تمت لقطة الشاشة اكتب سؤالك عنها", "info");
     } catch (er) {
       if (st) st.getTracks().forEach(t => t.stop());
       if (er && er.name !== "NotAllowedError" && er.name !== "AbortError") toast("ما قدرنا نصوّر الشاشة في هذا المتصفح", "info");
@@ -3875,7 +3887,7 @@ if (CONFIG.trialEnabled) {
   const rgPt = e => { const r = rgWrap.getBoundingClientRect(); return { x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) }; };
   rgWrap.addEventListener("pointerdown", e => { if (e.target.closest("#rgClr")) return; e.preventDefault(); rgWrap.setPointerCapture(e.pointerId); const p = rgPt(e); rgDrag = p; rgBox = { x: p.x, y: p.y, w: 0, h: 0 }; rgShowSel(); });
   rgWrap.addEventListener("pointermove", e => { if (!rgDrag) return; const p = rgPt(e); rgBox = { x: Math.min(p.x, rgDrag.x), y: Math.min(p.y, rgDrag.y), w: Math.abs(p.x - rgDrag.x), h: Math.abs(p.y - rgDrag.y) }; rgShowSel(); });
-  const rgUp = () => { if (!rgDrag) return; rgDrag = null; if (!rgBox || rgBox.w < .03 || rgBox.h < .03) rgBox = null; rgShowSel(); $("rgHint").textContent = rgBox ? "تمام ✓ الحين اكتب وش تبي يتغيّر داخل المربع" : "اسحب مربع حول الشي اللي تبي تغيّره — أو اكتب التعديل على طول لتعديل الكل"; if (rgBox) $("rgText").focus(); };
+ const rgUp = () => { if (!rgDrag) return; rgDrag = null; if (!rgBox || rgBox.w < .03 || rgBox.h < .03) rgBox = null; rgShowSel(); $("rgHint").textContent = rgBox ? "تمام الحين اكتب وش تبي يتغيّر داخل المربع" : "اسحب مربع حول الشي اللي تبي تغيّره — أو اكتب التعديل على طول لتعديل الكل"; if (rgBox) $("rgText").focus(); };
   rgWrap.addEventListener("pointerup", rgUp); rgWrap.addEventListener("pointercancel", rgUp);
   $("rgClr").addEventListener("click", e => { e.stopPropagation(); rgBox = null; rgShowSel(); });
   const rgClose = () => { rg.hidden = true; rgVid.pause(); rgFig = null; };
@@ -4087,11 +4099,11 @@ if (CONFIG.trialEnabled) {
     let L = []; try { L = JSON.parse(localStorage.getItem("ai_chars") || "[]"); } catch (e) {}
     const saveL = () => { try { localStorage.setItem("ai_chars", JSON.stringify(L.slice(0, 40))); } catch (e) {} };
     const st = { tab: "char", sty: STY[0][0], type: TYPES[0][0], img: "", sel: null, last: null, vid: "", dur: 0, ratio: "9:16", opt: {}, items: [], len: 5, q: "480p", pick: false };
-    const ROLES2 = ["ref", "product", "place", "object"], RL2 = { ref: "🖼️ صورة", product: "📦 منتج", place: "🏞️ مكان", object: "🚗 شي ثاني" };
+    const ROLES2 = ["ref", "product", "place", "object"], RL2 = { ref: "صورة", product: "منتج", place: "مكان", object: "شي ثاني" }, RLI = { ref: "<svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/></svg>", product: "<svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z'/><path d='M12 22V12'/><path d='m3.3 7 8.7 5 8.7-5'/><path d='m7.5 4.27 9 5.15'/></svg>", place: "<svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m8 3 4 8 5-5 5 15H2L8 3z'/></svg>", object: "<svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2'/><circle cx='7' cy='17' r='2'/><path d='M9 17h6'/><circle cx='17' cy='17' r='2'/></svg>" };
     const itemsResolved = rows => st.items.map(it => it.role === "char" ? (rows.find(r => r.c.id === it.id) ? { ...it, img: rows.find(r => r.c.id === it.id).d, name: rows.find(r => r.c.id === it.id).c.name } : null) : it).filter(Boolean);
     const optSel = () => OPT.map(([g, xs]) => { const v = st.opt[g]; return v ? xs.find(q => q[0] === v) : null; }).filter(Boolean);
     const pts = j => { if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); if (j.cost) toast(`انخصم ${j.cost} نقطة · باقي ${fmtN(j.points)} نقطة`, "info"); } };
-    const ROLE = { product: ["📦", "منتج"], place: ["🏞️", "المكان"], object: ["🚗", "شي ثاني"] };
+  const ROLE = { product: ["", "منتج"], place: ["", "المكان"], object: ["", "شي ثاني"] };
     const secs = () => st.vid ? Math.max(3, Math.min(10, Math.round(st.dur || 5))) : st.len;
     const draw = async () => {
       document.querySelectorAll("[data-cht]").forEach(b => b.classList.toggle("on", b.dataset.cht === st.tab));
@@ -4107,15 +4119,15 @@ if (CONFIG.trialEnabled) {
       const rows = (await Promise.all(L.map(async c => ({ c, d: await idb.get(c.id) })))).filter(r => r.d);
       const last = st.last && rows.find(r => r.c.id === st.last);
       $("chRes").innerHTML = last ? `<div class="ch-res"><img src="${last.d}" alt=""><div class="nm"><input data-chname="${last.c.id}" value="${esc(last.c.name || "")}" maxlength="20" aria-label="اسم الشخصية"></div>${last.c.tags && last.c.tags.length ? `<div class="tg">${last.c.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}<div class="bt"><button type="button" class="p" data-chuse="${last.c.id}">${I_USE}استخدم الشخصية</button><button type="button" data-chre>${I_WAND}إعادة الإنشاء</button></div></div>` : "";
-      $("chList").innerHTML = rows.map(({ c, d }) => `<div class="ch${st.sel === c.id ? " on" : ""}" data-chp="${c.id}"><img src="${d}" alt=""><span>${esc(c.name || c.sty)}</span><a href="${d}" download="suhaylai-${esc(c.name || "character")}.png" aria-label="تحميل" title="تحميل">⬇</a><button type="button" data-chd="${c.id}" aria-label="حذف">×</button></div>`).join("") || `<p class="chr-empty">ما عندك شخصيات للحين — اختر الملامح فوق واضغط «اصنع الشخصية».</p>`;
+      $("chList").innerHTML = rows.map(({ c, d }) => `<div class="ch${st.sel === c.id ? " on" : ""}" data-chp="${c.id}"><img src="${d}" alt=""><span>${esc(c.name || c.sty)}</span><a href="${d}" download="suhaylai-${esc(c.name || "character")}.png" aria-label="تحميل" title="تحميل"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 15V3'/><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><path d='m7 10 5 5 5-5'/></svg></a><button type="button" data-chd="${c.id}" aria-label="حذف">×</button></div>`).join("") || `<p class="chr-empty">ما عندك شخصيات للحين — اختر الملامح فوق واضغط «اصنع الشخصية».</p>`;
       // حركة
       st.items = st.items.filter(it => it.role !== "char" || rows.some(r => r.c.id === it.id));
       const IT = itemsResolved(rows); st.resolved = IT;
       $("cvCount").textContent = `${IT.length}/8`;
-      $("cvRefs").innerHTML = (IT.length ? `<div class="cv-grid">${IT.map((it, i) => `<div class="cv-it"><img src="${it.img}" alt="">${it.role === "char" ? `<span class="rl">🧍 ${esc(it.name || "شخصية")}</span>` : `<button type="button" class="rl" data-cvrole="${i}" title="اضغط عشان تغيّر النوع">${RL2[it.role] || RL2.ref}</button>`}<span class="cv-tag">@image${i + 1}</span><button type="button" class="x" data-cvdel="${i}" aria-label="شيل">×</button></div>`).join("")}</div>` : `<p class="chr-empty">أضف شخصية من مكتبتك أو ارفع صور (منتج، مكان، شعار…) — لين 8 صور.</p>`)
+      $("cvRefs").innerHTML = (IT.length ? `<div class="cv-grid">${IT.map((it, i) => `<div class="cv-it"><img src="${it.img}" alt="">${it.role === "char" ? `<span class="rl"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='8' r='5'/><path d='M20 21a8 8 0 0 0-16 0'/></svg>${esc(it.name || "شخصية")}</span>` : `<button type="button" class="rl" data-cvrole="${i}" title="اضغط عشان تغيّر النوع">${RLI[it.role] || RLI.ref}${RL2[it.role] || RL2.ref}</button>`}<span class="cv-tag">@image${i + 1}</span><button type="button" class="x" data-cvdel="${i}" aria-label="شيل">×</button></div>`).join("")}</div>` : `<p class="chr-empty">أضف شخصية من مكتبتك أو ارفع صور (منتج، مكان، شعار…) — لين 8 صور.</p>`)
         + (st.pick ? `<div class="cv-pick">${rows.map(({ c, d }) => `<div class="ch" data-cvsel="${c.id}" title="${esc(c.name || "")}"><img src="${d}" alt=""></div>`).join("") || `<p class="chr-empty">صمّم شخصية من تبويب «شخصية» أو ارفع وحدة جاهزة</p>`}</div>` : "")
-        + `<div class="cv-add">${IT.length < 8 ? `<button type="button" data-cvpick>${I_PLUS}🧍 الشخصيات</button><button type="button" data-cvup>${I_PLUS}⬆ رفع صور</button><button type="button" data-chupload>⬆ شخصية جاهزة للمكتبة</button>` : ""}</div>`;
-      $("cvMn").innerHTML = IT.map((it, i) => `<button type="button" data-cvmn="${i + 1}"><img src="${it.img}" alt="">@image${i + 1}<small>${it.role === "char" ? esc(it.name || "شخصية") : (RL2[it.role] || "").replace(/^\S+\s/, "")}</small></button>`).join("");
+        + `<div class="cv-add">${IT.length < 8 ? `<button type="button" data-cvpick><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='8' r='5'/><path d='M20 21a8 8 0 0 0-16 0'/></svg>الشخصيات</button><button type="button" data-cvup><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v12'/><path d='m17 8-5-5-5 5'/><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/></svg>رفع صور</button><button type="button" data-chupload><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v12'/><path d='m17 8-5-5-5 5'/><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/></svg>شخصية جاهزة للمكتبة</button>` : ""}</div>`;
+      $("cvMn").innerHTML = IT.map((it, i) => `<button type="button" data-cvmn="${i + 1}"><img src="${it.img}" alt="">@image${i + 1}<small>${it.role === "char" ? esc(it.name || "شخصية") : (RL2[it.role] || "")}</small></button>`).join("");
       $("cvChars").textContent = `${$("cvNote").value.length}/3000`;
       $("cvLen").innerHTML = st.vid ? "" : `<span>بدون مقطع؟ نصنع مقطع جديد مدته:</span>${[5, 10].map(n => `<button type="button" data-cvlen="${n}" class="${st.len === n ? "on" : ""}">${n} ث</button>`).join("")}<span>· المقاس:</span>${[["9:16", "طولي"], ["16:9", "عرضي"], ["1:1", "مربع"]].map(([r, n]) => `<button type="button" data-cvratio="${r}" class="${st.ratio === r ? "on" : ""}">${n}</button>`).join("")}`;
       $("cvQ").innerHTML = Object.keys(RATE).map(k => `<button type="button" data-cvq="${k}" class="${st.q === k ? "on" : ""}"><b>${k}</b><small>${RATE[k]} نقاط لكل ثانية</small></button>`).join("");
@@ -4156,7 +4168,7 @@ if (CONFIG.trialEnabled) {
       const name = (f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim().slice(0, 20)) || NAMES[Math.floor(Math.random() * NAMES.length)];
       L.unshift({ id, name: /^[\w\s]+$/.test(name) && /\d{3,}|image|img|photo/i.test(name) ? NAMES[Math.floor(Math.random() * NAMES.length)] : name, sty: "مرفوعة", type: "", desc: "", tags: ["مرفوعة"], at: Date.now() }); saveL();
       st.sel = id; st.last = id; if (st.tab === "motion" && st.items.length < 8) st.items.unshift({ role: "char", id }); st.pick = false; draw();
-      toast("انضافت للمكتبة ✅ اضغط «استخدم الشخصية» أو روح لتبويب «حركة»", "info");
+   toast("انضافت للمكتبة اضغط «استخدم الشخصية» أو روح لتبويب «حركة»", "info");
     });
     $("chX").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); st.img = ""; draw(); });
     $("cvFile").addEventListener("change", async e => {
@@ -4194,7 +4206,7 @@ if (CONFIG.trialEnabled) {
       const p = ta.selectionStart, IT = st.resolved || [];
       if (ta.value[p - 1] === "@" && IT.length) {
         closeAt(); atBox = document.createElement("div"); atBox.className = "cv-at";
-        atBox.innerHTML = IT.map((it, i) => `<button type="button" data-atn="${i + 1}"><img src="${it.img}" alt=""><b>@image${i + 1}</b><span>${it.role === "char" ? esc(it.name || "شخصية") : (RL2[it.role] || "").replace(/^\S+\s/, "")}</span></button>`).join("");
+        atBox.innerHTML = IT.map((it, i) => `<button type="button" data-atn="${i + 1}"><img src="${it.img}" alt=""><b>@image${i + 1}</b><span>${it.role === "char" ? esc(it.name || "شخصية") : (RL2[it.role] || "")}</span></button>`).join("");
         ta.parentElement.style.position = "relative"; atBox.style.top = (ta.offsetTop + 38) + "px"; atBox.style.insetInlineStart = "16px";
         ta.parentElement.appendChild(atBox);
         atBox.addEventListener("mousedown", ev => { const b = ev.target.closest("[data-atn]"); if (b) { ev.preventDefault(); insAt("@image" + b.dataset.atn + " "); } });
@@ -4259,8 +4271,8 @@ if (CONFIG.trialEnabled) {
       if (ok && j.job) {
         GAL.unshift({ type: "video", job: j.job, status: "pending", ratio: st.ratio, prompt: (note || (cc ? "مقطع بشخصية " + (cc.name || cc.sty) : "مقطع جديد")).slice(0, 120), base: note.slice(0, 900), char: 1 }); galSave();
         pts(j); st.vid = ""; st.dur = 0; $("cvNote").value = ""; draw();
-        toast("بدأ 🎬 ياخذ من دقيقتين إلى 5 دقائق، ويطلع تحت في «مقاطعي»", "info");
-      } else { authErr(j); toast(j.error === "video_subs" ? "هذي الميزة للمشتركين 🌟" : j.error === "bad_video" ? "المقطع ما انقرأ، جرّب مقطع MP4 أصغر" : window.__qErr(j) || (j.error === "media_failed" ? `ما قدرنا نسوي المقطع الحين (رمز ${j.detail || "؟"}) — رجّعنا نقاطك.` : errs[j.error]) || "تعذّر، حاول مرة ثانية.", "info"); }
+    toast("بدأ ياخذ من دقيقتين إلى 5 دقائق، ويطلع تحت في «مقاطعي»", "info");
+   } else { authErr(j); toast(j.error === "video_subs" ? "هذي الميزة للمشتركين" : j.error === "bad_video" ? "المقطع ما انقرأ، جرّب مقطع MP4 أصغر" : window.__qErr(j) || (j.error === "media_failed" ? `ما قدرنا نسوي المقطع الحين (رمز ${j.detail || "؟"}) — رجّعنا نقاطك.` : errs[j.error]) || "تعذّر، حاول مرة ثانية.", "info"); }
     });
     return { open: () => draw() };
   })();
@@ -4271,14 +4283,14 @@ if (CONFIG.trialEnabled) {
     IMP.forEach(([id, kf]) => {
       const ta = $(id); if (!ta) return;
       const row = document.createElement("div"); row.className = "imp-row";
-      row.innerHTML = `<button type="button" class="imp-undo" hidden>↩ رجّع وصفي</button><button type="button" class="imp-btn">${SPARK}<span>حسّن الوصف بالذكاء</span></button>`;
+      row.innerHTML = `<button type="button" class="imp-undo" hidden><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 14 4 9l5-5'/><path d='M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11'/></svg>رجّع وصفي</button><button type="button" class="imp-btn">${SPARK}<span>حسّن الوصف بالذكاء</span></button>`;
       ta.insertAdjacentElement("afterend", row);
       const b = row.querySelector(".imp-btn"), u = row.querySelector(".imp-undo");
       ta.addEventListener("input", () => { if (ta.dataset.imp && ta.value !== ta.dataset.imp) u.hidden = true; });
       u.addEventListener("click", () => { if (ta.dataset.prev != null) { ta.value = ta.dataset.prev; ta.dataset.imp = ""; u.hidden = true; ta.focus(); } });
       b.addEventListener("click", async () => {
         const t = ta.value.trim();
-        if (t.length < 2) { toast("اكتب فكرتك أول ولو كلمتين، ونحسّنها لك ✨", "info"); return ta.focus(); }
+    if (t.length < 2) { toast("اكتب فكرتك أول ولو كلمتين، ونحسّنها لك", "info"); return ta.focus(); }
         const sp = b.querySelector("span"), old = sp.textContent; b.disabled = true; sp.textContent = "يحسّن…";
         const { ok, j } = await mediaFetch({ action: "improve", text: t, kind: kf() }).catch(() => ({ ok: false, j: {} }));
         b.disabled = false; sp.textContent = old;
@@ -4643,7 +4655,7 @@ if (CONFIG.trialEnabled) {
         selR.d3 = { id: m.id }; selR.proj = null; pj.id = null;
         if (!(await loadD3(selR))) throw new Error("mesh");
         persist(); $("flrView").hidden = true; build(); go(camD3(selR)); panel();
-        toast("صارت الصورة مجسّم 3D 🧊 لف الكاميرا وشوفها من كل الجهات", "info"); return true;
+    toast("صارت الصورة مجسّم 3D لف الكاميرا وشوفها من كل الجهات", "info"); return true;
       } catch (e) { console.warn("to3D:", e); selR.d3 = prev; toast("ما قدرنا نحوّل الصورة لمجسّم — تأكد من النت وجرّب مرة ثانية.", "info"); return false; }
       finally { if (btn) btn.disabled = false; say(old); }
     };
@@ -4655,7 +4667,7 @@ if (CONFIG.trialEnabled) {
       const box = $("flrLbl"); if (!cur || tw) { box.innerHTML = ""; return; }
       const items = lvl === "b" ? cur.plan.units.map(u => ({ t: u.name, p: [u.x + u.w / 2, 3.2, u.z + u.d / 2], k: "u", id: u.id, n: u.rooms.reduce((s, r) => s + r.imgs.length, 0) }))
         : lvl === "u" && selU ? selU.rooms.filter(r => r.t !== "hall").map(r => ({ t: r.name, p: [selU.x + r.x + r.w / 2, 1.6, selU.z + r.z + r.d / 2], k: "r", id: r.id, n: r.imgs.length })) : [];
-      box.innerHTML = items.map(it => { const s = project(it.p); return s && s[0] > -5 && s[0] < 105 && s[1] > -5 && s[1] < 105 ? `<button type="button" class="fl-tag ${it.k}" data-go="${it.id}" style="left:${s[0]}%;top:${s[1]}%">${esc(it.t)}${it.n ? `<small>${it.n} 🖼️</small>` : ""}</button>` : ""; }).join("");
+      box.innerHTML = items.map(it => { const s = project(it.p); return s && s[0] > -5 && s[0] < 105 && s[1] > -5 && s[1] < 105 ? `<button type="button" class="fl-tag ${it.k}" data-go="${it.id}" style="left:${s[0]}%;top:${s[1]}%">${esc(it.t)}${it.n ? `<small>${it.n} <svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/></svg></small>` : ""}</button>` : ""; }).join("");
     };
 
     /* ===== التحكم: سحب = لف، سحب بإصبعين أو الزر اليمين = تحريك، العجلة أو القرص = تقريب ===== */
@@ -4709,15 +4721,15 @@ if (CONFIG.trialEnabled) {
       $("flrCrumb").innerHTML = crumbs();
       const p = $("flrPanel");
       if (lvl === "b") p.innerHTML = `<p class="fl-hint">اضغط على أي شقة عشان تدخلها · اسحب عشان تلف · قرّب بالعجلة أو بإصبعين</p><div class="st-sug">${cur.plan.units.map(u => `<button type="button" data-go="${u.id}">${esc(u.name)}</button>`).join("")}</div>`;
-      else if (lvl === "u") p.innerHTML = `<p class="fl-hint">اختر غرفة عشان تدخلها وتصممها، أو غيّر ستايل الشقة كاملة</p><div class="st-sug">${selU.rooms.filter(r => r.t !== "hall").map(r => `<button type="button" data-go="${r.id}">${esc(r.name)}${r.imgs.length ? ` · ${r.imgs.length} 🖼️` : ""}</button>`).join("")}</div><p class="fl-sub">ستايل ${esc(selU.name)}</p><div class="st-sug">${STYS.map(s => `<button type="button" data-sty2="${esc(s)}" class="${selU.sty === s ? "on" : ""}">${esc(s)}</button>`).join("")}</div>`;
+      else if (lvl === "u") p.innerHTML = `<p class="fl-hint">اختر غرفة عشان تدخلها وتصممها، أو غيّر ستايل الشقة كاملة</p><div class="st-sug">${selU.rooms.filter(r => r.t !== "hall").map(r => `<button type="button" data-go="${r.id}">${esc(r.name)}${r.imgs.length ? ` · ${r.imgs.length} <svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/></svg>` : ""}</button>`).join("")}</div><p class="fl-sub">ستايل ${esc(selU.name)}</p><div class="st-sug">${STYS.map(s => `<button type="button" data-sty2="${esc(s)}" class="${selU.sty === s ? "on" : ""}">${esc(s)}</button>`).join("")}</div>`;
       else {
         const keepNote = ($("flrNote") || {}).value || "";
         p.innerHTML = `<p class="fl-hint">${selR.d3 ? "تبي تصميم ثاني؟ لف الكاميرا واضغط «صمّمها واقعي» ويتحوّل هو بعد لمجسّم" : `لف الكاميرا للزاوية اللي تبيها واضغط «صمّمها واقعي» — يطلع لك التصميم مجسّم 3D بستايل ${esc(selU.sty)}، أو أضف صورة غرفتك وحوّلها لمجسّم`}</p>
-          ${dqHTML()}<div class="fl-acts"><button type="button" class="st-go" data-f="ai">${IC.sparkles}<span>صمّمها واقعي · <b data-dqpts>${ptW(dqPts())}</b></span></button><button type="button" class="fl-up" data-f="best">📐 <span>أفضل زاوية</span></button><label class="fl-up">${IC.images}<span>أضف صور</span><input type="file" accept="image/*" multiple hidden data-f="photo"></label></div>
+          ${dqHTML()}<div class="fl-acts"><button type="button" class="st-go" data-f="ai">${IC.sparkles}<span>صمّمها واقعي · <b data-dqpts>${ptW(dqPts())}</b></span></button><button type="button" class="fl-up" data-f="best"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 7V5a2 2 0 0 1 2-2h2'/><path d='M17 3h2a2 2 0 0 1 2 2v2'/><path d='M21 17v2a2 2 0 0 1-2 2h-2'/><path d='M7 21H5a2 2 0 0 1-2-2v-2'/></svg><span>أفضل زاوية</span></button><label class="fl-up">${IC.images}<span>أضف صور</span><input type="file" accept="image/*" multiple hidden data-f="photo"></label></div>
           ${ITEMS[selR.t] ? `<p class="fl-sub">الأثاث في هذي الغرفة — اضغط عشان تشيل أو ترجع</p><div class="st-sug fl-items">${ITEMS[selR.t].map(k => `<button type="button" data-item="${esc(k)}" class="${(selR.off || []).includes(k) ? "off" : "on"}">${(selR.off || []).includes(k) ? "＋ " : "✓ "}${esc(k)}</button>`).join("")}</div>` : ""}
-          ${selR.d3 ? `<p class="fl-sub fl-pj">🧊 صورتك صارت مجسّم — لف وشوفها من كل الجهات · <button type="button" class="fl-lnk" data-f="d3cam">ارجع لزاوية الصورة</button> · <button type="button" class="fl-lnk" data-f="d3off">رجّع المجسّم العادي</button></p>` : ""}
-          ${!selR.d3 && selR.proj && selR.imgs.some(q => q.id === selR.proj) ? `<p class="fl-sub fl-pj">🧊 التصميم معروض على المجسّم — لف وشوفه من زوايا ثانية · <button type="button" class="fl-lnk" data-f="pjcam">ارجع لزاوية التصميم</button> · <button type="button" class="fl-lnk" data-f="pjoff">إخفاء</button></p>` : ""}
-          ${selR.inspo ? `<p class="fl-sub">⭐ التصميم يستلهم الديكور من صورتك المختارة <button type="button" class="fl-lnk" data-f="noinspo">إلغاء</button></p>` : ""}
+          ${selR.d3 ? `<p class="fl-sub fl-pj"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'/><path d='m3.3 7 8.7 5 8.7-5'/><path d='M12 22V12'/></svg>صورتك صارت مجسّم — لف وشوفها من كل الجهات · <button type="button" class="fl-lnk" data-f="d3cam">ارجع لزاوية الصورة</button> · <button type="button" class="fl-lnk" data-f="d3off">رجّع المجسّم العادي</button></p>` : ""}
+          ${!selR.d3 && selR.proj && selR.imgs.some(q => q.id === selR.proj) ? `<p class="fl-sub fl-pj"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'/><path d='m3.3 7 8.7 5 8.7-5'/><path d='M12 22V12'/></svg>التصميم معروض على المجسّم — لف وشوفه من زوايا ثانية · <button type="button" class="fl-lnk" data-f="pjcam">ارجع لزاوية التصميم</button> · <button type="button" class="fl-lnk" data-f="pjoff">إخفاء</button></p>` : ""}
+          ${selR.inspo ? `<p class="fl-sub"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/></svg>التصميم يستلهم الديكور من صورتك المختارة <button type="button" class="fl-lnk" data-f="noinspo">إلغاء</button></p>` : ""}
           <textarea class="fl-note" id="flrNote" rows="2" maxlength="400" placeholder="ملاحظات للتصميم (اختياري): ألوان، خامات، إضاءة…"></textarea>
           <div class="fl-strip" id="flrStrip"></div>`;
         $("flrNote").value = keepNote; strip();
@@ -4727,11 +4739,11 @@ if (CONFIG.trialEnabled) {
       const s = $("flrStrip"); if (!s || !selR) return;
       if (!selR.imgs.length) { s.innerHTML = `<p class="fl-empty">ما فيه صور لهذي الغرفة للحين — صمّمها بالذكاء أو أضف صورك.</p>`; return; }
       const rows = await Promise.all(selR.imgs.map(async (m, i) => ({ m, i, d: await idb.get(m.id) })));
-      s.innerHTML = rows.map(({ m, i, d }) => d ? `<figure class="fl-th" data-th="${i}"><img src="${d}" alt=""><figcaption>${selR.d3 && selR.d3.id === m.id ? "🧊 مجسّم" : m.ai ? (selR.proj === m.id ? "🧊 على المجسّم" : "✨ تصميم") : selR.inspo === m.id ? "⭐ مرجع الستايل" : "📷 صورتك"}</figcaption></figure>` : "").join("");
+      s.innerHTML = rows.map(({ m, i, d }) => d ? `<figure class="fl-th" data-th="${i}"><img src="${d}" alt=""><figcaption>${selR.d3 && selR.d3.id === m.id ? "<svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'/><path d='m3.3 7 8.7 5 8.7-5'/><path d='M12 22V12'/></svg>مجسّم" : m.ai ? (selR.proj === m.id ? "<svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'/><path d='m3.3 7 8.7 5 8.7-5'/><path d='M12 22V12'/></svg>على المجسّم" : "<svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z'/></svg>تصميم") : selR.inspo === m.id ? "<svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/></svg>مرجع الستايل" : "<svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z'/><circle cx='12' cy='13' r='3'/></svg>صورتك"}</figcaption></figure>` : "").join("");
     };
     const view = async i => {
       const m = selR.imgs[i], d = m && await idb.get(m.id); if (!d) return;
-      const v = $("flrView"); v.innerHTML = `<div class="fl-vin"><img src="${d}" alt="">${m.ai ? `<div class="fl-vb fl-vb2"><button type="button" class="st-go" data-to3d="${i}">🧊 <span>${selR.d3 && selR.d3.id === m.id ? "هي المجسّم الحين — شوفه" : "حوّلها لمجسّم 3D · مجاناً"}</span></button></div>` : `<div class="fl-vb fl-vb2"><button type="button" class="st-go" data-to3d="${i}">🧊 <span>${selR.d3 && selR.d3.id === m.id ? "هي المجسّم الحين — شوفه" : "حوّل صورتك لمجسّم 3D · مجاناً"}</span></button>${dqHTML()}<button type="button" class="st-go" data-fromp="${i}">${IC.sparkles}<span>صمّم من هذي الصورة · <b data-dqpts>${ptW(dqPts())}</b></span></button><label class="fl-chk"><input type="checkbox" id="flrKeep"> حافظ على الأثاث الموجود وغيّر الستايل بس</label><button type="button" class="st-back" data-inspo="${i}">${selR.inspo === m.id ? "⭐ هي مرجع الستايل" : "⭐ خلها مرجع ستايل للمجسّم"}</button></div>`}<div class="fl-vb"><a class="st-back" href="${d}" download="suhaylai-${m.id}.jpg">تحميل</a><button type="button" class="st-back" data-del="${i}">حذف</button><button type="button" class="st-back" data-close>إغلاق</button></div></div>`; v.hidden = false;
+      const v = $("flrView"); v.innerHTML = `<div class="fl-vin"><img src="${d}" alt="">${m.ai ? `<div class="fl-vb fl-vb2"><button type="button" class="st-go" data-to3d="${i}"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'/><path d='m3.3 7 8.7 5 8.7-5'/><path d='M12 22V12'/></svg><span>${selR.d3 && selR.d3.id === m.id ? "هي المجسّم الحين — شوفه" : "حوّلها لمجسّم 3D · مجاناً"}</span></button></div>` : `<div class="fl-vb fl-vb2"><button type="button" class="st-go" data-to3d="${i}"><svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'/><path d='m3.3 7 8.7 5 8.7-5'/><path d='M12 22V12'/></svg><span>${selR.d3 && selR.d3.id === m.id ? "هي المجسّم الحين — شوفه" : "حوّل صورتك لمجسّم 3D · مجاناً"}</span></button>${dqHTML()}<button type="button" class="st-go" data-fromp="${i}">${IC.sparkles}<span>صمّم من هذي الصورة · <b data-dqpts>${ptW(dqPts())}</b></span></button><label class="fl-chk"><input type="checkbox" id="flrKeep"> حافظ على الأثاث الموجود وغيّر الستايل بس</label><button type="button" class="st-back" data-inspo="${i}">${selR.inspo === m.id ? "<svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/></svg>هي مرجع الستايل" : "<svg class='ei' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/></svg>خلها مرجع ستايل للمجسّم"}</button></div>`}<div class="fl-vb"><a class="st-back" href="${d}" download="suhaylai-${m.id}.jpg">تحميل</a><button type="button" class="st-back" data-del="${i}">حذف</button><button type="button" class="st-back" data-close>إغلاق</button></div></div>`; v.hidden = false;
     };
     const persist = () => { cur.at = Date.now(); const i = P.findIndex(q => q.id === cur.id); if (i >= 0) P[i] = cur; else P.unshift(cur); saveP(); };
 
@@ -4819,7 +4831,7 @@ if (CONFIG.trialEnabled) {
       const po = t.closest("[data-pjon]"); if (po && selR) { const m = selR.imgs[+po.dataset.pjon]; selR.proj = m.id; persist(); $("flrView").hidden = true; setProj(m); go({ ...m.cam, t: m.cam.t.slice() }); return panel(); }
       const fp = t.closest("[data-fromp]"); if (fp) return fromPhoto(+fp.dataset.fromp, fp);
       const t3 = t.closest("[data-to3d]"); if (t3 && selR) { const m = selR.imgs[+t3.dataset.to3d]; if (selR.d3 && m && selR.d3.id === m.id && d3On()) { $("flrView").hidden = true; return go(camD3(selR)); } return to3D(m, t3); }
-      const ins = t.closest("[data-inspo]"); if (ins && selR) { const m = selR.imgs[+ins.dataset.inspo]; selR.inspo = selR.inspo === m.id ? null : m.id; persist(); $("flrView").hidden = true; toast(selR.inspo ? "تمام ⭐ «صمّمها واقعي» بيستلهم الديكور من هذي الصورة" : "شلنا مرجع الستايل", "info"); return panel(); }
+   const ins = t.closest("[data-inspo]"); if (ins && selR) { const m = selR.imgs[+ins.dataset.inspo]; selR.inspo = selR.inspo === m.id ? null : m.id; persist(); $("flrView").hidden = true; toast(selR.inspo ? "تمام «صمّمها واقعي» بيستلهم الديكور من هذي الصورة" : "شلنا مرجع الستايل", "info"); return panel(); }
       const del = t.closest("[data-del]"); if (del) { const dm = selR.imgs[+del.dataset.del]; if (dm && selR.inspo === dm.id) selR.inspo = null; if (dm && selR.d3 && selR.d3.id === dm.id) { selR.d3 = null; d3id = null; build(); } if (dm && selR.proj === dm.id) { selR.proj = null; selR.pal = null; selR.palId = null; setProj(null); build(); } selR.imgs.splice(+del.dataset.del, 1); persist(); $("flrView").hidden = true; return strip(); }
       if (t.closest("[data-close]") || t.id === "flrView") { $("flrView").hidden = true; return; }
       const op = t.closest("[data-open]"); if (op) return openProj(P[+op.dataset.open]);
