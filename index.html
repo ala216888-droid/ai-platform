@@ -789,6 +789,11 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .chr textarea{width:100%;resize:vertical;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);padding:12px 14px;font:inherit}
 .ch-foot{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:18px;background:rgba(10,14,26,.92);backdrop-filter:blur(10px);border:1px solid var(--line);margin:0 0 16px}.ch-foot>span{color:var(--mute);font-size:13px}.ch-foot b{color:var(--ink)}
 .ch-go{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border:0;border-radius:14px;background:linear-gradient(100deg,#7DD3FC,#38BDF8 40%,#2DD4BF);color:#04101F;font:800 15px inherit;font-family:inherit;cursor:pointer;box-shadow:0 10px 26px -10px rgba(56,189,248,.7)}.ch-go .lu{width:18px;height:18px}.ch-go em{font-style:normal;padding:2px 8px;border-radius:8px;background:rgba(0,0,0,.15);font-size:13px}.ch-go:disabled{opacity:.6;cursor:wait}
+.imp-row{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:-4px 0 2px}.imp-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:10px;border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);color:#7DD3FC;font:700 12.5px inherit;font-family:inherit;cursor:pointer}.imp-btn .lu{width:15px;height:15px}.imp-btn:hover{background:rgba(56,189,248,.16)}.imp-btn:disabled{opacity:.6;cursor:wait}.imp-undo{height:32px;padding:0 10px;border:0;background:none;color:var(--mute);font:600 12.5px inherit;font-family:inherit;cursor:pointer}.imp-undo:hover{color:var(--ink)}
+.cv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.cv-it{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}.cv-it img{width:100%;height:100%;object-fit:cover}.cv-it .x{position:absolute;top:4px;inset-inline-end:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:13px;z-index:1}.cv-it .rl{position:absolute;top:4px;inset-inline-start:4px;z-index:1;max-width:calc(100% - 34px);padding:2px 7px;border-radius:8px;border:0;background:rgba(0,0,0,.6);color:#fff;font:600 11px inherit;font-family:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cv-it .cv-tag{inset:auto auto 5px 50%;transform:translateX(-50%)}
+.cv-len{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;color:var(--mute);font-size:13px}.cv-len button{height:32px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font:700 13px Inter,sans-serif;cursor:pointer}.cv-len button.on{border-color:var(--g);color:var(--g);background:rgba(56,189,248,.08)}
+.cv-mn{display:flex;flex-wrap:wrap;gap:6px}.cv-mn button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 8px 0 4px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--g);font:700 12px Inter,sans-serif;cursor:pointer;direction:ltr}.cv-mn img{width:22px;height:22px;border-radius:6px;object-fit:cover}.cv-mn small{color:var(--mute);font:500 11.5px inherit;font-family:inherit;direction:rtl}
+.cv-at{position:absolute;z-index:30;display:grid;gap:2px;min-width:180px;padding:6px;border-radius:14px;background:#0F1628;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.5)}.cv-at button{display:flex;align-items:center;gap:8px;padding:6px 8px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer;font:600 13px inherit;font-family:inherit;text-align:start}.cv-at button:hover,.cv-at button.on{background:rgba(56,189,248,.12)}.cv-at img{width:30px;height:30px;border-radius:7px;object-fit:cover}.cv-at b{font:700 12.5px Inter,sans-serif;color:var(--g);direction:ltr}
 .ch-libh{display:flex;align-items:center;justify-content:space-between;gap:10px}.ch-upchar{height:34px;padding:0 12px;border-radius:10px;border:1px dashed rgba(56,189,248,.5);background:none;color:var(--g);font:700 13px inherit;font-family:inherit;cursor:pointer}
 .ch-res{display:grid;gap:12px;padding:14px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(56,189,248,.35);margin-bottom:16px}.ch-res img{width:100%;max-height:380px;object-fit:contain;border-radius:14px;background:#fff}
 .ch-res .nm{display:flex;align-items:center;gap:10px}.ch-res .nm input{flex:1;font:800 20px inherit;font-family:inherit;background:none;border:0;border-bottom:1px dashed var(--line);color:var(--ink);padding:4px 0}.ch-res .tg{display:flex;flex-wrap:wrap;gap:6px}.ch-res .tg span{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.06);font-size:12.5px;color:var(--mute)}
@@ -1247,6 +1252,9 @@ html.light .ch-tabs{background:rgba(15,23,42,0.052)}
 html.light .ch-card{background:rgba(15,23,42,0.039)}
 html.light .ch-dur{color:#0F172A}
 html.light .ch-types button{background:rgba(15,23,42,0.039)}
+html.light .cv-it .x{color:#0F172A}
+html.light .cv-it .rl{color:#0F172A}
+html.light .cv-at{box-shadow:0 18px 40px rgba(15,23,42,.12)}
 html.light .ch-res{background:rgba(15,23,42,0.052)}
 html.light .ch-res .tg span{background:rgba(15,23,42,0.078)}
 html.light .ch-res .bt button{background:rgba(15,23,42,0.065)}
@@ -1658,7 +1666,7 @@ Authorization: Bearer sk_suhayl_••••
       <button type="button" class="ap-cr" data-studio="video"><span class="ic v"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></svg></span><span><b>المقاطع</b><small>فيديو قصير بالذكاء</small></span></button>
       <button type="button" class="ap-cr dec" data-studio="decor"><span class="ic d"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M4 18v2" /><path d="M20 18v2" /></svg></span><span><b>الديكور</b><small>صمّم غرفتك وشقتك بالذكاء</small></span></button>
       <button type="button" class="ap-cr dec" data-studio="char"><span class="ic c"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/><path d="M10 7h.01"/><path d="M14 7h.01"/><path d="M10 10a2.5 2.5 0 0 0 4 0"/></svg></span><span><b>الشخصيات</b><small>صمّم شخصيتك وركّبها على مقطعك</small></span></button>
-      <button type="button" class="ap-cr dec" data-studio="floor"><span class="ic f"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /><path d="M9 9v.01" /><path d="M9 12v.01" /><path d="M9 15v.01" /><path d="M9 18v.01" /></svg></span><span><b>الأدوار 3D</b><small>صمّم دور كامل بشققه وادخل كل غرفة</small></span></button>
+      <button type="button" class="ap-cr dec" data-studio="floor"><span class="ic f"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /><path d="M9 9v.01" /><path d="M9 12v.01" /><path d="M9 15v.01" /><path d="M9 18v.01" /></svg></span><span><b>تصميم الديكور 3D</b><small>صمّم دور كامل بشققه وادخل كل غرفة</small></span></button>
     </div>
     <div class="ap-sscroll">
     <p class="ap-lbl">محادثاتك <small>محفوظة على جهازك</small></p>
@@ -1754,12 +1762,14 @@ Authorization: Bearer sk_suhayl_••••
             <input type="file" id="chAddFile" accept="image/*" hidden>
           </div>
           <div id="chPaneMotion" hidden>
-            <section class="ch-card"><p class="ch-h">مقطع الحركة <small>صوّر نفسك، والحركة تنقل كما هي</small></p>
-              <label class="ch-up ch-vid" id="cvUp"><input type="file" id="cvFile" accept="video/*" hidden><video id="cvVid" muted playsinline loop hidden></video><span class="ch-dur" id="cvDur" hidden></span><span class="ch-ph"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><b>ارفع مقطعك</b><small>لين 10 ثواني — استخدم مقاطعك أنت بس</small></span><button type="button" class="dec-x" id="cvX" hidden aria-label="شيل المقطع">×</button></label></section>
-            <section class="ch-card"><p class="ch-h">الصور <small>كل صورة لها رقم، وتقدر تذكره في التعليمات</small></p>
-              <div id="cvRefs"></div><input type="file" id="cvRefFile" accept="image/*" hidden></section>
-            <section class="ch-card"><p class="ch-h">التعليمات <small>اختياري</small></p>
-              <textarea id="cvNote" rows="3" maxlength="300" placeholder="مثلاً: غيّر الشخصية الرئيسية للصورة 1، والمنتج اللي في يده للصورة 2، والمكان للصورة 3"></textarea></section>
+            <section class="ch-card"><p class="ch-h">مقطع الحركة <small>اختياري — لو رفعته الحركة تنقل كما هي، وبدونه نصنع المقطع من الصور والوصف</small></p>
+              <label class="ch-up ch-vid" id="cvUp"><input type="file" id="cvFile" accept="video/*" hidden><video id="cvVid" muted playsinline loop hidden></video><span class="ch-dur" id="cvDur" hidden></span><span class="ch-ph"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><b>ارفع مقطعك</b><small>لين 10 ثواني — استخدم مقاطعك أنت بس</small></span><button type="button" class="dec-x" id="cvX" hidden aria-label="شيل المقطع">×</button></label>
+              <div class="cv-len" id="cvLen"></div></section>
+            <section class="ch-card"><p class="ch-h">الشخصيات والصور <small id="cvCount">0/8</small></p>
+              <div id="cvRefs"></div><input type="file" id="cvRefFile" accept="image/*" multiple hidden></section>
+            <section class="ch-card"><p class="ch-h">الوصف والتعليمات <small id="cvChars">0/3000</small></p>
+              <textarea id="cvNote" rows="5" maxlength="3000" placeholder="اكتب @ وتطلع لك الصور. مثلاً: من 0 إلى 3 ثواني @image1 يمسك @image2 ويبتسم للكاميرا، ومن 3 إلى 5 ثواني انتقال للمكان @image3…"></textarea>
+              <div class="cv-mn" id="cvMn"></div></section>
             <section class="ch-card"><p class="ch-h">الجودة</p><div class="ch-q" id="cvQ"></div></section>
             <div class="ch-foot"><span id="cvCost"></span><button type="button" class="ch-go" id="cvGo"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>إنشاء</span><em id="cvPts"></em></button></div>
             <p class="ap-lbl st-lbl" id="chGalL" hidden>مقاطعي</p><div class="st-grid" id="chGrid"></div>
@@ -3960,7 +3970,7 @@ if (CONFIG.trialEnabled) {
     video: { t: "المقاطع", sub: "اوصف المشهد والحركة، والمقطع ياخذ عادة من دقيقة إلى 3 دقائق.", ph: "مثال: لقطة سينمائية بطيئة لفنجان قهوة عربية يتصاعد منه البخار على طاولة خشب", ic: "clap", note: "المقاطع للمشتركين: 480p بـ 8 نقاط، HD بـ 15، Full HD بـ 35 — الباقة الأساسية فيها 60 نقطة.", sug: ["فنجان قهوة يتصاعد بخاره", "عطر يدور ببطء مع إضاءة", "مدينة ليلية بإضاءات", "أمواج على شاطئ وقت الغروب"] },
   };
   ST.char = { t: "الشخصيات", sub: "صمّم شخصيتك، وركّبها مكانك في مقطعك بنفس حركتك", ph: "", note: "", sug: [], ic: "smile" };
-  ST.floor = { t: "الأدوار 3D", sub: "ارسم دور كامل بشققه، وادخل كل شقة وغرفة، وصمّمها بصور واقعية أو أضف صورك", ph: "", note: "", sug: [], ic: "cube" };
+  ST.floor = { t: "تصميم الديكور 3D", sub: "ارسم دور كامل بشققه، وادخل كل شقة وغرفة، وصمّمها بصور واقعية أو أضف صورك", ph: "", note: "", sug: [], ic: "cube" };
   ST.decor = { t: "الديكور", sub: "ارفع صورة غرفتك واختر الستايل والجودة، ونصمّمها لك بصورة واقعية", ph: "ملاحظات (اختياري): ألوان تحبها، أثاث معيّن، إضاءة، كنب أرضي…", note: "نحافظ على شكل غرفتك وجدرانها ونوافذها، ونغيّر الديكور والأثاث. الصورة تصميم مقترح وليست مخطط تنفيذ.", sug: [], ic: "home" };
   const DEC_ROOM = ["صالة", "مجلس", "غرفة نوم", "غرفة أطفال", "مطبخ", "حمام", "مكتب", "مدخل", "محل تجاري", "واجهة فيلا"];
   const DEC_STY = ["مودرن", "نيو كلاسيك", "خليجي فاخر", "مغربي", "مينيمال", "اسكندنافي", "بوهو", "صناعي", "ريفي دافئ", "فندقي فاخر"];
@@ -4076,11 +4086,13 @@ if (CONFIG.trialEnabled) {
     const RATE = { "480p": 2, "720p": 3 };
     let L = []; try { L = JSON.parse(localStorage.getItem("ai_chars") || "[]"); } catch (e) {}
     const saveL = () => { try { localStorage.setItem("ai_chars", JSON.stringify(L.slice(0, 40))); } catch (e) {} };
-    const st = { tab: "char", sty: STY[0][0], type: TYPES[0][0], img: "", sel: null, last: null, vid: "", dur: 0, ratio: "9:16", opt: {}, useChar: true, refs: [], q: "480p", pick: false, slot: "" };
+    const st = { tab: "char", sty: STY[0][0], type: TYPES[0][0], img: "", sel: null, last: null, vid: "", dur: 0, ratio: "9:16", opt: {}, items: [], len: 5, q: "480p", pick: false };
+    const ROLES2 = ["ref", "product", "place", "object"], RL2 = { ref: "🖼️ صورة", product: "📦 منتج", place: "🏞️ مكان", object: "🚗 شي ثاني" };
+    const itemsResolved = rows => st.items.map(it => it.role === "char" ? (rows.find(r => r.c.id === it.id) ? { ...it, img: rows.find(r => r.c.id === it.id).d, name: rows.find(r => r.c.id === it.id).c.name } : null) : it).filter(Boolean);
     const optSel = () => OPT.map(([g, xs]) => { const v = st.opt[g]; return v ? xs.find(q => q[0] === v) : null; }).filter(Boolean);
     const pts = j => { if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); if (j.cost) toast(`انخصم ${j.cost} نقطة · باقي ${fmtN(j.points)} نقطة`, "info"); } };
     const ROLE = { product: ["📦", "منتج"], place: ["🏞️", "المكان"], object: ["🚗", "شي ثاني"] };
-    const secs = () => Math.max(3, Math.min(10, Math.round(st.dur || 5)));
+    const secs = () => st.vid ? Math.max(3, Math.min(10, Math.round(st.dur || 5))) : st.len;
     const draw = async () => {
       document.querySelectorAll("[data-cht]").forEach(b => b.classList.toggle("on", b.dataset.cht === st.tab));
       $("chPaneChar").hidden = st.tab !== "char"; $("chPaneMotion").hidden = st.tab !== "motion";
@@ -4097,15 +4109,18 @@ if (CONFIG.trialEnabled) {
       $("chRes").innerHTML = last ? `<div class="ch-res"><img src="${last.d}" alt=""><div class="nm"><input data-chname="${last.c.id}" value="${esc(last.c.name || "")}" maxlength="20" aria-label="اسم الشخصية"></div>${last.c.tags && last.c.tags.length ? `<div class="tg">${last.c.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}<div class="bt"><button type="button" class="p" data-chuse="${last.c.id}">${I_USE}استخدم الشخصية</button><button type="button" data-chre>${I_WAND}إعادة الإنشاء</button></div></div>` : "";
       $("chList").innerHTML = rows.map(({ c, d }) => `<div class="ch${st.sel === c.id ? " on" : ""}" data-chp="${c.id}"><img src="${d}" alt=""><span>${esc(c.name || c.sty)}</span><a href="${d}" download="suhaylai-${esc(c.name || "character")}.png" aria-label="تحميل" title="تحميل">⬇</a><button type="button" data-chd="${c.id}" aria-label="حذف">×</button></div>`).join("") || `<p class="chr-empty">ما عندك شخصيات للحين — اختر الملامح فوق واضغط «اصنع الشخصية».</p>`;
       // حركة
-      const sel = rows.find(r => r.c.id === st.sel), useC = st.useChar && sel;
-      let n = 0; const tag = () => `<span class="cv-tag">@image${++n}</span>`;
-      $("cvRefs").innerHTML = (useC ? `<div class="cv-row"><div class="th"><img src="${sel.d}" alt="">${tag()}</div><div><b>${esc(sel.c.name || sel.c.sty)}</b><small>تاخذ الدور الرئيسي في المقطع</small></div><span class="sp"></span><button type="button" data-cvpick title="غيّر الشخصية">${I_SWAP}</button><button type="button" data-cvnochar title="بدون شخصية">${I_X}</button></div>` : "")
-        + (st.pick || (st.useChar && !sel) ? `<div class="cv-pick">${rows.map(({ c, d }) => `<div class="ch${st.sel === c.id ? " on" : ""}" data-cvsel="${c.id}"><img src="${d}" alt=""></div>`).join("") || `<p class="chr-empty">صمّم شخصية من تبويب «شخصية» أول</p>`}</div>` : "")
-        + (st.refs.length ? `<div class="cv-thumbs">${st.refs.map((r, i) => `<div class="cv-t"><img src="${r.img}" alt=""><span class="lb">${ROLE[r.role][0]} ${ROLE[r.role][1]}</span>${tag()}<button type="button" class="x" data-refx="${i}" aria-label="شيل">×</button></div>`).join("")}</div>` : "")
-        + `<div class="cv-add">${!useC ? `<button type="button" data-cvaddchar>${I_PLUS}أضف شخصية</button>` : ""}${st.pick || !useC ? `<button type="button" data-chupload>⬆ ارفع شخصية جاهزة</button>` : ""}${st.refs.length < 3 ? Object.keys(ROLE).map(k => `<button type="button" data-cvadd="${k}">${I_PLUS}${ROLE[k][0]} ${ROLE[k][1]}</button>`).join("") : ""}</div>`;
+      st.items = st.items.filter(it => it.role !== "char" || rows.some(r => r.c.id === it.id));
+      const IT = itemsResolved(rows); st.resolved = IT;
+      $("cvCount").textContent = `${IT.length}/8`;
+      $("cvRefs").innerHTML = (IT.length ? `<div class="cv-grid">${IT.map((it, i) => `<div class="cv-it"><img src="${it.img}" alt="">${it.role === "char" ? `<span class="rl">🧍 ${esc(it.name || "شخصية")}</span>` : `<button type="button" class="rl" data-cvrole="${i}" title="اضغط عشان تغيّر النوع">${RL2[it.role] || RL2.ref}</button>`}<span class="cv-tag">@image${i + 1}</span><button type="button" class="x" data-cvdel="${i}" aria-label="شيل">×</button></div>`).join("")}</div>` : `<p class="chr-empty">أضف شخصية من مكتبتك أو ارفع صور (منتج، مكان، شعار…) — لين 8 صور.</p>`)
+        + (st.pick ? `<div class="cv-pick">${rows.map(({ c, d }) => `<div class="ch" data-cvsel="${c.id}" title="${esc(c.name || "")}"><img src="${d}" alt=""></div>`).join("") || `<p class="chr-empty">صمّم شخصية من تبويب «شخصية» أو ارفع وحدة جاهزة</p>`}</div>` : "")
+        + `<div class="cv-add">${IT.length < 8 ? `<button type="button" data-cvpick>${I_PLUS}🧍 الشخصيات</button><button type="button" data-cvup>${I_PLUS}⬆ رفع صور</button><button type="button" data-chupload>⬆ شخصية جاهزة للمكتبة</button>` : ""}</div>`;
+      $("cvMn").innerHTML = IT.map((it, i) => `<button type="button" data-cvmn="${i + 1}"><img src="${it.img}" alt="">@image${i + 1}<small>${it.role === "char" ? esc(it.name || "شخصية") : (RL2[it.role] || "").replace(/^\S+\s/, "")}</small></button>`).join("");
+      $("cvChars").textContent = `${$("cvNote").value.length}/3000`;
+      $("cvLen").innerHTML = st.vid ? "" : `<span>بدون مقطع؟ نصنع مقطع جديد مدته:</span>${[5, 10].map(n => `<button type="button" data-cvlen="${n}" class="${st.len === n ? "on" : ""}">${n} ث</button>`).join("")}<span>· المقاس:</span>${[["9:16", "طولي"], ["16:9", "عرضي"], ["1:1", "مربع"]].map(([r, n]) => `<button type="button" data-cvratio="${r}" class="${st.ratio === r ? "on" : ""}">${n}</button>`).join("")}`;
       $("cvQ").innerHTML = Object.keys(RATE).map(k => `<button type="button" data-cvq="${k}" class="${st.q === k ? "on" : ""}"><b>${k}</b><small>${RATE[k]} نقاط لكل ثانية</small></button>`).join("");
       const cost = secs() * RATE[st.q];
-      $("cvCost").innerHTML = st.vid ? `${secs()} ث من المقطع × ${RATE[st.q]} نقاط` : "ارفع مقطعك أول"; $("cvPts").textContent = cost;
+      $("cvCost").innerHTML = `${secs()} ث ${st.vid ? "من المقطع" : "مقطع جديد"} × ${RATE[st.q]} نقاط`; $("cvPts").textContent = cost;
       const v = $("cvVid"); v.hidden = !st.vid; if (st.vid && v.src !== st.vid) { v.src = st.vid; v.play().catch(() => {}); } if (!st.vid) v.removeAttribute("src");
       $("cvUp").querySelector(".ch-ph").hidden = !!st.vid; $("cvX").hidden = !st.vid; $("cvDur").hidden = !st.vid; $("cvDur").textContent = st.dur ? st.dur.toFixed(1) + " ث" : "";
       const items = GAL.filter(g => g.char);
@@ -4140,7 +4155,7 @@ if (CONFIG.trialEnabled) {
       const id = "ch" + Date.now().toString(36); await idb.put(id, img);
       const name = (f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim().slice(0, 20)) || NAMES[Math.floor(Math.random() * NAMES.length)];
       L.unshift({ id, name: /^[\w\s]+$/.test(name) && /\d{3,}|image|img|photo/i.test(name) ? NAMES[Math.floor(Math.random() * NAMES.length)] : name, sty: "مرفوعة", type: "", desc: "", tags: ["مرفوعة"], at: Date.now() }); saveL();
-      st.sel = id; st.last = id; st.useChar = true; st.pick = false; draw();
+      st.sel = id; st.last = id; if (st.tab === "motion" && st.items.length < 8) st.items.unshift({ role: "char", id }); st.pick = false; draw();
       toast("انضافت للمكتبة ✅ اضغط «استخدم الشخصية» أو روح لتبويب «حركة»", "info");
     });
     $("chX").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); st.img = ""; draw(); });
@@ -4166,7 +4181,26 @@ if (CONFIG.trialEnabled) {
       st.vid = await readFile(blob); draw();
     });
     $("cvX").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); st.vid = ""; st.dur = 0; draw(); });
-    $("cvRefFile").addEventListener("change", async e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f || !st.slot) return; if (!/^image\//.test(f.type)) return toast("اختر صورة", "info"); const raw = await readFile(f); if (raw) st.refs.push({ role: st.slot, img: await shrink(raw, 1024) }); draw(); });
+    $("cvRefFile").addEventListener("change", async e => {
+      const fs = [...(e.target.files || [])]; e.target.value = "";
+      for (const f of fs) { if (st.items.length >= 8) { toast("لين 8 صور بس", "info"); break; } if (!/^image\//.test(f.type)) continue; const raw = await readFile(f); if (raw) st.items.push({ role: "ref", img: await shrink(raw, 1024) }); }
+      draw();
+    });
+    // @ في الوصف: قائمة الصور تطلع، ويضيف @imageN مكان المؤشر
+    const insAt = txt => { const ta = $("cvNote"), p = ta.selectionStart ?? ta.value.length, pre = ta.value.slice(0, p).replace(/@$/, ""); ta.value = pre + txt + ta.value.slice(ta.selectionEnd ?? p); const np = (pre + txt).length; ta.focus(); ta.setSelectionRange(np, np); closeAt(); $("cvChars").textContent = `${ta.value.length}/3000`; };
+    let atBox = null; const closeAt = () => { if (atBox) { atBox.remove(); atBox = null; } };
+    $("cvNote").addEventListener("input", () => {
+      const ta = $("cvNote"); $("cvChars").textContent = `${ta.value.length}/3000`;
+      const p = ta.selectionStart, IT = st.resolved || [];
+      if (ta.value[p - 1] === "@" && IT.length) {
+        closeAt(); atBox = document.createElement("div"); atBox.className = "cv-at";
+        atBox.innerHTML = IT.map((it, i) => `<button type="button" data-atn="${i + 1}"><img src="${it.img}" alt=""><b>@image${i + 1}</b><span>${it.role === "char" ? esc(it.name || "شخصية") : (RL2[it.role] || "").replace(/^\S+\s/, "")}</span></button>`).join("");
+        ta.parentElement.style.position = "relative"; atBox.style.top = (ta.offsetTop + 38) + "px"; atBox.style.insetInlineStart = "16px";
+        ta.parentElement.appendChild(atBox);
+        atBox.addEventListener("mousedown", ev => { const b = ev.target.closest("[data-atn]"); if (b) { ev.preventDefault(); insAt("@image" + b.dataset.atn + " "); } });
+      } else closeAt();
+    });
+    $("cvNote").addEventListener("blur", () => setTimeout(closeAt, 150));
     $("chr").addEventListener("click", e => {
       const t = e.target;
       if (t.closest("[data-chupload]")) return $("chAddFile").click();
@@ -4177,14 +4211,17 @@ if (CONFIG.trialEnabled) {
       const o = t.closest("[data-cho]"); if (o) { const g = o.dataset.cho; st.opt[g] = st.opt[g] === o.textContent ? undefined : o.textContent; return draw(); }
       const d = t.closest("[data-chd]"); if (d) { e.stopPropagation(); if (!confirm("تحذف هذي الشخصية؟")) return; L = L.filter(c => c.id !== d.dataset.chd); if (st.last === d.dataset.chd) st.last = null; saveL(); return draw(); }
       if (t.closest("a[download]")) return;
-      const u = t.closest("[data-chuse]"); if (u) { st.sel = u.dataset.chuse; st.useChar = true; st.tab = "motion"; draw(); return $("chr").scrollIntoView({ behavior: "smooth" }); }
+      const u = t.closest("[data-chuse]"); if (u) { st.sel = u.dataset.chuse; if (!st.items.some(it => it.role === "char" && it.id === u.dataset.chuse) && st.items.length < 8) st.items.unshift({ role: "char", id: u.dataset.chuse }); st.tab = "motion"; draw(); return $("chr").scrollIntoView({ behavior: "smooth" }); }
       if (t.closest("[data-chre]")) return $("chGo").click();
-      const c = t.closest("[data-chp]"); if (c) { st.sel = c.dataset.chp; st.last = c.dataset.chp; st.useChar = true; return draw(); }
-      if (t.closest("[data-cvpick]") || t.closest("[data-cvaddchar]")) { st.pick = !st.pick || !!t.closest("[data-cvaddchar]"); st.useChar = true; return draw(); }
-      const cs = t.closest("[data-cvsel]"); if (cs) { st.sel = cs.dataset.cvsel; st.useChar = true; st.pick = false; return draw(); }
-      if (t.closest("[data-cvnochar]")) { st.useChar = false; st.pick = false; return draw(); }
-      const ad = t.closest("[data-cvadd]"); if (ad) { st.slot = ad.dataset.cvadd; return $("cvRefFile").click(); }
-      const rx = t.closest("[data-refx]"); if (rx) { st.refs.splice(+rx.dataset.refx, 1); return draw(); }
+      const c = t.closest("[data-chp]"); if (c) { st.sel = c.dataset.chp; st.last = c.dataset.chp; return draw(); }
+      if (t.closest("[data-cvpick]")) { st.pick = !st.pick; return draw(); }
+      const cs = t.closest("[data-cvsel]"); if (cs) { if (st.items.length < 8) st.items.push({ role: "char", id: cs.dataset.cvsel }); st.pick = false; return draw(); }
+      if (t.closest("[data-cvup]")) return $("cvRefFile").click();
+      const cd = t.closest("[data-cvdel]"); if (cd) { st.items.splice(+cd.dataset.cvdel, 1); return draw(); }
+      const cr = t.closest("[data-cvrole]"); if (cr) { const it = st.items[+cr.dataset.cvrole]; if (it && it.role !== "char") it.role = ROLES2[(ROLES2.indexOf(it.role) + 1) % ROLES2.length]; return draw(); }
+      const mn = t.closest("[data-cvmn]"); if (mn) return insAt("@image" + mn.dataset.cvmn + " ");
+      const ln = t.closest("[data-cvlen]"); if (ln) { st.len = +ln.dataset.cvlen; return draw(); }
+      const ra = t.closest("[data-cvratio]"); if (ra) { st.ratio = ra.dataset.cvratio; return draw(); }
       const q = t.closest("[data-cvq]"); if (q) { st.q = q.dataset.cvq; return draw(); }
     });
     $("chr").addEventListener("change", e => { const n = e.target.closest("[data-chname]"); if (n) { const c = L.find(x => x.id === n.dataset.chname); if (c) { c.name = n.value.trim().slice(0, 20); saveL(); } } });
@@ -4209,22 +4246,46 @@ if (CONFIG.trialEnabled) {
     });
     $("cvGo").addEventListener("click", async () => {
       if (!phone) return; const btn = $("cvGo"), sp = btn.querySelector("span"), old = sp.textContent;
-      if (!st.vid) return toast("ارفع مقطعك أول", "info");
-      const useC = st.useChar && !!st.sel;
-      if (!useC && !st.refs.length) return toast("أضف شخصية أو منتج أو مكان", "info");
-      const cimg = useC ? await idb.get(st.sel) : ""; if (useC && !cimg) return toast("ما لقينا صورة الشخصية", "info");
-      const note = $("cvNote").value.trim(), cc = useC ? L.find(x => x.id === st.sel) : null, cdesc = cc ? `${cc.sty}${cc.desc ? "، " + cc.desc : ""}` : "";
-      btn.disabled = true; sp.textContent = "يرفع المقطع…";
+      const IT = st.resolved || [];
+      if (!IT.length) return toast("أضف شخصية أو صورة وحدة على الأقل", "info");
+      const note = $("cvNote").value.trim();
+      if (!st.vid && note.length < 5) { toast("بدون مقطع: اكتب وصف للمقطع اللي تبيه", "info"); return $("cvNote").focus(); }
+      const firstC = IT.find(it => it.role === "char"), cc = firstC ? L.find(x => x.id === firstC.id) : null, cdesc = cc ? `${cc.sty}${cc.desc ? "، " + cc.desc : ""}` : "";
+      btn.disabled = true; sp.textContent = st.vid ? "يرفع المقطع…" : "يجهّز…";
       const t1 = setTimeout(() => { sp.textContent = "يرسله للذكاء…"; }, 8000);
-      const { ok, j } = await mediaFetch({ action: "char_video", prompt: note || "عدّل المقطع", ratio: st.ratio, video: st.vid, secs: secs(), cq: st.q, ...(useC ? { char: await shrink(cimg, 1280), desc: cdesc } : {}), refs: st.refs }).catch(() => ({ ok: false, j: {} }));
+      const items = await Promise.all(IT.map(async it => ({ role: it.role, img: it.role === "char" ? await shrink(it.img, 1280) : it.img })));
+      const { ok, j } = await mediaFetch({ action: "char_video", prompt: note || "عدّل المقطع", ratio: st.vid ? st.ratio : (st.ratio || "9:16"), ...(st.vid ? { video: st.vid } : {}), secs: secs(), cq: st.q, items, desc: cdesc }).catch(() => ({ ok: false, j: {} }));
       clearTimeout(t1); btn.disabled = false; sp.textContent = old;
       if (ok && j.job) {
-        GAL.unshift({ type: "video", job: j.job, status: "pending", ratio: st.ratio, prompt: [cc ? "شخصية " + (cc.name || cc.sty) : "", ...st.refs.map(r => ROLE[r.role][1]), note].filter(Boolean).join(" · ") || "مقطع معدّل", base: note, char: 1 }); galSave();
-        pts(j); st.vid = ""; st.dur = 0; st.refs = []; $("cvNote").value = ""; draw();
+        GAL.unshift({ type: "video", job: j.job, status: "pending", ratio: st.ratio, prompt: (note || (cc ? "مقطع بشخصية " + (cc.name || cc.sty) : "مقطع جديد")).slice(0, 120), base: note.slice(0, 900), char: 1 }); galSave();
+        pts(j); st.vid = ""; st.dur = 0; $("cvNote").value = ""; draw();
         toast("بدأ 🎬 ياخذ من دقيقتين إلى 5 دقائق، ويطلع تحت في «مقاطعي»", "info");
       } else { authErr(j); toast(j.error === "video_subs" ? "هذي الميزة للمشتركين 🌟" : j.error === "bad_video" ? "المقطع ما انقرأ، جرّب مقطع MP4 أصغر" : window.__qErr(j) || (j.error === "media_failed" ? `ما قدرنا نسوي المقطع الحين (رمز ${j.detail || "؟"}) — رجّعنا نقاطك.` : errs[j.error]) || "تعذّر، حاول مرة ثانية.", "info"); }
     });
     return { open: () => draw() };
+  })();
+  // ✨ تحسين الوصف بالذكاء: المستخدم يكتب فكرته ولو كلمتين، والذكاء يرجّعها وصف أوضح يقدر يعدّل عليه (مجاني)
+  (() => {
+    const SPARK = '<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg>';
+    const IMP = [["stPrompt", () => stKind === "decor" ? "decor" : stKind === "video" ? "video" : "image"], ["chDesc", () => "char"], ["cvNote", () => "motion"]];
+    IMP.forEach(([id, kf]) => {
+      const ta = $(id); if (!ta) return;
+      const row = document.createElement("div"); row.className = "imp-row";
+      row.innerHTML = `<button type="button" class="imp-undo" hidden>↩ رجّع وصفي</button><button type="button" class="imp-btn">${SPARK}<span>حسّن الوصف بالذكاء</span></button>`;
+      ta.insertAdjacentElement("afterend", row);
+      const b = row.querySelector(".imp-btn"), u = row.querySelector(".imp-undo");
+      ta.addEventListener("input", () => { if (ta.dataset.imp && ta.value !== ta.dataset.imp) u.hidden = true; });
+      u.addEventListener("click", () => { if (ta.dataset.prev != null) { ta.value = ta.dataset.prev; ta.dataset.imp = ""; u.hidden = true; ta.focus(); } });
+      b.addEventListener("click", async () => {
+        const t = ta.value.trim();
+        if (t.length < 2) { toast("اكتب فكرتك أول ولو كلمتين، ونحسّنها لك ✨", "info"); return ta.focus(); }
+        const sp = b.querySelector("span"), old = sp.textContent; b.disabled = true; sp.textContent = "يحسّن…";
+        const { ok, j } = await mediaFetch({ action: "improve", text: t, kind: kf() }).catch(() => ({ ok: false, j: {} }));
+        b.disabled = false; sp.textContent = old;
+        if (ok && j.text) { ta.dataset.prev = t; ta.value = j.text; ta.dataset.imp = j.text; u.hidden = false; ta.dispatchEvent(new Event("input")); u.hidden = false; ta.focus(); }
+        else { authErr(j); toast(j.error === "blocked" ? "ما نقدر نحسّن هذا الوصف لأنه يخالف سياسة الاستخدام" : "ما قدرنا نحسّن الوصف الحين، جرّب بعد شوي", "info"); }
+      });
+    });
   })();
   const FLR = (() => {
     const el = $("flr");
