@@ -772,10 +772,34 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .st-ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(56,189,248,.15);color:var(--sky)}
 .st-ic.video{background:rgba(168,85,247,.16);color:#C4B5FD}.st-ic.decor,.ap-cr .ic.d{background:rgba(245,180,80,.15);color:#F5C77A}
 .ap-create .ap-cr.dec{grid-column:1/-1}.ap-cr .ic.c,.st-ic.char{background:rgba(244,114,182,.15);color:#F9A8D4}
-.chr-box{display:grid;gap:12px;padding:18px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid var(--line);margin-bottom:16px}.chr-box h3{margin:0;display:flex;align-items:center;gap:10px;font-size:17px}.chr-n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(244,114,182,.18);color:#F9A8D4;font-size:14px}.chr-box textarea{width:100%;resize:vertical;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);padding:12px 14px;font:inherit}.chr-box .st-note{margin:0}
-.dec-up video{width:100%;max-height:300px;object-fit:contain;background:#000;display:block}
-.chr-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:16px}.chr-list .ch{position:relative;border-radius:16px;overflow:hidden;border:2px solid transparent;background:rgba(255,255,255,.04);cursor:pointer;aspect-ratio:3/4}.chr-list .ch img{width:100%;height:100%;object-fit:cover;display:block}.chr-list .ch.on{border-color:#F472B6;box-shadow:0 0 0 3px rgba(244,114,182,.25)}.chr-list .ch span{position:absolute;inset:auto 0 0;padding:16px 8px 6px;font-size:12px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff}.chr-list .ch button{position:absolute;top:6px;inset-inline-end:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}.chr-list .ch a{position:absolute;top:6px;inset-inline-start:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:13px;text-decoration:none}.chr-empty{grid-column:1/-1;color:var(--mute);font-size:14px;margin:0}
-.chr-sel{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}.chr-sel img{width:44px;height:58px;object-fit:cover;border-radius:10px;border:2px solid #F472B6}.chr-sel b{color:var(--ink)}.ap-cr .ic.f,.st-ic.floor{background:rgba(52,211,153,.15);color:#6EE7B7}
+.chr{--g:#A3E635;--gd:#65A30D}
+.ch-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:14px}
+.ch-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border:0;border-radius:12px;background:none;color:var(--mute);font:700 15px inherit;font-family:inherit;cursor:pointer}.ch-tabs .lu{width:18px;height:18px}
+.ch-tabs button.on{background:rgba(163,230,53,.12);color:var(--g);box-shadow:inset 0 0 0 1px rgba(163,230,53,.35)}
+.ch-card{display:grid;gap:12px;padding:16px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid var(--line);margin-bottom:12px}
+.ch-h{margin:0;font-weight:800;font-size:15px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ch-h small{font-weight:500;color:var(--mute);font-size:12.5px}
+.ch-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;border-bottom:1px solid var(--line)}.ch-nav button{flex:none;border:0;background:none;color:var(--mute);font:600 13.5px inherit;font-family:inherit;padding:6px 10px 10px;cursor:pointer;border-bottom:2px solid transparent}.ch-nav button:hover{color:var(--ink)}.ch-nav button.on{color:var(--g);border-color:var(--g)}
+.ch-grp{display:grid;gap:8px;scroll-margin-top:90px}.ch-grp .st-sug{margin:0}
+.chr .st-sug button.on{background:rgba(163,230,53,.14);border-color:rgba(163,230,53,.55);color:var(--g)}
+.ch-up{position:relative;display:grid;place-items:center;min-height:120px;border:1.5px dashed var(--line);border-radius:16px;background:rgba(0,0,0,.2);cursor:pointer;overflow:hidden;text-align:center}
+.ch-up img{width:100%;max-height:260px;object-fit:contain;display:block}.ch-vid video{width:100%;max-height:340px;object-fit:contain;background:#000;display:block}
+.ch-ph{display:grid;justify-items:center;gap:4px;padding:16px;color:var(--mute)}.ch-ph .lu{width:26px;height:26px;color:var(--g)}.ch-ph b{color:var(--ink);font-size:15px}.ch-ph small{font-size:12.5px}
+.ch-dur{position:absolute;top:8px;inset-inline-start:8px;padding:3px 9px;border-radius:8px;background:rgba(0,0,0,.65);color:#fff;font:700 12px Inter,sans-serif}
+.ch-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ch-types button{display:grid;gap:3px;text-align:start;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;font-family:inherit}.ch-types button i{font-style:normal;letter-spacing:2px;color:var(--mute);font-weight:800}.ch-types button b{font-size:15px}.ch-types button small{color:var(--mute);font-size:11.5px;line-height:1.5}.ch-types button.on{border-color:var(--g);background:rgba(163,230,53,.08)}.ch-types button.on i,.ch-types button.on b{color:var(--g)}
+.chr textarea{width:100%;resize:vertical;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);padding:12px 14px;font:inherit}
+.ch-foot{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:18px;background:rgba(10,14,26,.92);backdrop-filter:blur(10px);border:1px solid var(--line);margin:0 0 16px}.ch-foot>span{color:var(--mute);font-size:13px}.ch-foot b{color:var(--ink)}
+.ch-go{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border:0;border-radius:14px;background:linear-gradient(135deg,#BEF264,#84CC16);color:#132100;font:800 15px inherit;font-family:inherit;cursor:pointer;box-shadow:0 10px 26px -10px rgba(163,230,53,.7)}.ch-go .lu{width:18px;height:18px}.ch-go em{font-style:normal;padding:2px 8px;border-radius:8px;background:rgba(0,0,0,.15);font-size:13px}.ch-go:disabled{opacity:.6;cursor:wait}
+.ch-res{display:grid;gap:12px;padding:14px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(163,230,53,.35);margin-bottom:16px}.ch-res img{width:100%;max-height:380px;object-fit:contain;border-radius:14px;background:#fff}
+.ch-res .nm{display:flex;align-items:center;gap:10px}.ch-res .nm input{flex:1;font:800 20px inherit;font-family:inherit;background:none;border:0;border-bottom:1px dashed var(--line);color:var(--ink);padding:4px 0}.ch-res .tg{display:flex;flex-wrap:wrap;gap:6px}.ch-res .tg span{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.06);font-size:12.5px;color:var(--mute)}
+.ch-res .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ch-res .bt button{height:44px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:700 14px inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}.ch-res .bt button.p{background:#fff;color:#111;border-color:#fff}.ch-res .bt .lu{width:16px;height:16px}
+.chr-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px}.chr-list .ch{position:relative;border-radius:16px;overflow:hidden;border:2px solid transparent;background:#fff;cursor:pointer;aspect-ratio:4/3}.chr-list .ch img{width:100%;height:100%;object-fit:contain;display:block}.chr-list .ch.on{border-color:var(--g);box-shadow:0 0 0 3px rgba(163,230,53,.25)}.chr-list .ch span{position:absolute;inset:auto 0 0;padding:16px 8px 6px;font-size:12.5px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff}.chr-list .ch button{position:absolute;top:6px;inset-inline-end:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}.chr-list .ch a{position:absolute;top:6px;inset-inline-start:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:13px;text-decoration:none}.chr-empty{grid-column:1/-1;color:var(--mute);font-size:14px;margin:0}
+.cv-row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;background:rgba(0,0,0,.2);border:1px solid var(--line)}.cv-row .th{position:relative;width:96px;flex:none;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#fff}.cv-row .th img{width:100%;height:100%;object-fit:contain}.cv-row b{display:block;font-size:15px}.cv-row small{color:var(--mute);font-size:12.5px}.cv-row .sp{flex:1}.cv-row button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center}.cv-row button .lu{width:16px;height:16px}
+.cv-tag{position:absolute;inset:auto 4px 4px auto;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.7);color:var(--g);font:700 10.5px Inter,sans-serif;direction:ltr}
+.cv-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cv-t{position:relative;width:84px;aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:rgba(0,0,0,.25)}.cv-t img{width:100%;height:100%;object-fit:cover}.cv-t .lb{position:absolute;inset:0 0 auto;padding:3px 5px;font-size:10.5px;background:linear-gradient(rgba(0,0,0,.7),transparent);color:#fff}.cv-t .x{position:absolute;top:3px;inset-inline-end:3px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:12px;z-index:1}
+.cv-add{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cv-add button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:11px;border:1px dashed var(--line);background:none;color:var(--ink);font:600 13px inherit;font-family:inherit;cursor:pointer}.cv-add button:hover{border-color:var(--g);color:var(--g)}
+.cv-pick{display:flex;gap:8px;overflow-x:auto;margin-top:10px}.cv-pick .ch{flex:none;width:120px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:2px solid transparent;background:#fff;cursor:pointer}.cv-pick .ch img{width:100%;height:100%;object-fit:contain}.cv-pick .ch.on{border-color:var(--g)}
+.ch-q{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ch-q button{display:grid;gap:2px;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;text-align:start;font-family:inherit}.ch-q b{font:800 18px Inter,sans-serif}.ch-q small{color:var(--mute);font-size:12.5px}.ch-q button.on{border-color:var(--g);background:rgba(163,230,53,.08)}.ch-q button.on b{color:var(--g)}
+@media(max-width:600px){.ch-types{grid-template-columns:1fr}.ch-foot{flex-direction:column;align-items:stretch}.ch-go{justify-content:center}}
 .studio.wide .st-in{max-width:1180px}
 .fl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .fl-grid label{display:grid;gap:5px;font-size:13px;color:var(--mute)}
@@ -1218,10 +1242,17 @@ html.light .vwrap .vp{color:#0F172A}
 html.light .mstat .mplay{background:rgba(15,23,42,0.156);color:#0F172A}
 html.light .ap-cr{background:rgba(15,23,42,0.039)}
 html.light .ap-cr:hover{background:rgba(15,23,42,0.091)}
-html.light .chr-box{background:rgba(15,23,42,0.039)}
-html.light .chr-list .ch{background:rgba(15,23,42,0.052)}
+html.light .ch-tabs{background:rgba(15,23,42,0.052)}
+html.light .ch-card{background:rgba(15,23,42,0.039)}
+html.light .ch-dur{color:#0F172A}
+html.light .ch-types button{background:rgba(15,23,42,0.039)}
+html.light .ch-res{background:rgba(15,23,42,0.052)}
+html.light .ch-res .tg span{background:rgba(15,23,42,0.078)}
+html.light .ch-res .bt button{background:rgba(15,23,42,0.065)}
 html.light .chr-list .ch button{color:#0F172A}
 html.light .chr-list .ch a{color:#0F172A}
+html.light .cv-t .x{color:#0F172A}
+html.light .ch-q button{background:rgba(15,23,42,0.039)}
 html.light .fl-grid input,html.light .fl-grid select{background:rgba(15,23,42,0.065)}
 html.light .fl-grid select option{background:#FFFFFF;color:#0F172A}
 html.light .fl-open{background:rgba(15,23,42,0.039)}
@@ -1705,24 +1736,32 @@ Authorization: Bearer sk_suhayl_••••
         <p class="st-empty" id="stEmpty">ما سويت شي للحين — اكتب وصف فوق واضغط «أنشئ».</p>
         </div>
         <div class="chr" id="chr" hidden>
-          <section class="chr-box">
-            <h3><span class="chr-n">1</span> صمّم شخصيتك</h3>
-            <label class="dec-up" id="chUp"><input type="file" id="chFile" accept="image/*" hidden><img id="chImg" alt="" hidden><span class="dec-ph"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><b>صورتك (اختياري)</b><small>نحوّلك أنت لشخصية بنفس ملامحك — أو خلها فاضية ونصمم من الوصف</small></span><button type="button" class="dec-x" id="chX" hidden aria-label="شيل الصورة">×</button></label>
-            <div class="dec-g"><p>الستايل</p><div class="st-sug" id="chSty"></div></div>
-            <div id="chOpts"></div>
-            <textarea id="chDesc" rows="2" maxlength="400" placeholder="تفاصيل زيادة (اختياري): مبتسم، يلبس نظارة، يحمل جوال، لون الثوب كحلي…"></textarea>
-            <button type="button" class="st-go" id="chGo"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/><path d="M10 7h.01"/><path d="M14 7h.01"/><path d="M10 10a2.5 2.5 0 0 0 4 0"/></svg><span>صمّم الشخصية · 5 نقاط</span></button>
-          </section>
-          <p class="ap-lbl st-lbl">شخصياتي</p><div class="chr-list" id="chList"></div>
-          <section class="chr-box">
-            <h3><span class="chr-n">2</span> مقطع فيك بالشخصية</h3>
-            <p class="st-note">صوّر نفسك مقطع قصير، واختر شخصية من «شخصياتي»، ونركّبها مكانك بنفس حركتك وتعابيرك.</p>
-            <label class="dec-up" id="cvUp"><input type="file" id="cvFile" accept="video/*" hidden><video id="cvVid" muted playsinline loop hidden></video><span class="dec-ph"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><b>ارفع مقطعك</b><small>لين 10 ثواني وحجم 15 ميقا — استخدم مقاطعك أنت بس</small></span><button type="button" class="dec-x" id="cvX" hidden aria-label="شيل المقطع">×</button></label>
-            <div class="chr-sel" id="cvSel"></div>
-            <textarea id="cvNote" rows="2" maxlength="300" placeholder="ملاحظات (اختياري): غيّر الخلفية لشارع ليلي، خلّ الإضاءة ذهبية…"></textarea>
-            <button type="button" class="st-go" id="cvGo"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span>ركّب الشخصية · 25 نقطة</span></button>
-          </section>
-          <p class="ap-lbl st-lbl" id="chGalL" hidden>مقاطعي بالشخصيات</p><div class="st-grid" id="chGrid"></div>
+          <div class="ch-tabs" role="tablist"><button type="button" data-cht="char" class="on"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>شخصية</span></button><button type="button" data-cht="motion"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></svg><span>حركة</span></button></div>
+          <div id="chPaneChar">
+            <section class="ch-card">
+              <div class="ch-nav" id="chNav"></div>
+              <div class="ch-grp" data-g="الصورة"><p class="ch-h">صورتك <small>اختياري — نحوّلك أنت لشخصية</small></p>
+                <label class="ch-up" id="chUp"><input type="file" id="chFile" accept="image/*" hidden><img id="chImg" alt="" hidden><span class="ch-ph"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><b>ارفع صورتك</b><small>أو خلها فاضية ونصمم من الاختيارات</small></span><button type="button" class="dec-x" id="chX" hidden aria-label="شيل الصورة">×</button></label></div>
+              <div class="ch-grp" data-g="النوع"><p class="ch-h">نوع الشخصية</p><div class="ch-types" id="chType"></div></div>
+              <div class="ch-grp" data-g="الستايل"><p class="ch-h">الستايل</p><div class="st-sug" id="chSty"></div></div>
+              <div id="chOpts"></div>
+              <div class="ch-grp" data-g="تفاصيل"><p class="ch-h">تفاصيل زيادة <small>اختياري</small></p><textarea id="chDesc" rows="2" maxlength="400" placeholder="مثلاً: يلبس نظارة، شنب كثيف عريض، يحمل جوال…"></textarea></div>
+            </section>
+            <div class="ch-foot"><span>صورة للوجه والجسم كامل · <b>5 نقاط</b></span><button type="button" class="ch-go" id="chGo"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/></svg><span>اصنع الشخصية</span></button></div>
+            <div id="chRes"></div>
+            <p class="ap-lbl st-lbl">مكتبتي</p><div class="chr-list" id="chList"></div>
+          </div>
+          <div id="chPaneMotion" hidden>
+            <section class="ch-card"><p class="ch-h">مقطع الحركة <small>صوّر نفسك، والحركة تنقل كما هي</small></p>
+              <label class="ch-up ch-vid" id="cvUp"><input type="file" id="cvFile" accept="video/*" hidden><video id="cvVid" muted playsinline loop hidden></video><span class="ch-dur" id="cvDur" hidden></span><span class="ch-ph"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><b>ارفع مقطعك</b><small>لين 10 ثواني — استخدم مقاطعك أنت بس</small></span><button type="button" class="dec-x" id="cvX" hidden aria-label="شيل المقطع">×</button></label></section>
+            <section class="ch-card"><p class="ch-h">الصور <small>كل صورة لها رقم، وتقدر تذكره في التعليمات</small></p>
+              <div id="cvRefs"></div><input type="file" id="cvRefFile" accept="image/*" hidden></section>
+            <section class="ch-card"><p class="ch-h">التعليمات <small>اختياري</small></p>
+              <textarea id="cvNote" rows="3" maxlength="300" placeholder="مثلاً: غيّر الشخصية الرئيسية للصورة 1، والمنتج اللي في يده للصورة 2، والمكان للصورة 3"></textarea></section>
+            <section class="ch-card"><p class="ch-h">الجودة</p><div class="ch-q" id="cvQ"></div></section>
+            <div class="ch-foot"><span id="cvCost"></span><button type="button" class="ch-go" id="cvGo"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>إنشاء</span><em id="cvPts"></em></button></div>
+            <p class="ap-lbl st-lbl" id="chGalL" hidden>مقاطعي</p><div class="st-grid" id="chGrid"></div>
+          </div>
         </div>
         <div class="flr" id="flr" hidden>
           <div id="flrHome">
@@ -2194,7 +2233,7 @@ const PLANS = [
 const QUAL = [
   { n: "الصور", ic: "img", note: "تختار الجودة، والعادية مجانية 4 صور يومياً", lv: [["احترافية", 5], ["فائقة", 12]] },
   { n: "الديكور والمجسّم 3D", ic: "img", note: "تختار الجودة قبل التصميم", lv: [["عادية", 5], ["احترافية", 8], ["فائقة", 12]] },
-  { n: "الشخصيات", ic: "img", note: "تصمّم شخصيتك وتركّبها مكانك في مقطعك", lv: [["تصميم شخصية", 5], ["تركيبها على مقطعك", 25]] },
+  { n: "الشخصيات", ic: "img", note: "تصمّم شخصيتك وتركّبها مكانك في مقطعك (10 ثواني بـ20 أو 30)", lv: [["تصميم شخصية", 5], ["مقطع 480p لكل ثانية", 2], ["مقطع 720p لكل ثانية", 3]] },
   { n: "المقاطع (5 ثواني)", ic: "clap", note: "تختار الدقة قبل ما تسوي المقطع", lv: [["480p", 8], ["720p HD", 15], ["1080p Full HD", 35]] },
 ];
 const COSTS = [];
@@ -4016,40 +4055,63 @@ if (CONFIG.trialEnabled) {
   });
   /* ---------- الأدوار 3D: مخطط الدور + مجسّم + تصميم كل غرفة ---------- */
   // محرك 3D صغير مكتوب هنا (بدون مكتبات خارجية) — يرسم بس لما يتحرك شي، عشان ما يتعب الجهاز
-  /* ===== الشخصيات: تصميم شخصية + تركيبها على مقطع المستخدم ===== */
+  /* ===== استوديو الشخصيات: «شخصية» تصمّم، و«حركة» تركّب الشخصية/المنتج/المكان على مقطعك ===== */
   const CHR = (() => {
-    const STY = [["كرتون 3D", "high quality 3D animated feature film character, soft studio lighting, smooth stylized shapes, expressive eyes"], ["أنمي", "anime style character, clean line art, cel shading, vibrant colors"], ["كرتون مسطح", "flat 2D cartoon illustration character, bold clean outlines, simple shapes, bright colors"], ["واقعي", "photorealistic character, cinematic lighting, high detail"], ["صلصال", "claymation character, handmade clay texture, stop-motion look"], ["ألوان مائية", "watercolor illustrated character, soft painted textures"]];
-    let L = []; try { L = JSON.parse(localStorage.getItem("ai_chars") || "[]"); } catch (e) {}
-    const saveL = () => { try { localStorage.setItem("ai_chars", JSON.stringify(L.slice(0, 40))); } catch (e) {} };
-    // اختيارات جاهزة للملامح والسمات (يختار بدل ما يكتب)
+    const SV = d => `<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const I_SWAP = SV('<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>'), I_X = SV('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'), I_PLUS = SV('<path d="M5 12h14"/><path d="M12 5v14"/>'), I_WAND = SV('<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/>'), I_USE = SV('<path d="M20 6 9 17l-5-5"/>');
+    const STY = [["كرتون 3D", "high quality 3D animated feature film character, soft studio lighting, smooth stylized shapes, expressive eyes"], ["واقعي", "photorealistic real-looking person, natural skin texture, studio photo"], ["أنمي", "anime style character, clean line art, cel shading, vibrant colors"], ["كرتون مسطح", "flat 2D cartoon illustration character, bold clean outlines, simple shapes"], ["صلصال", "claymation character, handmade clay texture, stop-motion look"], ["ألوان مائية", "watercolor illustrated character, soft painted textures"]];
+    const TYPES = [["عادي", "—", "ملامح طبيعية متناسقة", "natural, balanced and realistic proportions"], ["جريء", "— —", "ملامح لافتة وستايل قوي", "bold striking features and a strong stylish look"], ["جنوني", "— — —", "كاريكاتير مضحك ومبالغ", "a funny exaggerated caricature with quirky oversized features and a memorable silly look"]];
     const OPT = [
       ["الشخص", [["رجل", "an adult man"], ["امرأة", "an adult woman"], ["ولد", "a young boy about 9 years old"], ["بنت", "a young girl about 9 years old"], ["شاب", "a young man in his early 20s"], ["جد", "an elderly grandfather"], ["جدة", "an elderly grandmother"]]],
       ["البنية", [["نحيف", "slim build"], ["متوسط", "average build"], ["رياضي", "athletic muscular build"], ["ممتلئ", "chubby full build"], ["طويل", "tall"], ["قصير", "short"]]],
       ["البشرة", [["فاتحة", "fair skin"], ["حنطية", "olive wheat-toned skin"], ["سمراء", "tan brown skin"], ["داكنة", "dark skin"]]],
-      ["الشعر", [["قصير", "short neat hair"], ["طويل", "long hair"], ["مجعّد", "curly hair"], ["أصلع", "bald head"], ["غترة وعقال", "wearing a white ghutra with black agal on the head"], ["شماغ أحمر", "wearing a red-and-white shemagh on the head"], ["حجاب", "wearing a modest hijab"]]],
-      ["اللحية", [["بدون", "clean-shaven"], ["خفيفة", "light stubble beard"], ["كاملة", "full neat beard"], ["شنب", "mustache"]]],
+      ["الشعر", [["قصير", "short neat hair"], ["طويل", "long hair"], ["مجعّد", "curly hair"], ["بوب أباجورة", "a thick round bowl-cut hairstyle"], ["أصلع", "bald head"], ["غترة وعقال", "wearing a white ghutra with black agal"], ["شماغ أحمر", "wearing a red-and-white shemagh"], ["حجاب", "wearing a modest hijab"]]],
+      ["لون الشعر", [["أسود", "black hair"], ["بني", "brown hair"], ["أشقر", "blonde hair"], ["أحمر", "red hair"], ["رمادي", "grey hair"], ["أبيض", "white hair"]]],
+      ["اللحية", [["بدون", "clean-shaven"], ["خفيفة", "light stubble beard"], ["كاملة", "full neat beard"], ["شنب كثيف", "a thick wide mustache"]]],
       ["اللبس", [["ثوب", "a white Saudi thobe"], ["عباية", "an elegant black abaya"], ["كاجوال", "casual t-shirt and jeans"], ["رسمي", "a formal suit"], ["رياضي", "sportswear and sneakers"], ["زي مدرسي", "a school uniform"], ["بشت", "a brown bisht cloak over a white thobe"]]],
     ];
-    const st = { sty: STY[0][0], img: "", sel: null, vid: "", ratio: "9:16", opt: {} };
-    const optTxt = () => OPT.map(([g, xs]) => { const v = st.opt[g]; const x = v && xs.find(q => q[0] === v); return x ? x : null; }).filter(Boolean);
+    const NAMES = ["حمود", "سعود", "فهد", "نوف", "ريم", "جود", "سلمان", "لولو", "بندر", "شهد", "عزوز", "مشاري"];
+    const RATE = { "480p": 2, "720p": 3 };
+    let L = []; try { L = JSON.parse(localStorage.getItem("ai_chars") || "[]"); } catch (e) {}
+    const saveL = () => { try { localStorage.setItem("ai_chars", JSON.stringify(L.slice(0, 40))); } catch (e) {} };
+    const st = { tab: "char", sty: STY[0][0], type: TYPES[0][0], img: "", sel: null, last: null, vid: "", dur: 0, ratio: "9:16", opt: {}, useChar: true, refs: [], q: "480p", pick: false, slot: "" };
+    const optSel = () => OPT.map(([g, xs]) => { const v = st.opt[g]; return v ? xs.find(q => q[0] === v) : null; }).filter(Boolean);
     const pts = j => { if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); if (j.cost) toast(`انخصم ${j.cost} نقطة · باقي ${fmtN(j.points)} نقطة`, "info"); } };
+    const ROLE = { product: ["📦", "منتج"], place: ["🏞️", "المكان"], object: ["🚗", "شي ثاني"] };
+    const secs = () => Math.max(3, Math.min(10, Math.round(st.dur || 5)));
     const draw = async () => {
+      document.querySelectorAll("[data-cht]").forEach(b => b.classList.toggle("on", b.dataset.cht === st.tab));
+      $("chPaneChar").hidden = st.tab !== "char"; $("chPaneMotion").hidden = st.tab !== "motion";
+      // شخصية
+      $("chNav").innerHTML = ["الصورة", "النوع", "الستايل", ...OPT.map(o => o[0]), "تفاصيل"].map(g => `<button type="button" data-chn="${esc(g)}">${esc(g)}</button>`).join("");
+      $("chType").innerHTML = TYPES.map(t => `<button type="button" data-chty="${esc(t[0])}" class="${st.type === t[0] ? "on" : ""}"><i>${t[1]}</i><b>${esc(t[0])}</b><small>${esc(t[2])}</small></button>`).join("");
       $("chSty").innerHTML = STY.map(x => `<button type="button" data-chs class="${st.sty === x[0] ? "on" : ""}">${esc(x[0])}</button>`).join("");
-      $("chOpts").innerHTML = OPT.map(([g, xs]) => `<div class="dec-g"><p>${esc(g)}</p><div class="st-sug">${xs.map(x => `<button type="button" data-cho="${esc(g)}" class="${st.opt[g] === x[0] ? "on" : ""}">${esc(x[0])}</button>`).join("")}</div></div>`).join("");
-      $("chImg").hidden = !st.img; if (st.img) $("chImg").src = st.img; $("chUp").querySelector(".dec-ph").hidden = !!st.img; $("chX").hidden = !st.img;
+      $("chOpts").innerHTML = OPT.map(([g, xs]) => `<div class="ch-grp" data-g="${esc(g)}"><p class="ch-h">${esc(g)}</p><div class="st-sug">${xs.map(x => `<button type="button" data-cho="${esc(g)}" class="${st.opt[g] === x[0] ? "on" : ""}">${esc(x[0])}</button>`).join("")}</div></div>`).join("");
+      $("chImg").hidden = !st.img; if (st.img) $("chImg").src = st.img; $("chUp").querySelector(".ch-ph").hidden = !!st.img; $("chX").hidden = !st.img;
       if (st.sel && !L.some(c => c.id === st.sel)) st.sel = null;
       if (!st.sel && L[0]) st.sel = L[0].id;
-      const rows = await Promise.all(L.map(async c => ({ c, d: await idb.get(c.id) })));
-      $("chList").innerHTML = rows.filter(r => r.d).map(({ c, d }) => `<div class="ch${st.sel === c.id ? " on" : ""}" data-chp="${c.id}" title="اختر هذي الشخصية للمقطع"><img src="${d}" alt=""><span>${esc(c.sty)}</span><a href="${d}" download="suhaylai-character.png" aria-label="تحميل" title="تحميل">⬇</a><button type="button" data-chd="${c.id}" aria-label="حذف">×</button></div>`).join("") || `<p class="chr-empty">ما عندك شخصيات للحين — صمّم أول شخصية فوق.</p>`;
-      const sel = rows.find(r => r.c.id === st.sel);
-      $("cvSel").innerHTML = sel && sel.d ? `<img src="${sel.d}" alt=""><span>الشخصية المختارة: <b>${esc(sel.c.sty)}</b> — اضغط على أي شخصية فوق عشان تغيّرها</span>` : `<span>صمّم شخصية أول، وتطلع هنا</span>`;
-      const v = $("cvVid"); v.hidden = !st.vid; if (st.vid && v.src !== st.vid) { v.src = st.vid; v.play().catch(() => {}); } if (!st.vid) v.removeAttribute("src"); $("cvUp").querySelector(".dec-ph").hidden = !!st.vid; $("cvX").hidden = !st.vid;
+      const rows = (await Promise.all(L.map(async c => ({ c, d: await idb.get(c.id) })))).filter(r => r.d);
+      const last = st.last && rows.find(r => r.c.id === st.last);
+      $("chRes").innerHTML = last ? `<div class="ch-res"><img src="${last.d}" alt=""><div class="nm"><input data-chname="${last.c.id}" value="${esc(last.c.name || "")}" maxlength="20" aria-label="اسم الشخصية"></div>${last.c.tags && last.c.tags.length ? `<div class="tg">${last.c.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}<div class="bt"><button type="button" class="p" data-chuse="${last.c.id}">${I_USE}استخدم الشخصية</button><button type="button" data-chre>${I_WAND}إعادة الإنشاء</button></div></div>` : "";
+      $("chList").innerHTML = rows.map(({ c, d }) => `<div class="ch${st.sel === c.id ? " on" : ""}" data-chp="${c.id}"><img src="${d}" alt=""><span>${esc(c.name || c.sty)}</span><a href="${d}" download="suhaylai-${esc(c.name || "character")}.png" aria-label="تحميل" title="تحميل">⬇</a><button type="button" data-chd="${c.id}" aria-label="حذف">×</button></div>`).join("") || `<p class="chr-empty">ما عندك شخصيات للحين — اختر الملامح فوق واضغط «اصنع الشخصية».</p>`;
+      // حركة
+      const sel = rows.find(r => r.c.id === st.sel), useC = st.useChar && sel;
+      let n = 0; const tag = () => `<span class="cv-tag">@image${++n}</span>`;
+      $("cvRefs").innerHTML = (useC ? `<div class="cv-row"><div class="th"><img src="${sel.d}" alt="">${tag()}</div><div><b>${esc(sel.c.name || sel.c.sty)}</b><small>تاخذ الدور الرئيسي في المقطع</small></div><span class="sp"></span><button type="button" data-cvpick title="غيّر الشخصية">${I_SWAP}</button><button type="button" data-cvnochar title="بدون شخصية">${I_X}</button></div>` : "")
+        + (st.pick || (st.useChar && !sel) ? `<div class="cv-pick">${rows.map(({ c, d }) => `<div class="ch${st.sel === c.id ? " on" : ""}" data-cvsel="${c.id}"><img src="${d}" alt=""></div>`).join("") || `<p class="chr-empty">صمّم شخصية من تبويب «شخصية» أول</p>`}</div>` : "")
+        + (st.refs.length ? `<div class="cv-thumbs">${st.refs.map((r, i) => `<div class="cv-t"><img src="${r.img}" alt=""><span class="lb">${ROLE[r.role][0]} ${ROLE[r.role][1]}</span>${tag()}<button type="button" class="x" data-refx="${i}" aria-label="شيل">×</button></div>`).join("")}</div>` : "")
+        + `<div class="cv-add">${!useC ? `<button type="button" data-cvaddchar>${I_PLUS}أضف شخصية</button>` : ""}${st.refs.length < 3 ? Object.keys(ROLE).map(k => `<button type="button" data-cvadd="${k}">${I_PLUS}${ROLE[k][0]} ${ROLE[k][1]}</button>`).join("") : ""}</div>`;
+      $("cvQ").innerHTML = Object.keys(RATE).map(k => `<button type="button" data-cvq="${k}" class="${st.q === k ? "on" : ""}"><b>${k}</b><small>${RATE[k]} نقاط لكل ثانية</small></button>`).join("");
+      const cost = secs() * RATE[st.q];
+      $("cvCost").innerHTML = st.vid ? `${secs()} ث من المقطع × ${RATE[st.q]} نقاط` : "ارفع مقطعك أول"; $("cvPts").textContent = cost;
+      const v = $("cvVid"); v.hidden = !st.vid; if (st.vid && v.src !== st.vid) { v.src = st.vid; v.play().catch(() => {}); } if (!st.vid) v.removeAttribute("src");
+      $("cvUp").querySelector(".ch-ph").hidden = !!st.vid; $("cvX").hidden = !st.vid; $("cvDur").hidden = !st.vid; $("cvDur").textContent = st.dur ? st.dur.toFixed(1) + " ث" : "";
       const items = GAL.filter(g => g.char);
       $("chGalL").hidden = !items.length; $("chGrid").innerHTML = "";
       items.forEach(g => { const w = document.createElement("div"); w.innerHTML = mediaHTML(g); const fig = w.firstChild; $("chGrid").appendChild(fig); bindMedia({ querySelector: () => fig }, { media: g }, galSave); });
     };
     const readFile = f => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => res(""); fr.readAsDataURL(f); });
-    // مقاطع الجوال ثقيلة: نصغّرها في المتصفح لـ720p (بدون صوت) قبل الرفع، عشان ترفع بسرعة حتى على النت الضعيف
+    // مقاطع الجوال ثقيلة: نصغّرها في المتصفح لـ720p (بدون صوت) قبل الرفع
     const shrinkVideo = (f, onP) => new Promise(res => {
       const mime = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
       if (!mime) return res(null);
@@ -4077,10 +4139,10 @@ if (CONFIG.trialEnabled) {
       URL.revokeObjectURL(url);
       if (!meta) return toast("ما قدرنا نفتح المقطع، جرّب مقطع ثاني", "info");
       if (meta.d > 10.5) return toast(`المقطع ${Math.round(meta.d)} ثانية — لازم يكون لين 10 ثواني. قصّه وارجع ارفعه`, "info");
-      st.ratio = meta.w > meta.h * 1.2 ? "16:9" : meta.h > meta.w * 1.2 ? "9:16" : "1:1";
+      st.ratio = meta.w > meta.h * 1.2 ? "16:9" : meta.h > meta.w * 1.2 ? "9:16" : "1:1"; st.dur = meta.d;
       let blob = f;
       if (f.size > 4 * 1024 * 1024) {
-        const ph = $("cvUp").querySelector(".dec-ph b"), old = ph.textContent;
+        const ph = $("cvUp").querySelector(".ch-ph b"), old = ph.textContent;
         ph.textContent = "نجهّز المقطع…"; $("cvGo").disabled = true;
         const sm = await shrinkVideo(f, p => { ph.textContent = `نجهّز المقطع… ${p}%`; }).catch(() => null);
         ph.textContent = old; $("cvGo").disabled = false;
@@ -4089,49 +4151,63 @@ if (CONFIG.trialEnabled) {
       if (blob.size > 15 * 1024 * 1024) return toast("المقطع كبير — لين 15 ميقا. صوّره بدقة 720p أو قصّه", "info");
       st.vid = await readFile(blob); draw();
     });
-    $("cvX").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); st.vid = ""; draw(); });
+    $("cvX").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); st.vid = ""; st.dur = 0; draw(); });
+    $("cvRefFile").addEventListener("change", async e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f || !st.slot) return; if (!/^image\//.test(f.type)) return toast("اختر صورة", "info"); const raw = await readFile(f); if (raw) st.refs.push({ role: st.slot, img: await shrink(raw, 1024) }); draw(); });
     $("chr").addEventListener("click", e => {
-      const s = e.target.closest("[data-chs]"); if (s) { st.sty = s.textContent; return draw(); }
-      const o = e.target.closest("[data-cho]"); if (o) { const g = o.dataset.cho; st.opt[g] = st.opt[g] === o.textContent ? undefined : o.textContent; return draw(); }
-      const d = e.target.closest("[data-chd]"); if (d) { e.stopPropagation(); if (!confirm("تحذف هذي الشخصية؟")) return; L = L.filter(c => c.id !== d.dataset.chd); saveL(); return draw(); }
-      if (e.target.closest("a[download]")) return;
-      const c = e.target.closest("[data-chp]"); if (c) { st.sel = c.dataset.chp; draw(); }
+      const t = e.target;
+      const tb = t.closest("[data-cht]"); if (tb) { st.tab = tb.dataset.cht; return draw(); }
+      const nv = t.closest("[data-chn]"); if (nv) { const g = $("chr").querySelector(`.ch-grp[data-g="${nv.dataset.chn}"]`); if (g) g.scrollIntoView({ behavior: "smooth", block: "start" }); $("chNav").querySelectorAll("button").forEach(b => b.classList.toggle("on", b === nv)); return; }
+      const ty = t.closest("[data-chty]"); if (ty) { st.type = ty.dataset.chty; return draw(); }
+      const s = t.closest("[data-chs]"); if (s) { st.sty = s.textContent; return draw(); }
+      const o = t.closest("[data-cho]"); if (o) { const g = o.dataset.cho; st.opt[g] = st.opt[g] === o.textContent ? undefined : o.textContent; return draw(); }
+      const d = t.closest("[data-chd]"); if (d) { e.stopPropagation(); if (!confirm("تحذف هذي الشخصية؟")) return; L = L.filter(c => c.id !== d.dataset.chd); if (st.last === d.dataset.chd) st.last = null; saveL(); return draw(); }
+      if (t.closest("a[download]")) return;
+      const u = t.closest("[data-chuse]"); if (u) { st.sel = u.dataset.chuse; st.useChar = true; st.tab = "motion"; draw(); return $("chr").scrollIntoView({ behavior: "smooth" }); }
+      if (t.closest("[data-chre]")) return $("chGo").click();
+      const c = t.closest("[data-chp]"); if (c) { st.sel = c.dataset.chp; st.last = c.dataset.chp; st.useChar = true; return draw(); }
+      if (t.closest("[data-cvpick]") || t.closest("[data-cvaddchar]")) { st.pick = !st.pick || !!t.closest("[data-cvaddchar]"); st.useChar = true; return draw(); }
+      const cs = t.closest("[data-cvsel]"); if (cs) { st.sel = cs.dataset.cvsel; st.useChar = true; st.pick = false; return draw(); }
+      if (t.closest("[data-cvnochar]")) { st.useChar = false; st.pick = false; return draw(); }
+      const ad = t.closest("[data-cvadd]"); if (ad) { st.slot = ad.dataset.cvadd; return $("cvRefFile").click(); }
+      const rx = t.closest("[data-refx]"); if (rx) { st.refs.splice(+rx.dataset.refx, 1); return draw(); }
+      const q = t.closest("[data-cvq]"); if (q) { st.q = q.dataset.cvq; return draw(); }
     });
+    $("chr").addEventListener("change", e => { const n = e.target.closest("[data-chname]"); if (n) { const c = L.find(x => x.id === n.dataset.chname); if (c) { c.name = n.value.trim().slice(0, 20); saveL(); } } });
     $("chGo").addEventListener("click", async () => {
       if (!phone) return; const btn = $("chGo"), sp = btn.querySelector("span"), old = sp.textContent, desc = $("chDesc").value.trim();
-      const tr = optTxt();
-      if (!st.img && desc.length < 3 && !tr.length) { toast("اختر ملامح الشخصية أو اكتب وصف", "info"); return $("chDesc").focus(); }
-      const sty = STY.find(x => x[0] === st.sty) || STY[0];
-      const trEn = tr.length ? ` The character: ${tr.map(x => x[1]).join(", ")}.` : "", trAr = tr.map(x => x[0]).join("، ");
-      const scene = `Character design: one single character, full body from head to feet, standing and facing the camera, relaxed neutral pose, centered, plain soft light-gray studio background, nothing else in the scene. Style: ${sty[1]}.${trEn}${st.img ? " Base the character's face, hair, skin tone, age and features on the person in the reference photo so it clearly looks like them, transformed into this style." : ""} Clean, consistent design that can be animated. No text, no watermark.`;
+      const tr = optSel();
+      if (!st.img && desc.length < 3 && !tr.length) { toast("اختر ملامح الشخصية أو اكتب تفاصيل", "info"); return; }
+      const sty = STY.find(x => x[0] === st.sty) || STY[0], ty = TYPES.find(x => x[0] === st.type) || TYPES[0];
+      const trEn = tr.length ? ` The character: ${tr.map(x => x[1]).join(", ")}.` : "";
+      const scene = `Character model sheet of ONE single original character on a plain white background, two panels side by side: on the LEFT a large close-up portrait of the face and head (front view, neutral expression, sharp facial details); on the RIGHT the same character full body from head to feet, standing straight facing the camera in a relaxed pose, showing the complete outfit and shoes. Exactly the same character in both panels. Style: ${sty[1]}. Personality of the design: ${ty[3]}.${trEn}${st.img ? " Base the character's face, hair, skin tone, age and features on the person in the reference photo so it clearly looks like them, transformed into this style." : ""} Even soft studio lighting, no props, no extra characters, no text, no labels, no watermark.`;
+      const tags = [st.type, st.sty, ...tr.map(x => x[0])], full = [tr.map(x => x[0]).join("، "), desc].filter(Boolean).join("، ");
       btn.disabled = true; sp.textContent = "يصمّم… (دقيقة تقريباً)";
-      const full = [trAr, desc].filter(Boolean).join("، ");
-      const { ok, j } = await mediaFetch({ action: "image", prompt: full || "شخصية من صورتي", scene, note: desc, ratio: "9:16", quality: "pro", purpose: "char", ...(st.img ? { ref: st.img } : {}) }).catch(() => ({ ok: false, j: {} }));
+      const { ok, j } = await mediaFetch({ action: "image", prompt: full || "شخصية من صورتي", scene, note: desc, ratio: "16:9", quality: "pro", purpose: "char", ...(st.img ? { ref: st.img } : {}) }).catch(() => ({ ok: false, j: {} }));
       btn.disabled = false; sp.textContent = old;
       if (ok && j.data) {
         const id = "ch" + Date.now().toString(36); await idb.put(id, j.data);
-        L.unshift({ id, sty: st.sty, desc: full, at: Date.now() }); saveL(); st.sel = id; pts(j); draw();
-        GAL.unshift({ type: "image", id, ratio: "9:16", prompt: `شخصية · ${st.sty}${full ? " · " + full : ""}`, base: full }); galSave();
-        toast("جاهزة 🎉 اختارها وارفع مقطعك تحت عشان نركّبها مكانك", "info");
+        const name = NAMES[Math.floor(Math.random() * NAMES.length)];
+        L.unshift({ id, name, sty: st.sty, type: st.type, desc: full, tags, at: Date.now() }); saveL(); st.sel = id; st.last = id; pts(j); await draw();
+        GAL.unshift({ type: "image", id, ratio: "16:9", prompt: `شخصية ${name} · ${st.sty}${full ? " · " + full : ""}`, base: full }); galSave();
+        $("chRes").scrollIntoView({ behavior: "smooth", block: "center" });
       } else { authErr(j); toast(window.__qErr(j) || errs[j.error] || "تعذّر التصميم، حاول مرة ثانية.", "info"); }
     });
     $("cvGo").addEventListener("click", async () => {
       if (!phone) return; const btn = $("cvGo"), sp = btn.querySelector("span"), old = sp.textContent;
-      if (!st.sel) return toast("صمّم شخصية أو اختر وحدة أول", "info");
       if (!st.vid) return toast("ارفع مقطعك أول", "info");
-      const cimg = await idb.get(st.sel); if (!cimg) return toast("ما لقينا صورة الشخصية", "info");
-      const note = $("cvNote").value.trim();
+      const useC = st.useChar && !!st.sel;
+      if (!useC && !st.refs.length) return toast("أضف شخصية أو منتج أو مكان", "info");
+      const cimg = useC ? await idb.get(st.sel) : ""; if (useC && !cimg) return toast("ما لقينا صورة الشخصية", "info");
+      const note = $("cvNote").value.trim(), cc = useC ? L.find(x => x.id === st.sel) : null, cdesc = cc ? `${cc.sty}${cc.desc ? "، " + cc.desc : ""}` : "";
       btn.disabled = true; sp.textContent = "يرفع المقطع…";
-      const t1 = setTimeout(() => { sp.textContent = "يرسله للذكاء… (ممكن دقيقة)"; }, 8000);
-      const cc = L.find(x => x.id === st.sel), cdesc = cc ? `${cc.sty}${cc.desc ? "، " + cc.desc : ""}` : "";
-      const { ok, j } = await mediaFetch({ action: "char_video", prompt: note || "ركّب الشخصية", ratio: st.ratio, video: st.vid, char: await shrink(cimg, 1024), desc: cdesc }).catch(() => ({ ok: false, j: {} }));
+      const t1 = setTimeout(() => { sp.textContent = "يرسله للذكاء…"; }, 8000);
+      const { ok, j } = await mediaFetch({ action: "char_video", prompt: note || "عدّل المقطع", ratio: st.ratio, video: st.vid, secs: secs(), cq: st.q, ...(useC ? { char: await shrink(cimg, 1280), desc: cdesc } : {}), refs: st.refs }).catch(() => ({ ok: false, j: {} }));
       clearTimeout(t1); btn.disabled = false; sp.textContent = old;
       if (ok && j.job) {
-        const c = L.find(x => x.id === st.sel);
-        GAL.unshift({ type: "video", job: j.job, status: "pending", ratio: st.ratio, prompt: `مقطعي بشخصية ${c ? c.sty : ""}${note ? " · " + note : ""}`, base: note, char: 1 }); galSave();
-        pts(j); st.vid = ""; $("cvNote").value = ""; draw();
-        toast("بدأ التركيب 🎬 ياخذ من دقيقتين إلى 5 دقائق، ويطلع تحت", "info");
-      } else { authErr(j); toast(j.error === "video_subs" ? "تركيب الشخصيات للمشتركين 🌟" : j.error === "bad_video" ? "المقطع ما انقرأ، جرّب مقطع MP4 أصغر" : window.__qErr(j) || (j.error === "media_failed" ? `ما قدرنا نركّب الشخصية الحين (رمز ${j.detail || "؟"}) — رجّعنا نقاطك. جرّب مقطع أقصر أو شخصية بصورة وحدة من الأمام.` : errs[j.error]) || "تعذّر التركيب، حاول مرة ثانية.", "info"); }
+        GAL.unshift({ type: "video", job: j.job, status: "pending", ratio: st.ratio, prompt: [cc ? "شخصية " + (cc.name || cc.sty) : "", ...st.refs.map(r => ROLE[r.role][1]), note].filter(Boolean).join(" · ") || "مقطع معدّل", base: note, char: 1 }); galSave();
+        pts(j); st.vid = ""; st.dur = 0; st.refs = []; $("cvNote").value = ""; draw();
+        toast("بدأ 🎬 ياخذ من دقيقتين إلى 5 دقائق، ويطلع تحت في «مقاطعي»", "info");
+      } else { authErr(j); toast(j.error === "video_subs" ? "هذي الميزة للمشتركين 🌟" : j.error === "bad_video" ? "المقطع ما انقرأ، جرّب مقطع MP4 أصغر" : window.__qErr(j) || (j.error === "media_failed" ? `ما قدرنا نسوي المقطع الحين (رمز ${j.detail || "؟"}) — رجّعنا نقاطك.` : errs[j.error]) || "تعذّر، حاول مرة ثانية.", "info"); }
     });
     return { open: () => draw() };
   })();
