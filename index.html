@@ -808,7 +808,8 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .dec-ph{display:grid;justify-items:center;gap:4px;padding:18px;color:var(--mute)}.dec-ph .lu{width:28px;height:28px;color:#F5C77A}.dec-ph b{color:var(--ink);font-size:15px}.dec-ph small{font-size:12.5px}
 .dec-up img{width:100%;max-height:280px;object-fit:cover;display:block}
 .dec-x{position:absolute;top:8px;inset-inline-end:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;line-height:1;cursor:pointer}
-.dec-g p{margin:0 0 2px;font-size:13px;color:var(--mute)}.dec-g .st-sug{margin:4px 0 0}
+.m3d{margin:10px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card,rgba(255,255,255,.03));max-width:520px}.m3d-pv{cursor:pointer;background:linear-gradient(180deg,#F7F4EF,#ECE6DD);padding:14px 18px;display:flex;justify-content:center}.m3d-pv svg{width:100%;max-height:260px;height:auto}.m3d-b{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px}.m3d-t{display:flex;flex-direction:column;min-width:0}.m3d-t small{color:var(--mute);font-size:12.5px}.m3d-w{display:flex;align-items:center;gap:8px;padding:14px;color:var(--mute);font-size:14px}.m3d-sp{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:spin 1s linear infinite}
+.dec-g p{margin:0 0 2px;font-size:13px;color:var(--mute)}.dq-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.dq-row>small{color:var(--mute);font-size:12.5px}.dec-g .st-sug{margin:4px 0 0}
 .st-sug button.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,rgba(29,78,216,.7),rgba(56,189,248,.45))}.st-ic .lu{width:26px;height:26px}
 .st-back{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#DCE6FA;border-radius:10px;padding:8px 12px;cursor:pointer;font:600 13px "IBM Plex Sans Arabic",sans-serif;white-space:nowrap}
 .st-back .lu{width:15px;height:15px}
@@ -1176,6 +1177,7 @@ html.light .fl-view{background:rgba(255,255,255,.88)}
 html.light .fl-vb2 .fl-chk{color:#0F172A}
 html.light .dec-up{border:1.5px dashed rgba(15,23,42,0.315);background:rgba(15,23,42,0.039)}
 html.light .dec-x{color:#0F172A}
+html.light .m3d{background:var(--card,rgba(15,23,42,0.039))}
 html.light .st-back{background:rgba(15,23,42,0.052);color:#1E293B}
 html.light .st-form{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(9,14,30,.95))}
 html.light .st-sug button{background:rgba(15,23,42,0.052);color:#1E293B}
@@ -1728,7 +1730,7 @@ Authorization: Bearer sk_suhayl_••••
               </div>
               <label class="fl-chk"><input type="checkbox" id="flrMaj" checked> فيها مجلس</label>
               <p class="fl-sub">الستايل</p><div class="st-sug" id="flrStyF"></div>
-              <div class="fl-go"><p class="st-note">رسم المخطط والمجسّم مجاني · الصورة الواقعية لكل غرفة 5 نقاط</p><button type="submit" class="st-go"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /><path d="M9 9v.01" /><path d="M9 12v.01" /><path d="M9 15v.01" /><path d="M9 18v.01" /></svg><span>ارسم الدور</span></button></div>
+              <div class="fl-go"><p class="st-note">رسم المخطط والمجسّم مجاني · الصورة الواقعية للغرفة من 5 نقاط حسب الجودة</p><button type="submit" class="st-go"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /><path d="M9 9v.01" /><path d="M9 12v.01" /><path d="M9 15v.01" /><path d="M9 18v.01" /></svg><span>ارسم الدور</span></button></div>
             </form>
             <p class="ap-lbl st-lbl">مشاريعك</p><div id="flrList"></div>
           </div>
@@ -2052,15 +2054,16 @@ const PLANS = [
   { k: "free", name: "المجانية", for: "جرّب كل شي ببلاش", m: 0, pts: 15, pw: 1, pwn: "عادي", cta: "ابدأ مجاناً",
     f: ["يوم تجربة كامل من الاحترافية", "50 رسالة و3 صور احترافية", "المحادثة والبرمجة وصفحات الويب", "الصور والتعديل (المقاطع للمشتركين)", "تحليل الصور وملفات PDF و Word", "معرفة المساعد", "الموصلات وربط تطبيقاتك" ] },
   { k: "basic", name: "الأساسية", for: "للأفراد وأصحاب المشاريع الصغيرة", m: 25, was: 29, pts: 60, pw: 2, pwn: "قوي", cta: "اشترك", plus: "المجانية",
-    f: ["100 رسالة يومياً بالنموذج السريع", "معك فريق من أكثر من ذكاء يساعدك", "نماذج أقوى للمحادثة والبرمجة", "صور بجودة احترافية", "ملفات أكبر ومساحة معرفة أكبر", "دعم فني ذكي لمشروعك 7 ساعات يومياً", "API لربط منصتك أو تطبيقك"] },
+    f: ["50 رسالة يومياً بالنموذج السريع", "معك فريق من أكثر من ذكاء يساعدك", "نماذج أقوى للمحادثة والبرمجة", "صور بجودة احترافية", "ملفات أكبر ومساحة معرفة أكبر", "دعم فني ذكي لمشروعك 7 ساعات يومياً", "API لربط منصتك أو تطبيقك"] },
   { k: "pro", name: "الاحترافية", for: "لصنّاع المحتوى والمسوّقين", m: 59, was: 69, pts: 150, pw: 3, pwn: "احترافي", hot: true, cta: "اشترك", plus: "الأساسية",
-    f: ["200 رسالة يومياً بالنموذج السريع", "150 نقطة شهرياً", "معك فريق من أكثر من ذكاء بنماذج احترافية", "كل صورة تنرسم مرتين ويُختار الأحلى", "تعديل دقيق على نفس الصورة", "مقاطع بدقة أعلى", "دعم فني ذكي لمشروعك 14 ساعة يومياً", "API بحدود أعلى"] },
+    f: ["100 رسالة يومياً بالنموذج السريع", "150 نقطة شهرياً", "معك فريق من أكثر من ذكاء بنماذج احترافية", "كل صورة تنرسم مرتين ويُختار الأحلى", "تعديل دقيق على نفس الصورة", "مقاطع بدقة أعلى", "دعم فني ذكي لمشروعك 14 ساعة يومياً", "API بحدود أعلى"] },
   { k: "biz", name: "الأعمال", for: "للمتاجر والشركات والفرق", m: 159, was: 179, pts: 400, pw: 4, pwn: "الأقوى", cta: "تواصل واشترك", plus: "الاحترافية",
-    f: ["500 رسالة يومياً بالنموذج السريع", "400 نقطة شهرياً", "معك فريق من أكثر من ذكاء بأقوى النماذج", "النقاط الإضافية بسعر أقل", "أولوية في السرعة", "دعم فني ذكي لمشروعك 24 ساعة", "API بأعلى الحدود", "الدعم الفني يطلع باسم مشروعك وشعارك", "نساعدك في الربط والتركيب"] },
+    f: ["200 رسالة يومياً بالنموذج السريع", "400 نقطة شهرياً", "معك فريق من أكثر من ذكاء بأقوى النماذج", "النقاط الإضافية بسعر أقل", "أولوية في السرعة", "دعم فني ذكي لمشروعك 24 ساعة", "API بأعلى الحدود", "الدعم الفني يطلع باسم مشروعك وشعارك", "نساعدك في الربط والتركيب"] },
 ];
 // كم نقطة تاخذ كل عملية — عدّلها من هنا
 const QUAL = [
   { n: "الصور", ic: "img", note: "تختار الجودة، والعادية مجانية 4 صور يومياً", lv: [["احترافية", 5], ["فائقة", 12]] },
+  { n: "الديكور والمجسّم 3D", ic: "img", note: "تختار الجودة قبل التصميم", lv: [["عادية", 5], ["احترافية", 8], ["فائقة", 12]] },
   { n: "المقاطع (5 ثواني)", ic: "clap", note: "تختار الدقة قبل ما تسوي المقطع", lv: [["480p", 8], ["720p HD", 15], ["1080p Full HD", 35]] },
 ];
 const COSTS = [];
@@ -2835,9 +2838,19 @@ if (CONFIG.trialEnabled) {
     }
     flushP(); flushL(); return html;
   };
+  // مجسّم 3D طلبه المستخدم من المحادثة: بطاقة فيها معاينة مجسّمة وزر يفتحه في قسم 3D
+  const m3dCard = raw => {
+    let o; try { o = JSON.parse(raw.trim()); } catch (e) { return `<div class="m3d m3d-w"><span class="m3d-sp"></span>يجهّز المجسّم…</div>`; }
+    if (!o || typeof o !== "object") return "";
+    const opt = { units: Math.max(1, Math.min(8, +o.units || 1)), beds: Math.max(1, Math.min(5, +o.beds || 3)), area: Math.max(70, Math.min(400, +o.area || 150)), majlis: o.majlis !== false, sty: String(o.sty || "مودرن").slice(0, 20) };
+    const name = String(o.name || "مشروع من المحادثة").slice(0, 40), data = esc(JSON.stringify({ name, opt }));
+    const svg = window.__FLR ? window.__FLR.svg(opt) : "";
+    return `<div class="m3d" data-m3d="${data}"><div class="m3d-pv" data-m3d-open title="افتحه 3D">${svg}</div><div class="m3d-b"><span class="m3d-t"><b>${esc(name)}</b><small>${opt.units > 1 ? opt.units + " شقق" : "شقة"} · ${opt.beds} نوم · ${opt.area} م² · ${esc(opt.sty)}${opt.majlis ? " · مجلس" : ""}</small></span><button type="button" class="pc-go" data-m3d-open>🧊 افتحه 3D</button></div></div>`;
+  };
   const render = text => text.split("```").map((part, i) => {
     if (i % 2 === 0) return blocks(part);
     if (/^ask\s*\n/i.test(part)) return askCard(part.replace(/^ask\s*\n/i, ""));
+    if (/^suhayl3d\b/i.test(part)) return m3dCard(part.replace(/^suhayl3d\s*/i, ""));
     const nl = part.indexOf("\n"), lang = nl > -1 ? part.slice(0, nl).trim() : "", code = (nl > -1 ? part.slice(nl + 1) : part).replace(/\n$/, "");
     // أسئلة توضيح كتبها النموذج بدون كلمة ask، أو بصيغة خربانة: نعرضها كبطاقة أو نخفيها بدل ما تطلع كود
     if (/^(json)?$/i.test(lang) && /"(questions|placeholder|options|q)"\s*:/.test(code)) {
@@ -3495,12 +3508,18 @@ if (CONFIG.trialEnabled) {
   /* ---------- قائمة + (صورة / مقطع / ملف) والمرفقات ---------- */
   const cRatio = { image: "1:1", video: "9:16" };
   // الجودة: كل ما زادت زادت النقاط
-  const QL = { image: [["normal", "عادية", 0], ["pro", "احترافية", 5], ["ultra", "فائقة", 12]], video: [["480p", "480p", 8], ["720p", "HD", 15], ["1080p", "Full HD", 35]] };
-  const cQual = { image: "pro", video: "720p" };
+  const QL = { image: [["normal", "عادية", 0], ["pro", "احترافية", 5], ["ultra", "فائقة", 12]], video: [["480p", "480p", 8], ["720p", "HD", 15], ["1080p", "Full HD", 35]],
+    decor: [["std", "عادية", 5], ["pro", "احترافية", 8], ["ultra", "فائقة", 12]] };
+  const cQual = { image: "pro", video: "720p", decor: "std" };
   try { Object.assign(cQual, JSON.parse(localStorage.getItem("ai_quality") || "{}")); } catch (e) {}
   const qSave = () => { try { localStorage.setItem("ai_quality", JSON.stringify(cQual)); } catch (e) {} };
   const qLbl = c => c ? `${c} ن` : "مجاناً";
   const qHTML = (kind, attr) => `<span class="rmini qmini" role="radiogroup" aria-label="الجودة">${QL[kind].map(([k, n, c]) => `<button type="button" ${attr}="${k}" class="${cQual[kind] === k ? "on" : ""}" role="radio" aria-checked="${cQual[kind] === k}" title="${n} — ${c ? c + " نقطة" : "مجانية"}">${n}<small>${qLbl(c)}</small></button>`).join("")}</span>`;
+  // جودة الديكور والمجسّم: نفس الاختيار في القسمين
+  const dqPts = () => (QL.decor.find(q => q[0] === cQual.decor) || QL.decor[0])[2];
+  const dqHTML = () => `<div class="dq-row"><small>جودة التصميم</small>${qHTML("decor", "data-dq")}</div>`;
+  const dqPaint = () => { document.querySelectorAll("[data-dq]").forEach(b => { const on = b.dataset.dq === cQual.decor; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); }); document.querySelectorAll("[data-dqpts]").forEach(e => e.textContent = ptW(dqPts())); };
+  document.addEventListener("click", e => { const b = e.target.closest("[data-dq]"); if (!b) return; cQual.decor = b.dataset.dq; qSave(); dqPaint(); });
   window.__qErr = j => j && j.error === "no_points" ? `هذي الجودة تحتاج ${j.need} نقطة، ورصيدك ${j.points ?? 0}. اختر جودة أقل أو اشحن نقاط ✨` : null;
   const chips = $("apChips");
   const RL = { "1:1": "بوست", "9:16": "ستوري", "16:9": "يوتيوب" };
@@ -3744,14 +3763,14 @@ if (CONFIG.trialEnabled) {
     video: { t: "المقاطع", sub: "اوصف المشهد والحركة، والمقطع ياخذ عادة من دقيقة إلى 3 دقائق.", ph: "مثال: لقطة سينمائية بطيئة لفنجان قهوة عربية يتصاعد منه البخار على طاولة خشب", ic: "clap", note: "المقاطع للمشتركين: 480p بـ 8 نقاط، HD بـ 15، Full HD بـ 35 — الباقة الأساسية فيها 60 نقطة.", sug: ["فنجان قهوة يتصاعد بخاره", "عطر يدور ببطء مع إضاءة", "مدينة ليلية بإضاءات", "أمواج على شاطئ وقت الغروب"] },
   };
   ST.floor = { t: "الأدوار 3D", sub: "ارسم دور كامل بشققه، وادخل كل شقة وغرفة، وصمّمها بصور واقعية أو أضف صورك", ph: "", note: "", sug: [], ic: "cube" };
-  ST.decor = { t: "الديكور", sub: "ارفع صورة غرفتك واختر الستايل، ونصمّمها لك بصورة واقعية · 5 نقاط للصورة", ph: "ملاحظات (اختياري): ألوان تحبها، أثاث معيّن، إضاءة، كنب أرضي…", note: "نحافظ على شكل غرفتك وجدرانها ونوافذها، ونغيّر الديكور والأثاث. الصورة تصميم مقترح وليست مخطط تنفيذ.", sug: [], ic: "home" };
+  ST.decor = { t: "الديكور", sub: "ارفع صورة غرفتك واختر الستايل والجودة، ونصمّمها لك بصورة واقعية", ph: "ملاحظات (اختياري): ألوان تحبها، أثاث معيّن، إضاءة، كنب أرضي…", note: "نحافظ على شكل غرفتك وجدرانها ونوافذها، ونغيّر الديكور والأثاث. الصورة تصميم مقترح وليست مخطط تنفيذ.", sug: [], ic: "home" };
   const DEC_ROOM = ["صالة", "مجلس", "غرفة نوم", "غرفة أطفال", "مطبخ", "حمام", "مكتب", "مدخل", "محل تجاري", "واجهة فيلا"];
   const DEC_STY = ["مودرن", "نيو كلاسيك", "خليجي فاخر", "مغربي", "مينيمال", "اسكندنافي", "بوهو", "صناعي", "ريفي دافئ", "فندقي فاخر"];
   let dec = { room: "صالة", sty: "مودرن", img: "" };
   const studio = $("studio"); let stKind = "image", stRatio = { image: "1:1", video: "9:16", decor: "16:9" };
   let GAL = []; try { GAL = JSON.parse(localStorage.getItem("ai_gallery") || "[]"); } catch (e) {}
   const galSave = () => { try { localStorage.setItem("ai_gallery", JSON.stringify(GAL.slice(0, 60))); } catch (e) {} };
-  const stRatioDraw = () => { studio.querySelectorAll("[data-ratio]").forEach(b => { const on = b.dataset.ratio === stRatio[stKind]; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); }); $("stQual").innerHTML = stKind === "decor" ? "" : qHTML(stKind, "data-sq"); };
+  const stRatioDraw = () => { studio.querySelectorAll("[data-ratio]").forEach(b => { const on = b.dataset.ratio === stRatio[stKind]; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); }); $("stQual").innerHTML = stKind === "decor" ? qHTML("decor", "data-dq") : qHTML(stKind, "data-sq"); };
   const stDraw = () => {
     const items = GAL.filter(g => stKind === "decor" ? g.type === "image" && g.decor : g.type === stKind);
     $("stGrid").innerHTML = ""; $("stEmpty").hidden = items.length > 0; $("stGalLbl").hidden = !items.length;
@@ -3827,7 +3846,7 @@ if (CONFIG.trialEnabled) {
     const cap = isDec ? `${dec.room} · ${dec.sty}${note ? " · " + note : ""}` : prompt;
     const ph = document.createElement("figure"); ph.className = "mcard"; ph.innerHTML = `<div class="mframe r${ratio.replace(":", "-")}"><span class="mload">${IC.loader}</span></div><figcaption>${esc(cap)}</figcaption>`;
     $("stEmpty").hidden = true; $("stGalLbl").hidden = false; $("stGrid").prepend(ph);
-    const { ok, j } = await mediaFetch({ action: kind, prompt, ratio, quality: isDec ? "pro" : cQual[kind], ...(isDec ? { purpose: "decor" } : {}), ...(isDec && dec.img ? { ref: dec.img } : {}) }).catch(() => ({ ok: false, j: {} }));
+    const { ok, j } = await mediaFetch({ action: kind, prompt, ratio, quality: isDec ? "pro" : cQual[kind], ...(isDec ? { purpose: "decor", dq: cQual.decor } : {}), ...(isDec && dec.img ? { ref: dec.img } : {}) }).catch(() => ({ ok: false, j: {} }));
     go.disabled = false; go.querySelector("span").textContent = "أنشئ";
     if (ok && (j.data || j.job)) {
       const g = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt: cap, base: prompt, ...(isDec ? { decor: 1 } : {}) } : { type: "video", job: j.job, status: "pending", ratio, prompt, base: prompt };
@@ -4142,7 +4161,7 @@ if (CONFIG.trialEnabled) {
       else {
         const keepNote = ($("flrNote") || {}).value || "";
         p.innerHTML = `<p class="fl-hint">لف الكاميرا للزاوية اللي تبيها، وبعدها اضغط «صمّمها واقعي» — نحوّل نفس اللقطة لصورة واقعية بستايل ${esc(selU.sty)}</p>
-          <div class="fl-acts"><button type="button" class="st-go" data-f="ai">${IC.sparkles}<span>صمّمها واقعي · 5 نقاط</span></button><button type="button" class="fl-up" data-f="best">📐 <span>أفضل زاوية</span></button><label class="fl-up">${IC.images}<span>أضف صور</span><input type="file" accept="image/*" multiple hidden data-f="photo"></label></div>
+          ${dqHTML()}<div class="fl-acts"><button type="button" class="st-go" data-f="ai">${IC.sparkles}<span>صمّمها واقعي · <b data-dqpts>${ptW(dqPts())}</b></span></button><button type="button" class="fl-up" data-f="best">📐 <span>أفضل زاوية</span></button><label class="fl-up">${IC.images}<span>أضف صور</span><input type="file" accept="image/*" multiple hidden data-f="photo"></label></div>
           ${ITEMS[selR.t] ? `<p class="fl-sub">الأثاث في هذي الغرفة — اضغط عشان تشيل أو ترجع</p><div class="st-sug fl-items">${ITEMS[selR.t].map(k => `<button type="button" data-item="${esc(k)}" class="${(selR.off || []).includes(k) ? "off" : "on"}">${(selR.off || []).includes(k) ? "＋ " : "✓ "}${esc(k)}</button>`).join("")}</div>` : ""}
           ${selR.proj && selR.imgs.some(q => q.id === selR.proj) ? `<p class="fl-sub fl-pj">🧊 التصميم معروض على المجسّم — لف وشوفه من زوايا ثانية · <button type="button" class="fl-lnk" data-f="pjcam">ارجع لزاوية التصميم</button> · <button type="button" class="fl-lnk" data-f="pjoff">إخفاء</button></p>` : ""}
           ${selR.inspo ? `<p class="fl-sub">⭐ التصميم يستلهم الديكور من صورتك المختارة <button type="button" class="fl-lnk" data-f="noinspo">إلغاء</button></p>` : ""}
@@ -4159,7 +4178,7 @@ if (CONFIG.trialEnabled) {
     };
     const view = async i => {
       const m = selR.imgs[i], d = m && await idb.get(m.id); if (!d) return;
-      const v = $("flrView"); v.innerHTML = `<div class="fl-vin"><img src="${d}" alt="">${m.ai ? (m.cam ? `<div class="fl-vb fl-vb2"><button type="button" class="st-go" data-pjon="${i}">🧊 <span>${selR.proj === m.id ? "معروض على المجسّم — شوفه" : "اعرضه على المجسّم"}</span></button></div>` : "") : `<div class="fl-vb fl-vb2"><button type="button" class="st-go" data-fromp="${i}">${IC.sparkles}<span>صمّم من هذي الصورة · 5 نقاط</span></button><label class="fl-chk"><input type="checkbox" id="flrKeep"> حافظ على الأثاث الموجود وغيّر الستايل بس</label><button type="button" class="st-back" data-inspo="${i}">${selR.inspo === m.id ? "⭐ هي مرجع الستايل" : "⭐ خلها مرجع ستايل للمجسّم"}</button></div>`}<div class="fl-vb"><a class="st-back" href="${d}" download="suhaylai-${m.id}.jpg">تحميل</a><button type="button" class="st-back" data-del="${i}">حذف</button><button type="button" class="st-back" data-close>إغلاق</button></div></div>`; v.hidden = false;
+      const v = $("flrView"); v.innerHTML = `<div class="fl-vin"><img src="${d}" alt="">${m.ai ? (m.cam ? `<div class="fl-vb fl-vb2"><button type="button" class="st-go" data-pjon="${i}">🧊 <span>${selR.proj === m.id ? "معروض على المجسّم — شوفه" : "اعرضه على المجسّم"}</span></button></div>` : "") : `<div class="fl-vb fl-vb2">${dqHTML()}<button type="button" class="st-go" data-fromp="${i}">${IC.sparkles}<span>صمّم من هذي الصورة · <b data-dqpts>${ptW(dqPts())}</b></span></button><label class="fl-chk"><input type="checkbox" id="flrKeep"> حافظ على الأثاث الموجود وغيّر الستايل بس</label><button type="button" class="st-back" data-inspo="${i}">${selR.inspo === m.id ? "⭐ هي مرجع الستايل" : "⭐ خلها مرجع ستايل للمجسّم"}</button></div>`}<div class="fl-vb"><a class="st-back" href="${d}" download="suhaylai-${m.id}.jpg">تحميل</a><button type="button" class="st-back" data-del="${i}">حذف</button><button type="button" class="st-back" data-close>إغلاق</button></div></div>`; v.hidden = false;
     };
     const persist = () => { cur.at = Date.now(); const i = P.findIndex(q => q.id === cur.id); if (i >= 0) P[i] = cur; else P.unshift(cur); saveP(); };
 
@@ -4181,7 +4200,7 @@ if (CONFIG.trialEnabled) {
       const EN_I = { "سرير": "a double bed with headboard", "كمودينات": "two nightstands", "دولاب": "a tall wardrobe", "سجادة": "a rug", "كنب": "an L-shaped sofa", "طاولة": "a low table", "تلفزيون": "a TV on a low TV unit", "نبتة": "a potted plant", "جلسة": "U-shaped low floor seating with back cushions", "خزائن": "kitchen cabinets with countertop and upper cabinets", "ثلاجة": "a tall fridge", "طاولة طعام": "a small dining table with chairs", "مغسلة": "a vanity sink with mirror", "كرسي حمام": "a toilet", "شاور": "a glass shower" };
       const all = ITEMS[selR.t] || [], here = all.filter(k => !off.includes(k)).map(k => EN_I[k]).filter(Boolean), gone = off.map(k => EN_I[k]).filter(Boolean);
       const scene = `Turn this untextured 3D blockout render into a photorealistic interior photograph of a ${EN_S[selU.sty] || "modern"} ${EN_R[selR.t] || "room"}. CRITICAL: keep EXACTLY the same camera position, viewing angle, lens and framing as the input image; keep the same room shape, the same walls, and the same window and door openings in the same places. Every block in the input is a piece of furniture: keep each one in the same position with the same size and proportions, just make it real.${here.length ? " The blocks are: " + here.join(", ") + "." : ""}${gone.length ? " There is NO " + gone.join(", no ") + " in this room — do not add them." : ""} The flat colored surfaces are walls, floor and rug. Use realistic high-end materials and textures, soft natural daylight through the window, warm ambient lighting, rich contrast, sharp details, professional interior photography.${insp ? " Take the decor style, colors, materials and furniture design from the second reference image, but keep the layout and camera of the first image." : ""} No text, no watermark.`;
-      const { ok, j } = await mediaFetch({ action: "image", prompt, scene, note, ratio, quality: "pro", purpose: "decor", ref: shot, ...(insp ? { ref2: await shrink(insp, 1024) } : {}) }).catch(() => ({ ok: false, j: {} }));
+      const { ok, j } = await mediaFetch({ action: "image", prompt, scene, note, ratio, quality: "pro", purpose: "decor", dq: cQual.decor, ref: shot, ...(insp ? { ref2: await shrink(insp, 1024) } : {}) }).catch(() => ({ ok: false, j: {} }));
       btn.disabled = false; sp.textContent = old;
       if (ok && j.data) {
         const id = "f" + Date.now().toString(36), data = await autoLevels(j.data); await idb.put(id, data);
@@ -4201,7 +4220,7 @@ if (CONFIG.trialEnabled) {
       const im = await new Promise(res => { const x = new Image(); x.onload = () => res(x.width / x.height); x.onerror = () => res(1); x.src = src; });
       const ratio = im > 1.2 ? "16:9" : im < .83 ? "9:16" : "1:1";
       btn.disabled = true; const sp = btn.querySelector("span"), old = sp.textContent; sp.textContent = "يصمّم… (دقيقة تقريباً)";
-      const { ok, j } = await mediaFetch({ action: "image", prompt, ratio, quality: "pro", purpose: "decor", ref: await autoLevels(src, 1280) }).catch(() => ({ ok: false, j: {} }));
+      const { ok, j } = await mediaFetch({ action: "image", prompt, ratio, quality: "pro", purpose: "decor", dq: cQual.decor, ref: await autoLevels(src, 1280) }).catch(() => ({ ok: false, j: {} }));
       btn.disabled = false; sp.textContent = old;
       if (ok && j.data) {
         const id = "f" + Date.now().toString(36), data = await autoLevels(j.data); await idb.put(id, data);
@@ -4257,6 +4276,37 @@ if (CONFIG.trialEnabled) {
       const q = { id: "fp" + Date.now().toString(36), name, opt, plan: gen(opt), at: Date.now() };
       P.unshift(q); saveP(); openProj(q);
     });
+    // معاينة مجسّمة (إيزومترك) خفيفة للمحادثة — SVG بدون WebGL
+    const RC = { bed: "#E7D7C1", bath: "#CFE2EA", hall: "#EFEBE5", majlis: "#E8D0A8", living: "#DCCDBB", kitchen: "#D3E1CB" };
+    const isoSVG = opt => {
+      const pl = gen(opt), c = .866, s2 = .5, hW = .9, F = [], Wl = [];
+      const P2 = (x, y, z) => [(x - z) * c, (x + z) * s2 - y];
+      pl.units.forEach(u => u.rooms.forEach(r => {
+        const x0 = u.x + r.x, z0 = u.z + r.z, x1 = x0 + r.w, z1 = z0 + r.d;
+        F.push({ pts: [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], col: RC[r.t] || "#E5E0D8", r, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2 });
+        [[x0, z0, x1, z0], [x1, z0, x1, z1], [x0, z1, x1, z1], [x0, z0, x0, z1]].forEach(([a, b, e2, f]) => Wl.push({ a, b, e: e2, f, k: (a + e2) / 2 + (b + f) / 2, sh: a === e2 ? "#D9D3CA" : "#ECE7DF" }));
+      }));
+      Wl.sort((p, q) => p.k - q.k);
+      const all = [];
+      F.forEach(f => f.pts.forEach(([x, z]) => all.push(P2(x, 0, z), P2(x, hW, z))));
+      const xs = all.map(p => p[0]), ys = all.map(p => p[1]), mx = Math.min(...xs) - 1, my = Math.min(...ys) - 1, vw = Math.max(...xs) - mx + 1, vh = Math.max(...ys) - my + 1;
+      const pp = a => a.map(p => p.map(v => v.toFixed(2)).join(",")).join(" ");
+      let o = `<svg viewBox="${mx.toFixed(1)} ${my.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="معاينة المجسّم">`;
+      o += F.map(f => `<polygon points="${pp(f.pts.map(([x, z]) => P2(x, 0, z)))}" fill="${f.col}" stroke="#B9B0A3" stroke-width=".06"/>`).join("");
+      o += Wl.map(w => `<polygon points="${pp([P2(w.a, 0, w.b), P2(w.e, 0, w.f), P2(w.e, hW, w.f), P2(w.a, hW, w.b)])}" fill="${w.sh}" stroke="#A79E90" stroke-width=".05"/>`).join("");
+      const big = pl.units.length <= 2;
+      o += F.filter(f => big && f.r.t !== "hall" && f.r.w * f.r.d > 6).map(f => { const [x, y] = P2(f.cx, hW + .1, f.cz); return `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-size="${pl.units.length > 1 ? .75 : .6}" text-anchor="middle" fill="#3A342C" font-family="inherit">${esc(f.r.name)}</text>`; }).join("");
+      return o + "</svg>";
+    };
+    window.__FLR = {
+      svg: opt => { try { return isoSVG(opt); } catch (e) { return ""; } },
+      chat: (name, opt) => {
+        const key = JSON.stringify(opt) + name;
+        let q = P.find(p => p.chat === key);
+        if (!q) { q = { id: "fp" + Date.now().toString(36), name, opt, plan: gen(opt), at: Date.now(), chat: key }; P.unshift(q); saveP(); }
+        openStudio("floor"); openProj(q);
+      },
+    };
     return { open: () => { if (cur) { $("flrHome").hidden = true; $("flrWork").hidden = false; requestAnimationFrame(() => { fit(); draw(); }); } else home(); }, redraw: () => { if (cur && gl) { build(); draw(); } } };
   })();
   /* ---------- معرفة المساعد ---------- */
@@ -4394,6 +4444,7 @@ if (CONFIG.trialEnabled) {
   };
   thread.addEventListener("click", e => {
     const pb = e.target.closest("[data-preview]"); if (pb) return openPreview(pb.closest(".code").querySelector("code").textContent);
+    const m3 = e.target.closest("[data-m3d-open]"); if (m3 && window.__FLR) { try { const q = JSON.parse(m3.closest("[data-m3d]").dataset.m3d); return window.__FLR.chat(q.name, q.opt); } catch (err) {} }
     const tc = e.target.closest("[data-toggle-code]"); if (tc) { const p = tc.closest(".code").querySelector("pre"); p.hidden = !p.hidden; tc.querySelector("span").textContent = p.hidden ? "الكود" : "إخفاء الكود"; return; }
     const cc = e.target.closest("[data-copy-code]"); if (cc) return copy(cc.closest(".code").querySelector("code").textContent, cc, cc.closest(".pcard") ? "نسخ" : "نسخ الكود");
     const fbb = e.target.closest("[data-fb]");
