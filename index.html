@@ -4037,19 +4037,45 @@ if (CONFIG.trialEnabled) {
       items.forEach(g => { const w = document.createElement("div"); w.innerHTML = mediaHTML(g); const fig = w.firstChild; $("chGrid").appendChild(fig); bindMedia({ querySelector: () => fig }, { media: g }, galSave); });
     };
     const readFile = f => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => res(""); fr.readAsDataURL(f); });
+    // مقاطع الجوال ثقيلة: نصغّرها في المتصفح لـ720p (بدون صوت) قبل الرفع، عشان ترفع بسرعة حتى على النت الضعيف
+    const shrinkVideo = (f, onP) => new Promise(res => {
+      const mime = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+      if (!mime) return res(null);
+      const url = URL.createObjectURL(f), v = document.createElement("video"); v.muted = true; v.playsInline = true; v.src = url;
+      v.onloadedmetadata = () => {
+        const k = Math.min(1, 720 / Math.min(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");
+        c.width = Math.round(v.videoWidth * k / 2) * 2; c.height = Math.round(v.videoHeight * k / 2) * 2;
+        const x = c.getContext("2d"), rec = new MediaRecorder(c.captureStream(24), { mimeType: mime, videoBitsPerSecond: 2_500_000 }), parts = [];
+        rec.ondataavailable = e => e.data.size && parts.push(e.data);
+        rec.onstop = () => { URL.revokeObjectURL(url); res(new Blob(parts, { type: mime.split(";")[0] })); };
+        let raf = 0; const loop = () => { x.drawImage(v, 0, 0, c.width, c.height); onP && onP(Math.min(99, Math.round(v.currentTime / v.duration * 100))); if (!v.ended) raf = requestAnimationFrame(loop); };
+        v.onended = () => { cancelAnimationFrame(raf); setTimeout(() => rec.state !== "inactive" && rec.stop(), 150); };
+        rec.start(250); v.play().then(loop).catch(() => { URL.revokeObjectURL(url); res(null); });
+      };
+      v.onerror = () => { URL.revokeObjectURL(url); res(null); };
+    });
     $("chFile").addEventListener("change", async e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return; if (!/^image\//.test(f.type)) return toast("اختر صورة", "info"); const raw = await readFile(f); st.img = raw ? await shrink(raw, 1280) : ""; draw(); });
     $("chX").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); st.img = ""; draw(); });
     $("cvFile").addEventListener("change", async e => {
       const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
       if (!/^video\/(mp4|webm|quicktime)$/.test(f.type)) return toast("المقطع لازم يكون MP4 أو MOV أو WebM", "info");
-      if (f.size > 15 * 1024 * 1024) return toast("المقطع كبير — لين 15 ميقا. صوّره بدقة 720p أو قصّه", "info");
+      if (f.size > 200 * 1024 * 1024) return toast("المقطع كبير جداً — قصّه وارجع ارفعه", "info");
       const url = URL.createObjectURL(f);
       const meta = await new Promise(res => { const v = document.createElement("video"); v.preload = "metadata"; v.onloadedmetadata = () => res({ d: v.duration, w: v.videoWidth, h: v.videoHeight }); v.onerror = () => res(null); v.src = url; });
       URL.revokeObjectURL(url);
       if (!meta) return toast("ما قدرنا نفتح المقطع، جرّب مقطع ثاني", "info");
       if (meta.d > 10.5) return toast(`المقطع ${Math.round(meta.d)} ثانية — لازم يكون لين 10 ثواني. قصّه وارجع ارفعه`, "info");
       st.ratio = meta.w > meta.h * 1.2 ? "16:9" : meta.h > meta.w * 1.2 ? "9:16" : "1:1";
-      st.vid = await readFile(f); draw();
+      let blob = f;
+      if (f.size > 4 * 1024 * 1024) {
+        const ph = $("cvUp").querySelector(".dec-ph b"), old = ph.textContent;
+        ph.textContent = "نجهّز المقطع…"; $("cvGo").disabled = true;
+        const sm = await shrinkVideo(f, p => { ph.textContent = `نجهّز المقطع… ${p}%`; }).catch(() => null);
+        ph.textContent = old; $("cvGo").disabled = false;
+        if (sm && sm.size > 50000 && sm.size < f.size) blob = sm;
+      }
+      if (blob.size > 15 * 1024 * 1024) return toast("المقطع كبير — لين 15 ميقا. صوّره بدقة 720p أو قصّه", "info");
+      st.vid = await readFile(blob); draw();
     });
     $("cvX").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); st.vid = ""; draw(); });
     $("chr").addEventListener("click", e => {
@@ -4080,8 +4106,9 @@ if (CONFIG.trialEnabled) {
       const cimg = await idb.get(st.sel); if (!cimg) return toast("ما لقينا صورة الشخصية", "info");
       const note = $("cvNote").value.trim();
       btn.disabled = true; sp.textContent = "يرفع المقطع…";
+      const t1 = setTimeout(() => { sp.textContent = "يرسله للذكاء… (ممكن دقيقة)"; }, 8000);
       const { ok, j } = await mediaFetch({ action: "char_video", prompt: note || "ركّب الشخصية", ratio: st.ratio, video: st.vid, char: await shrink(cimg, 1024) }).catch(() => ({ ok: false, j: {} }));
-      btn.disabled = false; sp.textContent = old;
+      clearTimeout(t1); btn.disabled = false; sp.textContent = old;
       if (ok && j.job) {
         const c = L.find(x => x.id === st.sel);
         GAL.unshift({ type: "video", job: j.job, status: "pending", ratio: st.ratio, prompt: `مقطعي بشخصية ${c ? c.sty : ""}${note ? " · " + note : ""}`, base: note, char: 1 }); galSave();
