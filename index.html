@@ -750,6 +750,10 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .mframe{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,rgba(29,78,216,.18),rgba(3,6,14,.9));border:1px solid rgba(96,165,250,.25)}
 .mframe.r1-1{aspect-ratio:1}.mframe.r9-16{aspect-ratio:9/16;max-width:300px}.mframe.r16-9{aspect-ratio:16/9}
 .mframe img,.mframe video{display:block;width:100%;height:100%;object-fit:cover}.mframe img,.mframe .vwrap{cursor:zoom-in}.vwrap{position:relative;width:100%;height:100%}.vwrap .vp{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;pointer-events:none}.vwrap .vp .lu{width:24px;height:24px}
+.mosa{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(9,1fr);background:#0B1222;overflow:hidden}.mosa i{opacity:0;animation:mosa 4.2s infinite}.mosa span{position:absolute;inset:auto 0 10px;text-align:center;color:#DCE8FF;font-size:13px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+@keyframes mosa{0%,4%{opacity:0;transform:scale(.6)}28%,84%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mosa i{animation:none;opacity:.6}}
+.ch-mosa{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden}
 .mframe .mload{position:absolute;inset:0;display:grid;place-items:center;color:var(--sky)}
 .mframe .mload .lu{width:26px;height:26px;animation:spinl 1s linear infinite}
 .mstat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;cursor:pointer}
@@ -3691,12 +3695,19 @@ if (CONFIG.trialEnabled) {
     if (a.href) a.click();
   };
   thread.addEventListener("click", onDl); $("studio").addEventListener("click", onDl);
+  // تأثير «الفسيفساء» وقت إنشاء الصور: مربعات بألوان المنصة تتجمّع
+  const MOSA_C = ["#1D4ED8", "#2563EB", "#38BDF8", "#0EA5E9", "#1E3A8A", "#F5C77A", "#60A5FA"];
+  const mosaic = (cap = "يرسم صورتك…") => `<div class="mosa" aria-label="${esc(cap)}">${Array.from({ length: 108 }, (_, i) => `<i style="background:${MOSA_C[Math.floor(Math.random() * 7)]};animation-delay:${(Math.random() * 1.2).toFixed(2)}s"></i>`).join("")}<span>${esc(cap)}</span></div>`;
+  window.__mosaic = mosaic;
   const mediaReq = async (prompt, kind, ratio, ref) => {
     busy = true; updateSend();
     const d = aiShell(); d.querySelector(".thinking").firstChild.textContent = kind === "image" ? (ref ? "يعدّل الصورة" : "يرسم") : (ref && !ref.start ? "يعدّل المقطع" : "يجهّز المقطع"); toBottom();
+    let mz = null;
+    if (kind === "image") { mz = document.createElement("div"); mz.className = `mframe r${ratio.replace(":", "-")}`; mz.style.maxWidth = "420px"; mz.innerHTML = mosaic(ref ? "يعدّل صورتك…" : "يرسم صورتك…"); d.querySelector(".body").appendChild(mz); toBottom(); }
     const body = { action: kind, prompt, ratio, quality: cQual[kind] };
     if (ref) { if (ref.data) body.ref = ref.data; if (ref.base) body.base = ref.base; if (ref.region) body.region = ref.region; if (ref.crop) body.crop = ref.crop; if (ref.job) { body.action = "video_edit"; body.job = ref.job; } if (ref.start) body.start = ref.start; }
     const { ok, j } = await mediaFetch(body).catch(() => ({ ok: false, j: {} }));
+    if (mz) mz.remove();
     d.classList.remove("busy");
     if (ok && (j.data || j.job)) {
       const base = ref && ref.base ? (ref.base + "، " + prompt).slice(-900) : prompt;
@@ -4066,7 +4077,7 @@ if (CONFIG.trialEnabled) {
     if ((!isDec && prompt.length < 3) || !phone) return;
     const go = $("stGo"); go.disabled = true; go.querySelector("span").textContent = kind === "image" ? "يرسم…" : "يرسل…";
     const cap = isDec ? `${dec.room} · ${dec.sty}${note ? " · " + note : ""}` : prompt;
-    const ph = document.createElement("figure"); ph.className = "mcard"; ph.innerHTML = `<div class="mframe r${ratio.replace(":", "-")}"><span class="mload">${IC.loader}</span></div><figcaption>${esc(cap)}</figcaption>`;
+    const ph = document.createElement("figure"); ph.className = "mcard"; ph.innerHTML = `<div class="mframe r${ratio.replace(":", "-")}">${kind === "image" ? mosaic(isDec ? "يصمّم المكان…" : "يرسم صورتك…") : `<span class="mload">${IC.loader}</span>`}</div><figcaption>${esc(cap)}</figcaption>`;
     $("stEmpty").hidden = true; $("stGalLbl").hidden = false; $("stGrid").prepend(ph);
     const { ok, j } = await mediaFetch({ action: kind, prompt, ratio, quality: isDec ? "pro" : cQual[kind], ...(isDec ? { purpose: "decor", dq: cQual.decor } : {}), ...(isDec && dec.img ? { ref: dec.img } : {}) }).catch(() => ({ ok: false, j: {} }));
     go.disabled = false; go.querySelector("span").textContent = "أنشئ";
@@ -4247,6 +4258,7 @@ if (CONFIG.trialEnabled) {
       const scene = `Character model sheet of ONE single original character on a plain white background, two panels side by side: on the LEFT a large close-up portrait of the face and head (front view, neutral expression, sharp facial details); on the RIGHT the same character full body from head to feet, standing straight facing the camera in a relaxed pose, showing the complete outfit and shoes. Exactly the same character in both panels. Style: ${sty[1]}. Personality of the design: ${ty[3]}.${trEn}${st.img ? " Base the character's face, hair, skin tone, age and features on the person in the reference photo so it clearly looks like them, transformed into this style." : ""} Even soft studio lighting, no props, no extra characters, no text, no labels, no watermark.`;
       const tags = [st.type, st.sty, ...tr.map(x => x[0])], full = [tr.map(x => x[0]).join("، "), desc].filter(Boolean).join("، ");
       btn.disabled = true; sp.textContent = "يصمّم… (دقيقة تقريباً)";
+      $("chRes").innerHTML = `<div class="ch-mosa">${window.__mosaic("يصمّم شخصيتك…")}</div>`; $("chRes").scrollIntoView({ behavior: "smooth", block: "center" });
       const { ok, j } = await mediaFetch({ action: "image", prompt: full || "شخصية من صورتي", scene, note: desc, ratio: "16:9", quality: "pro", purpose: "char", ...(st.img ? { ref: st.img } : {}) }).catch(() => ({ ok: false, j: {} }));
       btn.disabled = false; sp.textContent = old;
       if (ok && j.data) {
@@ -4255,7 +4267,7 @@ if (CONFIG.trialEnabled) {
         L.unshift({ id, name, sty: st.sty, type: st.type, desc: full, tags, at: Date.now() }); saveL(); st.sel = id; st.last = id; pts(j); await draw();
         GAL.unshift({ type: "image", id, ratio: "16:9", prompt: `شخصية ${name} · ${st.sty}${full ? " · " + full : ""}`, base: full }); galSave();
         $("chRes").scrollIntoView({ behavior: "smooth", block: "center" });
-      } else { authErr(j); toast(window.__qErr(j) || errs[j.error] || "تعذّر التصميم، حاول مرة ثانية.", "info"); }
+      } else { authErr(j); draw(); toast(window.__qErr(j) || errs[j.error] || "تعذّر التصميم، حاول مرة ثانية.", "info"); }
     });
     $("cvGo").addEventListener("click", async () => {
       if (!phone) return; const btn = $("cvGo"), sp = btn.querySelector("span"), old = sp.textContent;
