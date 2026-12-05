@@ -824,11 +824,12 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .fl-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .fl-crumb{flex:1;font-size:14px;color:var(--mute)}.fl-crumb button{border:0;background:none;color:var(--sky);cursor:pointer;font:600 14px "IBM Plex Sans Arabic",sans-serif;padding:2px}.fl-crumb b{color:var(--ink)}
 .fl-stage{position:relative;height:min(62vh,560px);border-radius:18px;overflow:hidden;border:1px solid rgba(96,165,250,.25);background:#070B16;touch-action:none}
+.fl-msg b,.fl-msg span{display:block;margin-bottom:4px}.fl-msg [data-glretry]{margin:10px auto 0;display:inline-flex}
 .fl-stage canvas{display:block;width:100%;height:100%;cursor:grab}.fl-stage canvas:active{cursor:grabbing}
 .fl-lbl{position:absolute;inset:0;pointer-events:none}
 .fl-tag{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:0;border-radius:99px;padding:5px 11px;background:rgba(8,13,28,.82);color:#fff;font:600 12.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);display:inline-flex;gap:5px;align-items:center}
 .fl-tag.u{font-size:14px;padding:7px 14px;background:linear-gradient(135deg,rgba(29,78,216,.92),rgba(14,165,233,.85))}.fl-tag small{opacity:.85;font-weight:400}
-.fl-msg{position:absolute;inset:auto 0 12px;text-align:center;color:#FCA5A5;margin:0}
+.fl-msg{position:absolute;inset:auto 16px 12px;text-align:center;color:#FCA5A5;margin:0;line-height:1.7;font-size:14px}
 .fl-panel{margin-top:12px}.fl-hint{margin:0 0 8px;font-size:13.5px;color:var(--mute)}
 .fl-acts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .fl-up{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;font:600 14px "IBM Plex Sans Arabic",sans-serif}.fl-up .lu{width:18px;height:18px}
@@ -4436,10 +4437,28 @@ if (CONFIG.trialEnabled) {
     /* ===== WebGL ===== */
     let cv, gl, prog, buf, loc = {}, W = 1, Hh = 1;
     const cam = { t: [0, 0, 0], yaw: .5, pitch: 1.05, dist: 30 };
+    let glWired = false;
+    const glFail = () => { $("flrMsg").innerHTML = `<b>العرض ثلاثي الأبعاد مقفل في متصفحك الحين</b><span>غالباً «تسريع الرسومات» مطفي أو كرت الشاشة علّق.</span><span>1) في كروم افتح الإعدادات ← النظام ← فعّل «استخدام تسريع الرسومات عند توفّره» وأعد تشغيل كروم.</span><span>2) أو سكّر كروم كامل وافتحه من جديد.</span><button type="button" class="st-back" data-glretry>جرّب مرة ثانية</button>`; };
     const init = () => {
-      if (gl) return true;
-      cv = $("flrCv"); gl = cv.getContext("webgl", { antialias: true, preserveDrawingBuffer: false }) || cv.getContext("experimental-webgl");
-      if (!gl) { $("flrMsg").textContent = "جهازك ما يدعم العرض ثلاثي الأبعاد (WebGL)."; return false; }
+      if (gl && !gl.isContextLost()) return true;
+      cv = $("flrCv");
+      // نجرب أكثر من إعداد — بعض الأجهزة ترفض التنعيم أو تبي وضع توفير الطاقة
+      for (const o of [{ antialias: true }, { antialias: false }, { antialias: false, powerPreference: "low-power" }]) { gl = cv.getContext("webgl", o) || cv.getContext("experimental-webgl", o); if (gl) break; }
+      if (!gl) { const c2 = cv.cloneNode(); cv.replaceWith(c2); cv = c2; glWired = false; gl = cv.getContext("webgl", { antialias: false }) || cv.getContext("experimental-webgl"); }
+      if (!gl) { glFail(); return false; }
+      $("flrMsg").textContent = "";
+      gpu();
+      if (!glWired) {
+        glWired = true;
+        new ResizeObserver(() => { fit(); draw(); }).observe(cv);
+        // كرت الشاشة ممكن يعلّق ويرجع: نعيد تجهيز العرض بدون ما يضيع شي
+        cv.addEventListener("webglcontextlost", e => { e.preventDefault(); $("flrMsg").textContent = "يعيد تشغيل العرض…"; });
+        cv.addEventListener("webglcontextrestored", () => { tprog = null; d3id = null; pj = { id: null, tex: null, dtex: null, fbo: null, M: null, E: null, dirty: true }; gpu(); upload(); $("flrMsg").textContent = ""; fit(); if (selR && selR.d3) loadD3(selR).then(() => draw()); draw(); });
+        ctrl();
+      }
+      return true;
+    };
+    const gpu = () => {
       const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
       prog = gl.createProgram();
       gl.attachShader(prog, sh(gl.VERTEX_SHADER, "attribute vec3 p,n,c;uniform mat4 M;varying vec3 vn,vc,vw;void main(){vn=n;vc=c;vw=p;gl_Position=M*vec4(p,1.);}"));
@@ -4453,8 +4472,6 @@ if (CONFIG.trialEnabled) {
       gl.attachShader(dprog, sh(gl.FRAGMENT_SHADER, "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvoid main(){vec4 e=fract(vec4(1.,255.,65025.,16581375.)*gl_FragCoord.z);e-=e.yzww*vec4(1./255.,1./255.,1./255.,0.);gl_FragColor=e;}"));
       gl.linkProgram(dprog); loc.dp = gl.getAttribLocation(dprog, "p"); loc.dM = gl.getUniformLocation(dprog, "M");
       buf = gl.createBuffer(); gl.enable(gl.DEPTH_TEST);
-      new ResizeObserver(() => { fit(); draw(); }).observe(cv);
-      ctrl(); return true;
     };
     const upload = () => {
       if (!gl) return; gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW);
@@ -4816,6 +4833,7 @@ if (CONFIG.trialEnabled) {
       cur = q; $("flrHome").hidden = true; $("flrWork").hidden = false; $("flrMsg").textContent = "";
       requestAnimationFrame(() => { if (!init()) return; fit(); viewAll(true); });
     };
+    el.addEventListener("click", e => { if (e.target.closest("[data-glretry]") && cur) { gl = null; openProj(cur); } });
     el.addEventListener("click", e => {
       const t = e.target;
       const g = t.closest("[data-go]"); if (g && cur) { const id = g.dataset.go, u = cur.plan.units.find(q => q.id === id); if (u) return openUnit(u); for (const U of cur.plan.units) { const r = U.rooms.find(q => q.id === id); if (r) { if (selU !== U) selU = U; return openRoom(r); } } }
