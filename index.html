@@ -3795,7 +3795,7 @@ if (CONFIG.trialEnabled) {
       toast("يحلّل ستايل الصورة…", "info");
       const { ok, j } = await mediaFetch({ action: "sty_describe", img: big, web: !!web }).catch(() => ({ ok: false, j: {} }));
       if (!ok || !j.d) { authErr(j); toast(j.error === "wrong_function" ? "خطأ في إعداد السيرفر: كود media-sql مو في مكانه" : "ما قدرنا نحلّل الصورة، جرّب صورة ثانية", "error"); return done(null); }
-      const st = { id: "u" + Date.now().toString(36), n: j.n || "ستايلي", d: j.d, th, ...(web ? { web: 1 } : {}) };
+      const st = { id: "u" + Date.now().toString(36), n: j.n || "ستايلي", d: j.d, ...(j.subj ? { subj: j.subj } : {}), th, ...(web ? { web: 1 } : {}) };
       MY_STY.unshift(st); mySave(); toast(`انضاف ستايل «${st.n}»`, "success"); done(st);
     };
     inp.click();
@@ -4538,13 +4538,14 @@ if (CONFIG.trialEnabled) {
       : `تصميم داخلي واقعي لـ${dec.room} بستايل ${dec.sty}، صورة احترافية مثل مجلات الديكور، زاوية واسعة، إضاءة طبيعية ناعمة، تفاصيل وأثاث متناسق. أحجام الأثاث واقعية ومتناسبة مع مساحة المكان، ألوان غنية وتباين واضح بدون بهتان، وبدون أي كتابة أو حروف عشوائية على السجاد أو الجدران.${note ? " ملاحظات: " + note : ""}`;
     if ((!isDec && prompt.length < 3) || !phone) return;
     const freeRedo = stRedo; stRedo = false;
-    const styO = !isDec && !freeRedo && stSty[stKind] ? styList(stKind).find(x => x.id === stSty[stKind]) : null;
-    if (styO) prompt += `، بستايل «${styO.n}»: ${styO.d}`;
+    const styO = !isDec && stSty[stKind] ? styList(stKind).find(x => x.id === stSty[stKind]) : null;
+    // الستايل يروح لحاله (مو داخل الوصف) عشان الذكاء ياخذ منه الإحساس بس، وطلب العميل يبقى هو الموضوع
+    const styF = styO ? { style: `«${styO.n}»: ${styO.d}`.slice(0, 700), ...(styO.subj ? { style_subj: styO.subj } : {}) } : {};
     const go = $("stGo"); go.disabled = true; go.querySelector("span").textContent = kind === "image" ? "يرسم…" : "يرسل…";
-    const cap = isDec ? `${dec.room} · ${dec.sty}${note ? " · " + note : ""}` : prompt;
+    const cap = isDec ? `${dec.room} · ${dec.sty}${note ? " · " + note : ""}` : prompt + (styO ? ` · ستايل «${styO.n}»` : "");
     const ph = document.createElement("figure"); ph.className = "mcard"; ph.innerHTML = `<div class="mframe r${ratio.replace(":", "-")}">${kind === "image" ? mosaic(isDec ? "يصمّم المكان…" : "يرسم صورتك…") : `<span class="mload">${IC.loader}</span>`}</div><figcaption>${esc(cap)}</figcaption>`;
     $("stEmpty").hidden = true; $("stGalLbl").hidden = false; $("stGrid").prepend(ph);
-    const { ok, j } = await mediaFetch({ action: kind, prompt, ratio, quality: isDec || freeRedo ? "pro" : cQual[kind], ...(freeRedo ? { free_retry: true } : {}), ...(isDec ? { purpose: "decor", dq: cQual.decor } : {}), ...(isDec && dec.img ? { ref: dec.img } : {}) }).catch(() => ({ ok: false, j: {} }));
+    const { ok, j } = await mediaFetch({ action: kind, prompt, ratio, ...styF, quality: isDec || freeRedo ? "pro" : cQual[kind], ...(freeRedo ? { free_retry: true } : {}), ...(isDec ? { purpose: "decor", dq: cQual.decor } : {}), ...(isDec && dec.img ? { ref: dec.img } : {}) }).catch(() => ({ ok: false, j: {} }));
     go.disabled = false; go.querySelector("span").textContent = "أنشئ";
     if (ok && (j.data || j.job)) {
       const g = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt: cap, base: prompt, ...(isDec ? { decor: 1 } : {}), ...(freeRedo ? { redone: 1 } : {}) } : { type: "video", job: j.job, status: "pending", ratio, prompt, base: prompt };
