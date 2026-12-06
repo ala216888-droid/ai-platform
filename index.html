@@ -3435,6 +3435,7 @@ if (CONFIG.trialEnabled) {
   const request = async () => {
     busy = true; updateSend();
     const d = aiShell(); toBottom();
+    if (cur && cur.agent && AG[cur.agent]) d.querySelector(".who b").textContent = AG[cur.agent].n;
     try {
       // السياق: آخر 20 رسالة + أول طلب في المحادثة + آخر صورة انذكرت (لو المستخدم يرجع يسأل عنها)
       const win = history.slice(-20), firstU = history.find(m => m.role === "user");
@@ -3481,7 +3482,7 @@ if (CONFIG.trialEnabled) {
       if (j.reply) {
         if (j.limit) LIMIT = j.limit; pendingImg = null;
         if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); }
-        history.push({ role: "assistant", content: j.reply, ...(Array.isArray(j.src) && j.src.length ? { src: j.src.slice(0, 8) } : {}), ...(j.agSteps ? { steps: j.agSteps } : {}) }); save();
+        history.push({ role: "assistant", content: j.reply, ...(Array.isArray(j.src) && j.src.length ? { src: j.src.slice(0, 8) } : {}), ...(j.agSteps ? { steps: j.agSteps } : {}), ...(cur && cur.agent ? { ag: cur.agent } : {}) }); save();
         if (j.web_skip) toast("البحث يحتاج نقطة — جاوبتك بدون بحث", "info");
         if (!streamed) await typeOut(d, j.reply); d.classList.remove("busy"); actions(d, j.reply, history.length - 1); setLeft(j.remaining);
         if (viaVoice) { viaVoice = false; if (!vmReply(j.reply)) speak(j.reply, d.querySelector('[data-act="speak"]')); }
@@ -3503,26 +3504,32 @@ if (CONFIG.trialEnabled) {
     if (vmOn && vmEl.dataset.s === "think") { viaVoice = false; vmSet("idle", "صار خطأ، اضغط المايك وجرّب مرة ثانية"); }
   };
   // اقتراح الوكيل المناسب: لو كلام المستخدم يناسب وكيل (تسويق، حسابات، بحث…) نعرض عليه ينتقل له، ونوضّح إنه بنقطة
+  // نقترح الوكيل بس للمهام الكبيرة (خطة، حملة، ميزانية، بحث، تقرير…) — الأسئلة البسيطة تروح للمساعد العادي مجاناً
   const AG_RX = [
-    ["accountant", /احسب|حساب (ال)?(ربح|تكلف|ميزاني)|تسعير|سعر البيع|هامش (ال)?ربح|نسبة (ال)?ربح|ميزانية|التكاليف|تكاليف|نقطة التعادل|دراسة جدوى|جدوى|الأرباح|ضريبة القيمة/],
-    ["researcher", /^ابحث|ابحث لي|ابحث عن|دوّر لي|دور لي|وش آخر|اعطني مصادر|تقرير عن|إحصائيات|احصائيات|حجم (ال)?سوق/],
-    ["marketer", /حملة|حملات|تسويق|اعلان|إعلان|إعلانات|اعلانات|ترويج|سناب شات|الجمهور المستهدف|منافسين|المنافسين|ماركتنق|marketing|زيادة (ال)?مبيعات/i],
-    ["business", /خطة عمل|فكرة مشروع|مشروع جديد|أبي أفتح|ابي افتح|ابغى افتح|أبغى أفتح|اسم (لـ?)?مشروع|اسم (لـ?)?محل|هوية (ال)?مشروع|ريادة/],
-    ["writer", /كابشن|كابشنات|سكربت|سكريبت|بوست|منشور|منشورات|هاشتاق|ريلز|محتوى (لـ?)?حساب/],
+    ["accountant", /ميزانية|دراسة جدوى|نقطة التعادل|هامش (ال)?ربح|نسبة (ال)?ربح|تسعير (منتج|منتجات|خدم)|احسب (لي )?(تكلف|التكاليف|الأرباح|الربح|المصاريف|الرواتب)|قائمة (ال)?دخل|التدفق النقدي/],
+    ["researcher", /^ابحث|ابحث لي|ابحث عن|دوّر لي عن|تقرير (شامل |مفصل )?عن|حجم (ال)?سوق|إحصائيات|احصائيات|قارن لي بين|مقارنة شاملة/],
+    ["marketer", /حملة (إعلانية|اعلانية|تسويقية)|سوّ لي حملة|سو لي حملة|خطة تسويق|خطة تسويقية|استراتيجية (ال)?تسويق|تحليل (ال)?منافسين|الجمهور المستهدف|خطة محتوى|زيادة (ال)?مبيعات|ميزانية (ال)?إعلانات/],
+    ["business", /خطة عمل|دراسة (ال)?سوق|فكرة مشروع|(أبي|ابي|أبغى|ابغى|ودي) (أفتح|افتح|أسوي|اسوي|أبدأ|ابدا) (مشروع|محل|متجر|شركة|مطعم|مقهى|كافيه)|خطوات (فتح|تأسيس)|تحليل swot|نموذج العمل/i],
+    ["writer", /(\d+|ثلاث|خمس|عشر|عشرة) (كابشن|كابشنات|منشور|منشورات|بوست|سكربت|سكربتات|أفكار محتوى|افكار محتوى)|سكربت (ريلز|فيديو|تيك توك|إعلان)|محتوى (شهر|أسبوع|اسبوع)/],
   ];
-  const agDetect = t => { if (t.length < 12) return null; for (const [id, rx] of AG_RX) if (rx.test(t)) return id; return null; };
+  const AG_SIMPLE = /^(وش|ايش|إيش|ما|ماهو|ما هو|ماهي|ما هي|ليش|كيف|متى|هل) (معنى|يعني|الفرق|هو|هي|تعريف)\b/;
+  const agDetect = t => { t = t.trim(); if (t.length < 20 || AG_SIMPLE.test(t)) return null; for (const [id, rx] of AG_RX) if (rx.test(t)) return id; return null; };
   let agNoAsk = false; try { agNoAsk = localStorage.getItem("ai_noagask") === "1"; } catch (e) {}
   const agOffer = (id, text) => {
     thread.querySelectorAll(".agof").forEach(x => x.remove());
     const a = AG[id], d = document.createElement("div"); d.className = "cm a agof";
-    d.innerHTML = `<span class="av">${LOGO}</span><div class="body"><div class="agof-c">${agIc(a)}<div><b>طلبك يناسب «${esc(a.n)}»</b><p>${esc(a.d)}</p><small>الوكيل يكلّف <b>نقطة</b> لكل رسالة${a.tg.includes("يبحث في النت") ? " (ونقطة لكل بحث في الإنترنت)" : ""}. والمساعد العادي مجاني ضمن رسائلك.</small><div class="agof-b"><button type="button" class="y" data-agyes="${id}">استخدم ${esc(a.n)} · نقطة</button><button type="button" data-agno>لا، كمّل عادي</button></div><button type="button" class="agof-n" data-agnever>لا تقترح الوكلاء مرة ثانية</button></div></div></div>`;
+    const now = cur && cur.agent && AG[cur.agent];
+    d.innerHTML = now
+      ? `<span class="av">${LOGO}</span><div class="body"><div class="agof-c">${agIc(a)}<div><b>هذا السؤال يناسب «${esc(a.n)}»</b><p>تحوّل له؟ يشوف المحادثة كاملة ويكمل من عند ${esc(now.n)}.</p><small>نفس السعر: <b>نقطة</b> لكل رسالة${a.tg.includes("يبحث في النت") ? " (ونقطة لكل بحث في الإنترنت)" : ""}.</small><div class="agof-b"><button type="button" class="y" data-agyes="${id}">تحوّل إلى ${esc(a.n)}</button><button type="button" data-agno>كمّل مع ${esc(now.n)}</button></div></div></div></div>`
+      : `<span class="av">${LOGO}</span><div class="body"><div class="agof-c">${agIc(a)}<div><b>طلبك يناسب «${esc(a.n)}»</b><p>${esc(a.d)}</p><small>الوكيل يكلّف <b>نقطة</b> لكل رسالة${a.tg.includes("يبحث في النت") ? " (ونقطة لكل بحث في الإنترنت)" : ""}. والمساعد العادي مجاني ضمن رسائلك.</small><div class="agof-b"><button type="button" class="y" data-agyes="${id}">استخدم ${esc(a.n)} · نقطة</button><button type="button" data-agno>لا، كمّل عادي</button></div><button type="button" class="agof-n" data-agnever>لا تقترح الوكلاء مرة ثانية</button></div></div></div>`;
+    d.dataset.ag = id;
     d.dataset.text = text; thread.appendChild(d); welcome.hidden = true; toBottom();
   };
   thread.addEventListener("click", e => {
     const of = e.target.closest(".agof"); if (!of) return;
     const text = of.dataset.text, y = e.target.closest("[data-agyes]");
     if (y) { of.remove(); if (cur) { cur.agent = y.dataset.agyes; agUI(); } return ask(text, true); }
-    if (e.target.closest("[data-agno]")) { of.remove(); if (cur) cur.noAg = true; return ask(text, true); }
+    if (e.target.closest("[data-agno]")) { of.remove(); if (cur) { if (cur.agent) (cur.noSw = cur.noSw || {})[of.dataset.ag] = 1; else cur.noAg = true; } return ask(text, true); }
     if (e.target.closest("[data-agnever]")) { of.remove(); agNoAsk = true; try { localStorage.setItem("ai_noagask", "1"); } catch (er) {} return ask(text, true); }
   });
   const ask = (text, agSkip) => {
@@ -3544,7 +3551,11 @@ if (CONFIG.trialEnabled) {
       return mediaReq(text, kind, r, ref);
     }
     thread.querySelectorAll(".agof").forEach(x => x.remove());
-    if (!agSkip && !agNoAsk && cur && !cur.agent && !cur.noAg && !cVis.length && !cFiles.length) { const id = agDetect(text); if (id) return agOffer(id, text); }
+    // اقتراح وكيل: في المحادثة العادية، أو تحويل لوكيل ثاني لو الموضوع تغيّر وهو مع وكيل
+    if (!agSkip && cur && !cVis.length && !cFiles.length) {
+      const id = agDetect(text);
+      if (id && (cur.agent ? id !== cur.agent && !(cur.noSw && cur.noSw[id]) : !agNoAsk && !cur.noAg)) return agOffer(id, text);
+    }
     const h = { role: "user", content: text };
     pendingImg = null;
     if (cVis.length) { h.refId = cVis[0].id; if (cVis.length > 1) h.refIds = cVis.map(v => v.id); pendingImg = cVis.map(v => v.data); cVis = []; drawChips(); }
@@ -5164,7 +5175,7 @@ if (CONFIG.trialEnabled) {
     history.forEach((m, i) => {
       if (m.role === "user") userMsg(m.shown ?? m.content, i, m);
       else if (m.media) { const d = aiShell(); d.classList.remove("busy"); d.querySelector(".md").innerHTML = mediaHTML(m.media); bindMedia(d, m); }
-      else { const d = aiShell(); d.classList.remove("busy"); d.querySelector(".md").innerHTML = (m.steps ? agSteps(m.steps) : "") + render(m.content); actions(d, m.content, i); }
+      else { const d = aiShell(); d.classList.remove("busy"); if (m.ag && AG[m.ag]) d.querySelector(".who b").textContent = AG[m.ag].n; d.querySelector(".md").innerHTML = (m.steps ? agSteps(m.steps) : "") + render(m.content); actions(d, m.content, i); }
     });
     const forms = thread.querySelectorAll("form[data-ask]"); forms.forEach((f, i) => { if (i < forms.length - 1 || history[history.length - 1]?.role !== "assistant") f.classList.add("done"); });
     ap.classList.remove("side"); toBottom(false);
