@@ -3796,6 +3796,7 @@ if (CONFIG.trialEnabled) {
       const { ok, j } = await mediaFetch({ action: "sty_describe", img: big, web: !!web }).catch(() => ({ ok: false, j: {} }));
       if (!ok || !j.d) { authErr(j); toast(j.error === "wrong_function" ? "خطأ في إعداد السيرفر: كود media-sql مو في مكانه" : "ما قدرنا نحلّل الصورة، جرّب صورة ثانية", "error"); return done(null); }
       const st = { id: "u" + Date.now().toString(36), n: j.n || "ستايلي", d: j.d, ...(j.subj ? { subj: j.subj } : {}), th, ...(web ? { web: 1 } : {}) };
+      if (!web) idb.put("styimg_" + st.id, big); // نحتاجها لو العميل يبي نفس منتجه في التصميم
       MY_STY.unshift(st); mySave(); toast(`انضاف ستايل «${st.n}»`, "success"); done(st);
     };
     inp.click();
@@ -4541,6 +4542,7 @@ if (CONFIG.trialEnabled) {
     const styO = !isDec && stSty[stKind] ? styList(stKind).find(x => x.id === stSty[stKind]) : null;
     // الستايل يروح لحاله (مو داخل الوصف) عشان الذكاء ياخذ منه الإحساس بس، وطلب العميل يبقى هو الموضوع
     const styF = styO ? { style: `«${styO.n}»: ${styO.d}`.slice(0, 700), ...(styO.subj ? { style_subj: styO.subj } : {}) } : {};
+    if (styO && styO.mine && kind === "image") { const si = await idb.get("styimg_" + styO.id).catch(() => null); if (typeof si === "string") styF.style_img = si; }
     const go = $("stGo"); go.disabled = true; go.querySelector("span").textContent = kind === "image" ? "يرسم…" : "يرسل…";
     const cap = isDec ? `${dec.room} · ${dec.sty}${note ? " · " + note : ""}` : prompt + (styO ? ` · ستايل «${styO.n}»` : "");
     const ph = document.createElement("figure"); ph.className = "mcard"; ph.innerHTML = `<div class="mframe r${ratio.replace(":", "-")}">${kind === "image" ? mosaic(isDec ? "يصمّم المكان…" : "يرسم صورتك…") : `<span class="mload">${IC.loader}</span>`}</div><figcaption>${esc(cap)}</figcaption>`;
