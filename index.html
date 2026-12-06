@@ -835,6 +835,7 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .ap-tools3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 12px 10px}.ap-tools3 .t3{position:relative;display:grid;justify-items:center;gap:4px;padding:9px 4px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:600 12px inherit;font-family:inherit;cursor:pointer}.ap-tools3 .t3:hover{border-color:rgba(56,189,248,.45)}.ap-tools3 .t3 .lu{width:18px;height:18px;color:var(--mute)}.ap-tools3 .fl-n{position:absolute;top:4px;inset-inline-end:4px;min-width:18px;height:16px;font-size:10px}
 .ap-sep{display:block;height:1px;background:var(--line);margin:4px 8px}
 @media (max-height:860px){.ap-create{grid-template-columns:repeat(3,1fr);gap:6px}.ap-create .ap-cr{flex-direction:column;justify-content:center;gap:5px;padding:8px 4px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:center}.ap-create .ap-cr>span:last-child{display:block}.ap-create .ap-cr b{font-size:11.5px;line-height:1.35}.ap-create .ap-cr .ic{width:28px;height:28px}.ap-create .ap-sep{display:none}.ap-create .ag-new{display:none}.ap-lbl{margin-top:8px}}
+.cn-b.ok{color:#6EE7B7;background:rgba(16,185,129,.12)}.cn-b.no{color:#FCA5A5;background:rgba(239,68,68,.12)}
 .agw{display:grid;justify-items:center;gap:10px;text-align:center}.agw .ai{width:64px;height:64px;border-radius:20px;display:grid;place-items:center}.agw .ai .lu{width:32px;height:32px}
 .agimg{display:grid;gap:10px;margin:10px 0;padding:14px;border-radius:16px;border:1px dashed rgba(56,189,248,.45);background:rgba(56,189,248,.05)}.agimg p{margin:0;font-size:13.5px;line-height:1.8}.agimg .r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.agimg small{color:var(--mute)}.agimg button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:11px;border:0;background:linear-gradient(135deg,#38BDF8,#1D4ED8);color:#fff;font:700 13px inherit;font-family:inherit;cursor:pointer}.agimg button[disabled]{opacity:.5}
 .cv-tip{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.18);color:var(--mute);font-size:12.5px;line-height:1.7}
@@ -3894,7 +3895,7 @@ if (CONFIG.trialEnabled) {
 
   /* ---------- الموصلات ---------- */
   const cn = $("cn");
-  const openCn = () => { cn.hidden = false; ap.classList.remove("side"); setTimeout(() => $("cnQ").focus({ preventScroll: true }), 50); };
+  const openCn = () => { cn.hidden = false; try { ccSync(); } catch (e) {} ap.classList.remove("side"); setTimeout(() => $("cnQ").focus({ preventScroll: true }), 50); };
   const closeCn = () => { cn.hidden = true; };
   document.addEventListener("click", e => { if (e.target.closest("[data-open-cn]")) { e.preventDefault(); openCn(); } });
   $("cnClose").addEventListener("click", closeCn);
@@ -5346,7 +5347,20 @@ if (CONFIG.trialEnabled) {
   const ccLoad = () => { try { return JSON.parse(localStorage.getItem("ai_custom_cn") || "[]"); } catch (e) { return []; } };
   const ccDraw = () => {
     const l = ccLoad(); $("cnMine").hidden = !l.length;
-    $("cnMineList").innerHTML = l.map(c => `<div class="cn-c mine"><span class="cn-ic">${IC.plug}</span><span class="cn-t"><b>${esc(c.n)}</b><small>${c.u ? esc(c.u.replace(/^https?:\/\//, "").slice(0, 40)) : "موصل مخصص"}</small></span><span class="cn-b wait">${IC.clock}قيد الإضافة</span></div>`).join("");
+    const ST = { new: ["wait", "قيد المراجعة"], working: ["wait", "نشتغل عليه"], done: ["ok", "جاهز"], rejected: ["no", "ما نقدر نضيفه"] };
+    $("cnMineList").innerHTML = l.map(c => { const st = ST[c.st] || ST.new; return `<div class="cn-c mine"><span class="cn-ic">${IC.plug}</span><span class="cn-t"><b>${esc(c.n)}</b><small>${c.note ? esc(c.note.slice(0, 90)) : c.u ? esc(c.u.replace(/^https?:\/\//, "").slice(0, 40)) : "موصل مخصص"}</small></span><span class="cn-b ${st[0]}">${st[0] === "wait" ? IC.clock : ""}${st[1]}</span></div>`; }).join("");
+  };
+  // حالة الطلبات من قاعدة البيانات (الإدارة تغيّرها من لوحة الإدارة)
+  const ccSync = async () => {
+    if (!AUTH.token) return;
+    const r = await fetch(CONFIG.supabaseUrl + "/rest/v1/connector_requests?select=app_name,url,status,admin_note&order=id.desc&limit=20", { headers: HDR }).catch(() => null);
+    if (!r || !r.ok) return;
+    const rows = await r.json().catch(() => []); if (!Array.isArray(rows) || !rows.length) return;
+    const seen = new Set(), l = [];
+    rows.forEach(x => { if (seen.has(x.app_name)) return; seen.add(x.app_name); l.push({ n: x.app_name, u: x.url || "", st: x.status || "new", note: x.admin_note || "" }); });
+    ccLoad().forEach(c => { if (!seen.has(c.n)) l.push(c); });
+    try { localStorage.setItem("ai_custom_cn", JSON.stringify(l.slice(0, 20))); } catch (e) {}
+    ccDraw();
   };
   const ccOpen = name => { ccForm.hidden = false; ccBtn.hidden = true; if (name) $("ccName").value = name; $("ccName").focus(); ccForm.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
   const ccClose = () => { ccForm.hidden = true; ccBtn.hidden = false; ccForm.reset(); };
