@@ -836,6 +836,11 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .ap-sep{display:block;height:1px;background:var(--line);margin:4px 8px}
 @media (max-height:860px){.ap-create{grid-template-columns:repeat(3,1fr);gap:6px}.ap-create .ap-cr{flex-direction:column;justify-content:center;gap:5px;padding:8px 4px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:center}.ap-create .ap-cr>span:last-child{display:block}.ap-create .ap-cr b{font-size:11.5px;line-height:1.35}.ap-create .ap-cr .ic{width:28px;height:28px}.ap-create .ap-sep{display:none}.ap-create .ag-new{display:none}.ap-lbl{margin-top:8px}}
 .cn-b.ok{color:#6EE7B7;background:rgba(16,185,129,.12)}.cn-b.no{color:#FCA5A5;background:rgba(239,68,68,.12)}
+.sty{margin-top:12px}.sty-h{margin:0 0 8px;font-weight:700;font-size:14px}.sty-h small{color:var(--mute);font-weight:500;font-size:12.5px;margin-inline-start:6px}
+.sty-g{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.sty-c{position:relative;flex:none;width:104px;display:grid;gap:5px;padding:5px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:600 11.5px inherit;font-family:inherit;cursor:pointer;text-align:center}.sty-c .th{display:block;aspect-ratio:4/3;border-radius:9px;overflow:hidden;background:#111}.sty-c .th svg{width:100%;height:100%;display:block}.sty-c.auto .th{display:grid;place-items:center;background:linear-gradient(135deg,#1D4ED8,#38BDF8)}.sty-c.auto b{color:#fff;font-size:22px}
+.sty-c.on{border-color:#38BDF8;background:rgba(56,189,248,.12);box-shadow:0 0 0 1px #38BDF8 inset}.sty-c em{position:absolute;top:8px;inset-inline-start:8px;font-style:normal;font-size:9.5px;padding:1px 5px;border-radius:5px;background:#38BDF8;color:#04101F;font-weight:800}
+.styof-c{padding:14px;border-radius:18px;border:1px solid rgba(56,189,248,.3);background:rgba(56,189,248,.05);max-width:620px}.styof-c>b{font-size:15px}.styof-c>p{margin:4px 0 10px;color:var(--mute);font-size:13px}.sty-g.w{flex-wrap:wrap;overflow:visible}.sty-g.w .sty-c{width:132px}.styof:not(.all) .sty-c.more{display:none}
+.acts .mredo{color:#7DD3FC}
 .agw{display:grid;justify-items:center;gap:10px;text-align:center}.agw .ai{width:64px;height:64px;border-radius:20px;display:grid;place-items:center}.agw .ai .lu{width:32px;height:32px}
 .agimg{display:grid;gap:10px;margin:10px 0;padding:14px;border-radius:16px;border:1px dashed rgba(56,189,248,.45);background:rgba(56,189,248,.05)}.agimg p{margin:0;font-size:13.5px;line-height:1.8}.agimg .r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.agimg small{color:var(--mute)}.agimg button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:11px;border:0;background:linear-gradient(135deg,#38BDF8,#1D4ED8);color:#fff;font:700 13px inherit;font-family:inherit;cursor:pointer}.agimg button[disabled]{opacity:.5}
 .cv-tip{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.18);color:var(--mute);font-size:12.5px;line-height:1.7}
@@ -1323,6 +1328,8 @@ html.light .mfl-i .ma button,html.light .pbar button{background:rgba(15,23,42,0.
 html.light .pbar .pi{color:#0F172A}
 html.light .ap-tools3 .t3{background:rgba(15,23,42,0.039)}
 @media (max-height:860px){html.light .ap-create .ap-cr{background:rgba(15,23,42,0.039)}}
+html.light .sty-c{background:rgba(15,23,42,0.039)}
+html.light .sty-c.auto b{color:#0F172A}
 html.light .cv-at{box-shadow:0 18px 40px rgba(15,23,42,.12)}
 html.light .ch-res{background:rgba(15,23,42,0.052)}
 html.light .ch-res .tg span{background:rgba(15,23,42,0.078)}
@@ -1798,6 +1805,7 @@ Authorization: Bearer sk_suhayl_••••
           </div>
           <textarea id="stPrompt" rows="3" maxlength="1000" required></textarea>
           <div class="st-sug" id="stSug"></div>
+          <div class="sty" id="stSty" hidden></div>
           <div class="st-row">
             <div class="ratio" role="radiogroup" aria-label="المقاس">
               <button type="button" data-ratio="1:1" title="مربع — بوست انستقرام وشعار"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /></svg><span>بوست</span></button>
@@ -3616,7 +3624,7 @@ if (CONFIG.trialEnabled) {
   const updateSend = () => { send.disabled = busy || (!input.value.trim() && !cVis.length) || remaining <= 0; };
 
   /* ---------- الإرسال ---------- */
-  const errs = { wrong_function: "خطأ في إعداد السيرفر: كود الدالة انلصق في الدالة الغلط — راجع Supabase ← Edge Functions",
+  const errs = { retry_limit: "خلصت الإعادات المجانية لليوم (3 مرات) — جرّب بكرة أو أنشئ بنقاط", retry_off: "الإعادة المجانية مو مفعّلة للحين", wrong_function: "خطأ في إعداد السيرفر: كود الدالة انلصق في الدالة الغلط — راجع Supabase ← Edge Functions",
   media_limit: "خلصت صورك العادية لليوم (4 صور). اشحن نقاط للصور الاحترافية، أو جرّب بكرة",
   video_soon: "المقاطع للمشتركين اشترك من 25 ريال واحصل على 60 نقطة (4 مقاطع).",
   video_subs: "المقاطع للمشتركين اشترك من 25 ريال واحصل على 60 نقطة (4 مقاطع).",
@@ -3694,6 +3702,7 @@ if (CONFIG.trialEnabled) {
         if (j.limit) LIMIT = j.limit; pendingImg = null;
         if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); }
         history.push({ role: "assistant", content: j.reply, ...(Array.isArray(j.src) && j.src.length ? { src: j.src.slice(0, 8) } : {}), ...(j.agSteps ? { steps: j.agSteps } : {}), ...(cur && cur.agent ? { ag: cur.agent } : {}) }); save();
+        if (j.tier_fail) toast("النموذج المتقدم ما رد الحين — جاوبك المساعد العادي ورجّعنا نقاطك", "info");
         if (j.web_skip) toast("البحث يحتاج نقطة — جاوبتك بدون بحث", "info");
         if (!streamed) await typeOut(d, j.reply); d.classList.remove("busy"); actions(d, j.reply, history.length - 1); setLeft(j.remaining);
         if (viaVoice) { viaVoice = false; if (!vmReply(j.reply)) speak(j.reply, d.querySelector('[data-act="speak"]')); }
@@ -3743,6 +3752,67 @@ if (CONFIG.trialEnabled) {
     if (e.target.closest("[data-agno]")) { of.remove(); if (cur) { if (cur.agent) (cur.noSw = cur.noSw || {})[of.dataset.ag] = 1; else cur.noAg = true; } return ask(text, true); }
     if (e.target.closest("[data-agnever]")) { of.remove(); agNoAsk = true; try { localStorage.setItem("ai_noagask", "1"); } catch (er) {} return ask(text, true); }
   });
+  // ---------- الستايلات: أمثلة بصرية يختار منها العميل، والذكاء يستلهم منها (بدون أي خدمة خارجية) ----------
+  const SV = (w, h, b) => `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${b}</svg>`;
+  const AD_STY = [
+    { id: "podium", n: "منتج على منصة", d: "المنتج على منصة دائرية أنيقة في استوديو، إضاءة ناعمة وظل خفيف، خلفية بلون واحد هادئ", t: SV(120, 90, '<rect width="120" height="90" fill="#E8DFF5"/><ellipse cx="60" cy="72" rx="34" ry="8" fill="#C9B8E6"/><rect x="26" y="62" width="68" height="10" fill="#D7C9EE"/><rect x="50" y="26" width="20" height="38" rx="5" fill="#7C5CC4"/><rect x="55" y="19" width="10" height="8" rx="2" fill="#4B3591"/>') },
+    { id: "lux", n: "فاخر داكن", d: "خلفية سوداء فخمة، إضاءة جانبية ذهبية تبرز حواف المنتج، لمسات ذهبية ودخان خفيف، طابع فاخر", t: SV(120, 90, '<rect width="120" height="90" fill="#0B0B0F"/><circle cx="60" cy="48" r="30" fill="#3A2A0A" opacity=".6"/><rect x="50" y="28" width="20" height="40" rx="4" fill="#1A1A1F" stroke="#D4A84B" stroke-width="2"/><rect x="55" y="21" width="10" height="8" rx="2" fill="#D4A84B"/><rect x="20" y="78" width="80" height="2" fill="#D4A84B" opacity=".6"/>') },
+    { id: "type", n: "تايبوغرافي جريء", d: "عنوان عربي كبير وجريء يملأ نص التصميم على خلفية بلون واحد قوي، والمنتج صغير جنبه، تصميم إعلاني حديث", t: SV(120, 90, '<rect width="120" height="90" fill="#FF5A1F"/><rect x="12" y="14" width="70" height="14" rx="2" fill="#fff"/><rect x="12" y="32" width="54" height="14" rx="2" fill="#fff"/><rect x="12" y="50" width="40" height="7" rx="2" fill="#2A0E04"/><rect x="88" y="44" width="18" height="34" rx="4" fill="#2A0E04"/>') },
+    { id: "flat", n: "فلات لاي", d: "تصوير من فوق (flat lay)، المنتج في النص ومحوله عناصر مرتبة بشكل فني (مكونات، أوراق، أدوات) على سطح ناعم", t: SV(120, 90, '<rect width="120" height="90" fill="#F3EDE4"/><rect x="48" y="30" width="24" height="30" rx="4" fill="#B07D52"/><circle cx="26" cy="22" r="9" fill="#7FB069"/><circle cx="96" cy="66" r="10" fill="#E9C46A"/><rect x="88" y="14" width="18" height="10" rx="3" fill="#D98E73"/><circle cx="22" cy="70" r="7" fill="#C2A27C"/>') },
+    { id: "life", n: "لايف ستايل", d: "صورة واقعية للمنتج وهو يُستخدم في مكان حقيقي (بيت، مقهى، شارع) بإضاءة طبيعية دافئة، إحساس حياة يومية", t: SV(120, 90, '<rect width="120" height="90" fill="#CFE3EE"/><rect y="58" width="120" height="32" fill="#B89A7A"/><rect x="74" y="10" width="34" height="30" fill="#FFF6D8" opacity=".8"/><circle cx="38" cy="38" r="12" fill="#6B4E3D"/><rect x="26" y="50" width="24" height="26" rx="6" fill="#4F7CAC"/><rect x="54" y="48" width="10" height="14" rx="2" fill="#E07A5F"/>') },
+    { id: "3d", n: "ثلاثي الأبعاد مرح", d: "تصميم ثلاثي الأبعاد ناعم بألوان باستيل، أشكال دائرية مرحة تطفو حول المنتج، إضاءة ناعمة مثل الألعاب", t: SV(120, 90, '<rect width="120" height="90" fill="#FFE3EC"/><circle cx="26" cy="24" r="10" fill="#9AD0F5"/><circle cx="96" cy="20" r="7" fill="#FFD166"/><rect x="86" y="58" width="16" height="16" rx="5" fill="#B5E48C"/><rect x="46" y="30" width="28" height="40" rx="12" fill="#FF8FAB"/><ellipse cx="60" cy="76" rx="22" ry="4" fill="#F4B6C7"/>') },
+    { id: "mini", n: "مينيمال", d: "تصميم بسيط جداً: خلفية فاتحة بلون واحد، مساحة فاضية كبيرة، المنتج وحده مع سطر نص صغير أنيق", t: SV(120, 90, '<rect width="120" height="90" fill="#F7F7F5"/><rect x="72" y="30" width="18" height="36" rx="4" fill="#2B2B2B"/><rect x="14" y="40" width="40" height="4" rx="2" fill="#2B2B2B"/><rect x="14" y="48" width="26" height="3" rx="1.5" fill="#9A9A9A"/>') },
+    { id: "splash", n: "حركة ورذاذ", d: "لقطة ديناميكية: رذاذ أو ماء أو مكونات تتطاير حول المنتج بحركة مجمدة، ألوان حيوية وإضاءة قوية", t: SV(120, 90, '<rect width="120" height="90" fill="#0E5AA7"/><path d="M20 70 Q40 30 60 60 T100 40" stroke="#7FD1FF" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="30" cy="30" r="4" fill="#BDE8FF"/><circle cx="92" cy="66" r="5" fill="#BDE8FF"/><circle cx="84" cy="20" r="3" fill="#fff"/><rect x="50" y="24" width="20" height="40" rx="5" fill="#F4F4F4"/>') },
+  ];
+  const WEB_STY = [
+    { id: "minimal", n: "مينيمال فاتح", d: "خلفية بيضاء ومساحات واسعة، نص أسود، خطوط رفيعة، زر واحد واضح، بدون زحمة", c: ["#FFFFFF", "#111111", "#E5E5E5", "#111111"] },
+    { id: "luxury", n: "فاخر داكن", d: "خلفية سوداء أو فحمية مع لمسات ذهبية، عناوين بخط أنيق، صور كبيرة داكنة، إحساس فخامة", c: ["#0E0E10", "#D4A84B", "#1C1C20", "#D4A84B"] },
+    { id: "bold", n: "عصري جريء", d: "عناوين ضخمة، ألوان قوية (بنفسجي وبرتقالي)، بطاقات بزوايا دائرية كبيرة وتوزيع بنتو", c: ["#1B0F3B", "#FF7A1A", "#7C3AED", "#FFFFFF"] },
+    { id: "soft", n: "ناعم باستيل", d: "ألوان باستيل هادئة (وردي وبيج)، زوايا دائرية، خطوط ودودة، صور فاتحة وظلال ناعمة", c: ["#FFF5F2", "#E78FA6", "#F6DCD3", "#5B3A44"] },
+    { id: "nature", n: "طبيعي", d: "ألوان الأرض والأخضر، أشكال عضوية، صور طبيعة ومنتجات، إحساس صحي ونظيف", c: ["#F3F1E7", "#3F6B3A", "#C9D6B8", "#2D3B26"] },
+    { id: "tech", n: "تقني", d: "خلفية كحلي داكنة، تدرجات أزرق نيون، زجاج شفاف (glassmorphism)، أرقام وإحصائيات وأيقونات خطية", c: ["#070B1A", "#38BDF8", "#1D2B53", "#A78BFA"] },
+    { id: "arabic", n: "تراثي عربي", d: "ألوان رملية وتيراكوتا، زخارف عربية هندسية خفيفة، عناوين بطابع خط عربي، إحساس أصيل ودافئ", c: ["#F6EBDD", "#B5532E", "#E8D3B5", "#4A2C1D"] },
+    { id: "playful", n: "مرح للأطفال", d: "ألوان أساسية زاهية، أشكال دائرية كبيرة، رسومات بسيطة، أزرار كبيرة ومرحة", c: ["#FFFBEA", "#FF5D5D", "#4ECDC4", "#FFD93D"] },
+  ];
+  const webThumb = st => { const [bg, ac, card, tx] = st.c; return SV(120, 90, `<rect width="120" height="90" fill="${bg}"/><rect x="6" y="6" width="108" height="9" rx="2" fill="${card}"/><rect x="92" y="8" width="16" height="5" rx="2.5" fill="${ac}"/><rect x="10" y="22" width="56" height="8" rx="2" fill="${tx}"/><rect x="10" y="33" width="42" height="5" rx="2" fill="${tx}" opacity=".45"/><rect x="10" y="43" width="22" height="8" rx="4" fill="${ac}"/><rect x="72" y="21" width="40" height="32" rx="${st.id === "minimal" || st.id === "luxury" ? 1 : 8}" fill="${card}"/><rect x="8" y="60" width="32" height="24" rx="${st.id === "bold" || st.id === "playful" || st.id === "soft" ? 8 : 2}" fill="${card}"/><rect x="44" y="60" width="32" height="24" rx="${st.id === "bold" || st.id === "playful" || st.id === "soft" ? 8 : 2}" fill="${card}"/><rect x="80" y="60" width="32" height="24" rx="${st.id === "bold" || st.id === "playful" || st.id === "soft" ? 8 : 2}" fill="${ac}" opacity=".85"/>`); };
+  // نرشّح 3 ستايلات تناسب الطلب حسب كلماته
+  const STY_HINT = [
+    [/عطر|عود|بخور|مجوهر|ذهب|ساعة|ساعات|فاخر|فخم/, ["lux", "podium", "splash"], ["luxury", "minimal", "arabic"]],
+    [/قهوة|كوفي|مقهى|كافيه|مطعم|شاورما|برجر|بيتزا|حلويات|كيك|مشاوي|أكل|اكل|تمر|عسل|شاي/, ["life", "flat", "type"], ["arabic", "soft", "nature"]],
+    [/تطبيق|تقني|تقنية|برمج|ذكاء|منصة|شركة ناشئة|سوفت|شحن|سيارة|سيارات|جوال|الكترون|إلكترون/, ["type", "splash", "podium"], ["tech", "bold", "minimal"]],
+    [/ملابس|أزياء|ازياء|عباي|فستان|حذاء|أحذية|شنط|موضة/, ["mini", "life", "type"], ["minimal", "bold", "soft"]],
+    [/أطفال|اطفال|حضانة|ألعاب|العاب|مدرسة|روضة/, ["3d", "type", "flat"], ["playful", "soft", "bold"]],
+    [/عناية|بشرة|شعر|كريم|صحة|طبيعي|عضوي|زراعة|نبات|ورد|زهور/, ["podium", "flat", "mini"], ["nature", "soft", "minimal"]],
+    [/عقار|عقارات|فيلا|شقق|مقاولات|بناء|تصميم داخلي|ديكور/, ["life", "mini", "lux"], ["luxury", "minimal", "nature"]],
+  ];
+  const styPick = (text, web) => { for (const [rx, a, w] of STY_HINT) if (rx.test(text)) return web ? w : a; return web ? ["minimal", "bold", "luxury"] : ["podium", "type", "life"]; };
+  const stSty = { image: "", video: "" };
+  const styDraw = () => {
+    const box = $("stSty"), on = stKind === "image" || stKind === "video";
+    box.hidden = !on; if (!on) return;
+    const rec = styPick($("stPrompt").value || "", false), cur2 = stSty[stKind];
+    const L = [...AD_STY].sort((a, b) => (rec.includes(b.id) ? 1 : 0) - (rec.includes(a.id) ? 1 : 0));
+    box.innerHTML = `<p class="sty-h">الستايل <small>${cur2 ? "اخترت: " + esc(AD_STY.find(x => x.id === cur2).n) : "اختر واحد يعجبك، أو خلّه على الذكاء"}</small></p><div class="sty-g"><button type="button" class="sty-c auto${cur2 ? "" : " on"}" data-stysel=""><span class="th"><b>✦</b></span><span>الذكاء يختار</span></button>${L.map(x => `<button type="button" class="sty-c${cur2 === x.id ? " on" : ""}" data-stysel="${x.id}" title="${esc(x.d)}"><span class="th">${x.t}</span><span>${esc(x.n)}</span>${rec.includes(x.id) ? "<em>يناسبك</em>" : ""}</button>`).join("")}</div>`;
+  };
+  $("stSty").addEventListener("click", e => { const b = e.target.closest("[data-stysel]"); if (!b) return; stSty[stKind] = b.dataset.stysel; styDraw(); });
+  let styT = 0; $("stPrompt").addEventListener("input", () => { clearTimeout(styT); styT = setTimeout(styDraw, 400); });
+  // في المحادثة: لما يطلب موقع، نعرض عليه 3 ستايلات قبل ما نبدأ
+  const WEB_RX = /(سو|سوي|سوّ|سوّي|صمم|صمّم|ابي|أبي|ابغى|أبغى|اعمل|ابن|ابني|أنشئ|انشئ|جهز|جهّز|اسوي|نبي).{0,30}(موقع|صفحة هبوط|صفحه هبوط|landing|لاندنق|ويب سايت|website|متجر إلكتروني|متجر الكتروني|صفحة ويب|صفحه ويب)/i;
+  const styOffer = text => {
+    thread.querySelectorAll(".styof").forEach(x => x.remove());
+    const rec = styPick(text, true), all = [...WEB_STY].sort((a, b) => (rec.includes(b.id) ? 1 : 0) - (rec.includes(a.id) ? 1 : 0));
+    const d = document.createElement("div"); d.className = "cm a styof"; d.dataset.text = text;
+    d.innerHTML = `<span class="av">${LOGO}</span><div class="body"><div class="styof-c"><b>اختر ستايل لموقعك</b><p>رشّحنا لك 3 تناسب طلبك — اختر واحد والذكاء يصمم بروحه، أو خلّه يختار.</p><div class="sty-g w">${all.map((x, i) => `<button type="button" class="sty-c${i > 2 ? " more" : ""}" data-wsty="${x.id}" title="${esc(x.d)}"><span class="th">${webThumb(x)}</span><span>${esc(x.n)}</span>${rec.includes(x.id) ? "<em>يناسبك</em>" : ""}</button>`).join("")}</div><div class="agof-b"><button type="button" data-wsmore>شوف كل الستايلات</button><button type="button" data-wsty="">الذكاء يختار</button></div></div></div>`;
+    thread.appendChild(d); welcome.hidden = true; toBottom();
+  };
+  thread.addEventListener("click", e => {
+    const of = e.target.closest(".styof"); if (!of) return;
+    if (e.target.closest("[data-wsmore]")) { of.classList.add("all"); e.target.closest("[data-wsmore]").remove(); return; }
+    const b = e.target.closest("[data-wsty]"); if (!b) return;
+    const st = WEB_STY.find(x => x.id === b.dataset.wsty), text = of.dataset.text; of.remove();
+    if (cur) cur.styAsked = true;
+    ask(st ? `${text}\n\nالستايل المختار: «${st.n}» — ${st.d}. الألوان: ${st.c.join("، ")}.` : text, true);
+  });
   const ask = (text, agSkip) => {
     text = text.trim(); if (!text && cVis.length && !cRef) text = cVis.length > 1 ? "حلّل هذي الصور واشرح وش فيها" : "حلّل هذي الصورة واشرح وش فيها";
     if (!text || busy || !phone || remaining <= 0) return;
@@ -3763,6 +3833,7 @@ if (CONFIG.trialEnabled) {
     }
     thread.querySelectorAll(".agof").forEach(x => x.remove());
     // اقتراح وكيل: في المحادثة العادية، أو تحويل لوكيل ثاني لو الموضوع تغيّر وهو مع وكيل
+    if (!agSkip && cur && !cur.styAsked && cMode !== "image" && cMode !== "video" && WEB_RX.test(text) && !/الستايل المختار/.test(text)) { cur.styAsked = true; return styOffer(text); }
     if (!agSkip && cur && !cVis.length && !cFiles.length) {
       const id = agDetect(text);
       const curFits = cur.agent && (AG_RX.find(x => x[0] === cur.agent) || [0, /$^/])[1].test(text); // لو الطلب يناسب الوكيل الحالي بعد، يكمل معه
@@ -3950,7 +4021,7 @@ if (CONFIG.trialEnabled) {
   const mediaFetch = (body, raw) => fetch(CONFIG.supabaseUrl + CONFIG.mediaPath, { method: "POST", headers: HDR, body: JSON.stringify({ phone, ...body }) }).then(async r => raw ? r : { ok: r.ok, status: r.status, j: await r.json().catch(() => ({})) });
   const mediaHTML = m => {
     const cap = `<figcaption>${esc(m.prompt)}</figcaption>`;
-    if (m.type === "image") return `<figure class="mcard" data-mid="${m.id}" data-base="${esc(m.base || m.prompt)}"><div class="mframe r${m.ratio.replace(":", "-")}"><span class="mload">${IC.loader}</span></div><figcaption>${esc(m.prompt)}${m.approx ? '<small class="mnote">تعديل تقريبي — التعديل الدقيق على نفس الصورة متاح مع الباقات</small>' : ""}</figcaption><div class="acts"><button type="button" data-medit>${IC.wand}حدّد وعدّل</button><button type="button" data-mdl>${IC.dl}تحميل</button></div></figure>`;
+    if (m.type === "image") return `<figure class="mcard" data-mid="${m.id}" data-base="${esc(m.base || m.prompt)}"><div class="mframe r${m.ratio.replace(":", "-")}"><span class="mload">${IC.loader}</span></div><figcaption>${esc(m.prompt)}${m.approx ? '<small class="mnote">تعديل تقريبي — التعديل الدقيق على نفس الصورة متاح مع الباقات</small>' : ""}</figcaption><div class="acts"><button type="button" data-medit>${IC.wand}حدّد وعدّل</button><button type="button" data-mdl>${IC.dl}تحميل</button>${m.decor || m.redone ? "" : `<button type="button" class="mredo" data-mredo title="لو النتيجة ما عجبتك نعيدها مجاناً (3 مرات في اليوم)"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>ما عجبتني؟ أعد مجاناً</button>`}</div></figure>`;
     return `<figure class="mcard v" data-job="${esc(m.job)}" data-base="${esc(m.base || m.prompt)}"><div class="mframe r${m.ratio.replace(":", "-")}"><div class="mstat"><span class="${m.status === "completed" ? "mplay" : "mload"}">${m.status === "completed" ? IC.play : IC.loader}</span><b>${m.status === "completed" ? "جاهز — اضغط للتشغيل" : "يصوّر المقطع…"}</b><small>${m.status === "completed" ? "" : "عادة ياخذ من دقيقة إلى 3 دقائق، تقدر تكمل محادثتك"}</small></div></div>${cap}<div class="acts"><button type="button" data-medit hidden>${IC.wand}حدّد وعدّل</button><button type="button" data-mdl hidden>${IC.dl}تحميل</button></div></figure>`;
   };
   const fillImage = async fig => {
@@ -3962,9 +4033,14 @@ if (CONFIG.trialEnabled) {
     const job = fig.dataset.job, fr = fig.querySelector(".mframe");
     const show = url => { fr.innerHTML = `<div class="vwrap" data-vopen><video src="${url}" muted playsinline loop preload="metadata"></video><span class="vp">${IC.play}</span></div>`; fig.querySelectorAll("[data-mdl],[data-medit]").forEach(b => b.hidden = false); };
     if (vidCache[job]) return show(vidCache[job]);
+    // نحفظ المقطع على الجهاز أول مرة — روابط المقاطع عند المزود تنتهي بعد فترة
+    const saved = await idb.get("vid_" + job);
+    if (saved instanceof Blob && saved.size > 1000) { vidCache[job] = URL.createObjectURL(saved); return show(vidCache[job]); }
     const r = await mediaFetch({ action: "video_file", job }, true).catch(() => null);
-    if (r && r.ok && /video/.test(r.headers.get("content-type") || "")) { vidCache[job] = URL.createObjectURL(await r.blob()); return show(vidCache[job]); }
-    fr.querySelector("b").textContent = r && r.status === 409 ? "يجهّز الملف…" : "انتهت صلاحية المقطع، ولّده من جديد";
+    if (r && r.ok && /video/.test(r.headers.get("content-type") || "")) { const bl = await r.blob(); idb.put("vid_" + job, bl); vidCache[job] = URL.createObjectURL(bl); return show(vidCache[job]); }
+    const msg = r && r.status === 409 ? "يجهّز الملف…" : "انتهت صلاحية المقطع، ولّده من جديد";
+    const bt = fr.querySelector("b"); if (bt) bt.textContent = msg; else fr.innerHTML = `<div class="mstat"><b>${msg}</b></div>`;
+    if (r && r.status === 409 && +(fig.dataset.r409 || 0) < 10) { fig.dataset.r409 = +(fig.dataset.r409 || 0) + 1; setTimeout(() => fig.isConnected && loadVideo(fig, h), 8000); }
   };
   const pollVideo = (fig, h, sv = save) => {
     const job = fig.dataset.job; let tries = 0;
@@ -3994,24 +4070,38 @@ if (CONFIG.trialEnabled) {
     if (a.href) a.click();
   };
   thread.addEventListener("click", onDl); $("studio").addEventListener("click", onDl);
+  // «ما عجبتني؟ أعد مجاناً»: نعيد نفس الطلب بدون نقاط (السيرفر يحدّها 3 باليوم)
+  let stRedo = false;
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-mredo]"); if (!b) return;
+    const fig = b.closest("figure"), mid = fig && fig.dataset.mid; if (!mid) return;
+    const inStudio = !!b.closest("#studio");
+    const item = (history.find(m => m.media && m.media.id === mid) || {}).media || GAL.find(g => g.id === mid);
+    if (!item) return toast("ما لقينا تفاصيل الصورة", "info");
+    if (busy && !inStudio) return toast("انتظر لين يخلص الرد", "info");
+    b.remove();
+    if (inStudio) { $("stPrompt").value = item.base || item.prompt; stRatio[stKind] = item.ratio || stRatio[stKind]; stRedo = true; $("stForm").requestSubmit(); return; }
+    const refData = item.rbase !== undefined ? await idb.get(mid + "_ref") : null;
+    await mediaReq(item.prompt, "image", item.ratio || "1:1", refData ? { data: refData, base: item.rbase } : null, { free: true });
+  });
   // تأثير «الفسيفساء» وقت إنشاء الصور: مربعات بألوان المنصة تتجمّع
   const MOSA_C = ["#1D4ED8", "#2563EB", "#38BDF8", "#0EA5E9", "#1E3A8A", "#F5C77A", "#60A5FA"];
   const mosaic = (cap = "يرسم صورتك…") => `<div class="mosa" aria-label="${esc(cap)}">${Array.from({ length: 108 }, (_, i) => `<i style="background:${MOSA_C[Math.floor(Math.random() * 7)]};animation-delay:${(Math.random() * 1.2).toFixed(2)}s"></i>`).join("")}<span>${esc(cap)}</span></div>`;
   window.__mosaic = mosaic;
-  const mediaReq = async (prompt, kind, ratio, ref) => {
+  const mediaReq = async (prompt, kind, ratio, ref, opt = {}) => {
     busy = true; updateSend();
     const d = aiShell(); d.querySelector(".thinking").firstChild.textContent = kind === "image" ? (ref ? "يعدّل الصورة" : "يرسم") : (ref && !ref.start ? "يعدّل المقطع" : "يجهّز المقطع"); toBottom();
     let mz = null;
     if (kind === "image") { mz = document.createElement("div"); mz.className = `mframe r${ratio.replace(":", "-")}`; mz.style.maxWidth = "420px"; mz.innerHTML = mosaic(ref ? "يعدّل صورتك…" : "يرسم صورتك…"); d.querySelector(".body").appendChild(mz); toBottom(); }
-    const body = { action: kind, prompt, ratio, quality: cQual[kind] };
+    const body = { action: kind, prompt, ratio, quality: opt.free ? "pro" : cQual[kind], ...(opt.free ? { free_retry: true } : {}) };
     if (ref) { if (ref.data) body.ref = ref.data; if (ref.base) body.base = ref.base; if (ref.region) body.region = ref.region; if (ref.crop) body.crop = ref.crop; if (ref.job) { body.action = "video_edit"; body.job = ref.job; } if (ref.start) body.start = ref.start; }
     const { ok, j } = await mediaFetch(body).catch(() => ({ ok: false, j: {} }));
     if (mz) mz.remove();
     d.classList.remove("busy");
     if (ok && (j.data || j.job)) {
       const base = ref && ref.base ? (ref.base + "، " + prompt).slice(-900) : prompt;
-      const media = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt, base, approx: !!(ref && ref.data) && j.ref_used === false } : { type: "video", job: j.job, status: "pending", ratio, prompt, base };
-      if (media.type === "image") await idb.put(media.id, j.data);
+      const media = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt, base, approx: !!(ref && ref.data) && j.ref_used === false, ...(opt.free ? { redone: 1 } : {}), ...(ref && ref.data ? { rbase: ref.base || "" } : {}) } : { type: "video", job: j.job, status: "pending", ratio, prompt, base };
+      if (media.type === "image") { await idb.put(media.id, j.data); if (ref && ref.data) idb.put(media.id + "_ref", ref.data); }
    const h = { role: "assistant", content: (kind === "image" ? " صورة: " : " فيديو: ") + prompt, media };
       history.push(h); save();
       GAL.unshift(Object.assign({}, media)); galSave();
@@ -4022,6 +4112,7 @@ if (CONFIG.trialEnabled) {
         window.__refreshProfile && window.__refreshProfile();
     if (kind === "image" && j.quality === "normal" && body.quality !== "normal") toast("خلصت نقاطك، فطلعت الصورة بجودة عادية. اشحن نقاط وترجع الجودة الاحترافية", "info");
         else if (j.cost) toast(`انخصم ${j.cost} نقطة · باقي ${fmtN(j.points)} نقطة`, "info");
+        else if (opt.free) toast("أعدناها لك مجاناً — بدون نقاط", "ok");
       }
     } else {
       authErr(j); d.querySelector(".md").innerHTML = `<div class="cerr">${esc(window.__qErr(j) || errs[j.error] || "تعذّر الاتصال، حاول مرة ثانية.")}</div>`;
@@ -4338,7 +4429,8 @@ if (CONFIG.trialEnabled) {
     studio.hidden = false; ap.classList.add("in-studio"); ap.classList.remove("side");
     document.querySelectorAll(".ap-cr").forEach(b => b.classList.toggle("on", b.dataset.studio === kind));
     const isFl = kind === "floor", isCh = kind === "char", isAg = kind === "agents", isMf = kind === "files"; $("stMain").hidden = isFl || isCh || isAg || isMf; $("flr").hidden = !isFl; $("chr").hidden = !isCh; $("agt").hidden = !isAg; $("mfl").hidden = !isMf;
-    if (isMf) return mflDraw(); studio.classList.toggle("wide", isFl);
+    if (isMf) return mflDraw();
+    try { styDraw(); } catch (e) {} studio.classList.toggle("wide", isFl);
     if (isAg) return agDraw();
     if (isCh) return CHR.open();
     if (isFl) { studio.hidden = false; ap.classList.add("in-studio"); ap.classList.remove("side"); return FLR.open(); }
@@ -4395,18 +4487,21 @@ if (CONFIG.trialEnabled) {
   $("stForm").addEventListener("submit", async e => {
     e.preventDefault();
     const isDec = stKind === "decor", note = $("stPrompt").value.trim(), ratio = stRatio[stKind], kind = isDec ? "image" : stKind;
-    const prompt = !isDec ? note : dec.img
+    let prompt = !isDec ? note : dec.img
       ? `أعد تصميم ديكور هذي الصورة (${dec.room}) بستايل ${dec.sty}. حافظ على نفس شكل المكان وأبعاده والجدران والنوافذ والأبواب وزاوية التصوير، وغيّر الأثاث والألوان والإضاءة والإكسسوارات فقط. صورة تصميم داخلي واقعية واحترافية مثل مجلات الديكور، إضاءة طبيعية ناعمة. أحجام الأثاث واقعية ومتناسبة مع مساحة المكان، ألوان غنية وتباين واضح بدون بهتان، وبدون أي كتابة أو حروف عشوائية على السجاد أو الجدران.${note ? " ملاحظات: " + note : ""}`
       : `تصميم داخلي واقعي لـ${dec.room} بستايل ${dec.sty}، صورة احترافية مثل مجلات الديكور، زاوية واسعة، إضاءة طبيعية ناعمة، تفاصيل وأثاث متناسق. أحجام الأثاث واقعية ومتناسبة مع مساحة المكان، ألوان غنية وتباين واضح بدون بهتان، وبدون أي كتابة أو حروف عشوائية على السجاد أو الجدران.${note ? " ملاحظات: " + note : ""}`;
     if ((!isDec && prompt.length < 3) || !phone) return;
+    const freeRedo = stRedo; stRedo = false;
+    const styO = !isDec && !freeRedo && stSty[stKind] ? AD_STY.find(x => x.id === stSty[stKind]) : null;
+    if (styO) prompt += `، بستايل «${styO.n}»: ${styO.d}`;
     const go = $("stGo"); go.disabled = true; go.querySelector("span").textContent = kind === "image" ? "يرسم…" : "يرسل…";
     const cap = isDec ? `${dec.room} · ${dec.sty}${note ? " · " + note : ""}` : prompt;
     const ph = document.createElement("figure"); ph.className = "mcard"; ph.innerHTML = `<div class="mframe r${ratio.replace(":", "-")}">${kind === "image" ? mosaic(isDec ? "يصمّم المكان…" : "يرسم صورتك…") : `<span class="mload">${IC.loader}</span>`}</div><figcaption>${esc(cap)}</figcaption>`;
     $("stEmpty").hidden = true; $("stGalLbl").hidden = false; $("stGrid").prepend(ph);
-    const { ok, j } = await mediaFetch({ action: kind, prompt, ratio, quality: isDec ? "pro" : cQual[kind], ...(isDec ? { purpose: "decor", dq: cQual.decor } : {}), ...(isDec && dec.img ? { ref: dec.img } : {}) }).catch(() => ({ ok: false, j: {} }));
+    const { ok, j } = await mediaFetch({ action: kind, prompt, ratio, quality: isDec || freeRedo ? "pro" : cQual[kind], ...(freeRedo ? { free_retry: true } : {}), ...(isDec ? { purpose: "decor", dq: cQual.decor } : {}), ...(isDec && dec.img ? { ref: dec.img } : {}) }).catch(() => ({ ok: false, j: {} }));
     go.disabled = false; go.querySelector("span").textContent = "أنشئ";
     if (ok && (j.data || j.job)) {
-      const g = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt: cap, base: prompt, ...(isDec ? { decor: 1 } : {}) } : { type: "video", job: j.job, status: "pending", ratio, prompt, base: prompt };
+      const g = kind === "image" ? { type: "image", id: Date.now().toString(36), ratio, prompt: cap, base: prompt, ...(isDec ? { decor: 1 } : {}), ...(freeRedo ? { redone: 1 } : {}) } : { type: "video", job: j.job, status: "pending", ratio, prompt, base: prompt };
       if (g.type === "image") await idb.put(g.id, isDec ? await autoLevels(j.data) : j.data);
       GAL.unshift(g); galSave(); $("stPrompt").value = "";
       if (typeof j.points === "number") { if (MYPLAN) MYPLAN.points = j.points; window.__refreshProfile && window.__refreshProfile(); if (j.cost) toast(`انخصم ${j.cost} نقطة · باقي ${fmtN(j.points)} نقطة`, "info"); }
