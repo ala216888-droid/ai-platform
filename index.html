@@ -3220,13 +3220,15 @@ if (CONFIG.trialEnabled) {
   const projBar = (d, text) => {
     d.querySelector(".pbar")?.remove();
     const pj = projFrom(text); if (!pj) return;
-    const multi = pj.order.length > 1, id = "p" + (++fileSeq); PROJ.set(id, pj);
+    const multi = pj.order.length > 1; if (!multi) return; // الصفحة الوحدة لها بطاقتها (معاينة / افتح)
+    const id = "p" + (++fileSeq); PROJ.set(id, pj);
     if (multi) libAdd("site", pj.name, pj);
     const b = document.createElement("div"); b.className = "pbar";
     b.innerHTML = `<span class="pi"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span><span class="pt"><b>${esc(pj.name)}</b><small>${multi ? `مشروع موقع · ${pj.order.length} ملفات: ${pj.order.slice(0, 4).map(esc).join("، ")}${pj.order.length > 4 ? "…" : ""}` : "صفحة HTML جاهزة"}</small></span><span class="pa"><button type="button" class="y" data-site-open="${id}">افتح الموقع ↗</button><button type="button" data-site-zip="${id}">${multi ? "تحميل ZIP" : "تحميل HTML"}</button>${multi ? "" : `<button type="button" data-site-save="${id}">احفظ في ملفاتي</button>`}</span>`;
     const acts = d.querySelector(".acts"); (acts ? acts.parentNode : d.querySelector(".body")).insertBefore(b, acts || null);
   };
   document.addEventListener("click", e => {
+    const po = e.target.closest("[data-pc-open]"); if (po) { const code = po.closest(".pcard")?.querySelector("pre code")?.textContent || ""; if (code) openSite({ name: (code.match(/<title[^>]*>([^<]{1,60})<\/title>/i) || [])[1] || "صفحة", files: { "index.html": code }, order: ["index.html"], start: "index.html" }); return; }
     const o = e.target.closest("[data-site-open]"); if (o) { const pj = PROJ.get(o.dataset.siteOpen); if (pj) openSite(pj); return; }
     const z = e.target.closest("[data-site-zip]"); if (z) { const pj = PROJ.get(z.dataset.siteZip); if (!pj) return; if (pj.order.length > 1) siteZip(pj); else dlBlob(new Blob([pj.files[pj.order[0]]], { type: "text/html" }), (pj.name.replace(/[\\\/:*?"<>|]+/g, " ").trim() || "page") + ".html"); return; }
     const sv = e.target.closest("[data-site-save]"); if (sv) { const pj = PROJ.get(sv.dataset.siteSave); if (pj) { libAdd("site", pj.name, pj); sv.textContent = "انحفظ ✓"; sv.disabled = true; } return; }
@@ -3308,7 +3310,7 @@ if (CONFIG.trialEnabled) {
     const page = canView && (/<html|<!doctype/i.test(code) || code.split("\n").length > 14);
     if (page) {
       const ttl = (code.match(/<title[^>]*>([^<]{1,60})<\/title>/i) || [])[1] || "صفحة ويب";
-      return `<div class="code pcard"><div class="pc-top"><span class="pc-ic"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M10 4v4" /> <path d="M2 8h20" /> <path d="M6 4v4" /></svg></span><span class="pc-t"><b>${esc(ttl.trim())}</b><small>صفحة HTML · ${code.split("\n").length} سطر</small></span></div><div class="pc-acts"><button type="button" class="pc-go" data-preview>${IC.eye}معاينة</button><button type="button" data-toggle-code><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /></svg><span>الكود</span></button><button type="button" data-copy-code>${IC.copy}نسخ</button></div><pre hidden><code>${esc(code)}</code></pre></div>`;
+      return `<div class="code pcard"><div class="pc-top"><span class="pc-ic"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M10 4v4" /> <path d="M2 8h20" /> <path d="M6 4v4" /></svg></span><span class="pc-t"><b>${esc(ttl.trim())}</b><small>صفحة HTML · ${code.split("\n").length} سطر</small></span></div><div class="pc-acts"><button type="button" class="pc-go" data-preview>${IC.eye}معاينة</button><button type="button" data-toggle-code><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /></svg><span>الكود</span></button><button type="button" data-copy-code>${IC.copy}نسخ</button><button type="button" data-pc-open title="افتحها في صفحة جديدة برا المنصة">افتح ↗</button></div><pre hidden><code>${esc(code)}</code></pre></div>`;
     }
     return `<div class="code"><div class="code-h"><span>${esc(lang || "code")}</span><span class="acts2">${canView ? `<button type="button" class="pvb" data-preview>${IC.eye}معاينة</button>` : ""}<button type="button" data-copy-code>${IC.copy}نسخ الكود</button></span></div><pre><code>${esc(code)}</code></pre></div>`;
   }).join("");
@@ -3614,7 +3616,7 @@ if (CONFIG.trialEnabled) {
   const updateSend = () => { send.disabled = busy || (!input.value.trim() && !cVis.length) || remaining <= 0; };
 
   /* ---------- الإرسال ---------- */
-  const errs = {
+  const errs = { wrong_function: "خطأ في إعداد السيرفر: كود الدالة انلصق في الدالة الغلط — راجع Supabase ← Edge Functions",
   media_limit: "خلصت صورك العادية لليوم (4 صور). اشحن نقاط للصور الاحترافية، أو جرّب بكرة",
   video_soon: "المقاطع للمشتركين اشترك من 25 ريال واحصل على 60 نقطة (4 مقاطع).",
   video_subs: "المقاطع للمشتركين اشترك من 25 ريال واحصل على 60 نقطة (4 مقاطع).",
@@ -4692,7 +4694,7 @@ if (CONFIG.trialEnabled) {
         const { ok, j } = await mediaFetch({ action: "improve", text: t, kind: kf() }).catch(() => ({ ok: false, j: {} }));
         b.disabled = false; sp.textContent = old;
         if (ok && j.text) { ta.dataset.prev = t; ta.value = j.text; ta.dataset.imp = j.text; u.hidden = false; ta.dispatchEvent(new Event("input")); u.hidden = false; ta.focus(); }
-        else { authErr(j); toast(j.error === "blocked" ? "ما نقدر نحسّن هذا الوصف لأنه يخالف سياسة الاستخدام" : "ما قدرنا نحسّن الوصف الحين، جرّب بعد شوي", "info"); }
+        else { authErr(j); toast(j.error === "blocked" ? "ما نقدر نحسّن هذا الوصف لأنه يخالف سياسة الاستخدام" : j.error === "wrong_function" ? "خطأ في إعداد السيرفر: كود media-sql مو في مكانه — راجع Supabase" : "ما قدرنا نحسّن الوصف الحين، جرّب بعد شوي", "info"); }
       });
     });
   })();
