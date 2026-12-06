@@ -97,6 +97,7 @@ button{font:inherit;cursor:pointer}
       <button type="button" data-m="dash" class="on">📊 لوحة التحكم</button>
       <button type="button" data-m="users">👥 المستخدمين</button>
       <button type="button" data-m="pay">💳 طلبات الدفع<em id="nPend2">0</em></button>
+      <button type="button" data-m="cn">🔌 طلبات الموصلات<em id="nCn">0</em></button>
     </div>
     <section id="vDash"><div class="stats" id="stats"></div>
       <div class="me-t"><b>🧪 جرّب المنصة بنفسك كأي باقة</b><small>يتغيّر حسابك أنت فقط، بدون دفع. افتح المنصة بعدها وجرّب بحدود الباقة الحقيقية.</small>
@@ -109,6 +110,17 @@ button{font:inherit;cursor:pointer}
       </div>
       <div class="tblw"><table class="utable"><thead><tr><th>المستخدم</th><th>واتساب</th><th>الحالة</th><th>النقاط</th><th>سجّل</th></tr></thead><tbody id="ubody"></tbody></table></div>
       <p class="sec-t" id="ucount"></p>
+    </section>
+    <section id="vCn" hidden>
+      <div class="tabs" id="cnTabs">
+        <button type="button" data-c="new" class="on">جديدة<em id="nCn2">0</em></button>
+        <button type="button" data-c="working">نشتغل عليها</button>
+        <button type="button" data-c="done">جاهزة</button>
+        <button type="button" data-c="rejected">مرفوضة</button>
+        <button type="button" class="ghost" id="cnReload" style="margin-inline-start:auto">تحديث</button>
+      </div>
+      <p class="sub" style="margin:0 0 12px">العملاء يطلبون ربط تطبيقاتهم (سلة، زد، Notion…). غيّر حالة الطلب وتظهر للعميل في نافذة الموصلات، و«جاهز» يفتح لك واتساب برسالة له.</p>
+      <div class="list" id="cnList"></div>
     </section>
     <section id="vPay" hidden>
     <div class="tabs" id="tabs">
@@ -195,8 +207,43 @@ $("reload").addEventListener("click", load);
 $("mtabs").addEventListener("click", e => {
   const b = e.target.closest("[data-m]"); if (!b) return;
   $("mtabs").querySelectorAll("[data-m]").forEach(x => x.classList.toggle("on", x === b));
-  $("vDash").hidden = b.dataset.m !== "dash"; $("vUsers").hidden = b.dataset.m !== "users"; $("vPay").hidden = b.dataset.m !== "pay";
+  $("vDash").hidden = b.dataset.m !== "dash"; $("vUsers").hidden = b.dataset.m !== "users"; $("vPay").hidden = b.dataset.m !== "pay"; $("vCn").hidden = b.dataset.m !== "cn";
+  if (b.dataset.m === "cn") loadCn();
   if (b.dataset.m === "users" && !users.length) loadUsers();
+});
+/* ===== طلبات الموصلات ===== */
+let cnRows = [], cnTab = "new";
+const CN_ST = { new: "جديد", working: "نشتغل عليه", done: "جاهز", rejected: "مرفوض" };
+const cnCard = r => `<div class="card cnc" data-id="${r.id}" style="grid-template-columns:1fr">
+  <div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:17px">🔌 ${esc(r.app_name)}</b><span class="pill">${CN_ST[r.status] || r.status}</span><small class="sub" style="margin-inline-start:auto">${fdate(r.created_at)}</small></div>
+  ${r.url ? `<p class="sub" dir="ltr" style="text-align:right;margin:6px 0"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></p>` : ""}
+  ${r.use_case ? `<p style="margin:6px 0;line-height:1.8">${esc(r.use_case)}</p>` : `<p class="sub" style="margin:6px 0">ما كتب وش يبي يسوي فيه.</p>`}
+  <p class="sub" style="margin:6px 0">${esc(r.profiles?.name || "")} ${r.profiles?.email ? "· " + esc(r.profiles.email) : ""} ${r.phone || r.profiles?.phone ? `· <span dir="ltr">${esc(r.phone || r.profiles.phone)}</span>` : ""}</p>
+  <input class="note" placeholder="ملاحظة تظهر للعميل (اختياري) — مثلاً: جاهز، اربطه من نافذة الموصلات" value="${esc(r.admin_note || "")}" style="width:100%;margin:6px 0">
+  <div style="display:flex;gap:8px;flex-wrap:wrap">${["working", "done", "rejected"].filter(x => x !== r.status).map(x => `<button type="button" class="${x === "done" ? "ok" : x === "rejected" ? "ghost" : ""}" data-cst="${x}">${x === "working" ? "🛠 نشتغل عليه" : x === "done" ? "✅ جاهز" : "✖ رفض"}</button>`).join("")}</div>
+  <p class="err"></p></div></div>`;
+const cnDraw = () => {
+  const L = cnRows.filter(r => (r.status || "new") === cnTab);
+  $("cnList").innerHTML = L.length ? L.map(cnCard).join("") : `<div class="empty">${cnTab === "new" ? "ما فيه طلبات جديدة 👌" : "ما فيه شي هنا."}</div>`;
+  $("nCn").textContent = $("nCn2").textContent = cnRows.filter(r => (r.status || "new") === "new").length;
+};
+const loadCn = async () => {
+  const r = await api("/rest/v1/connector_requests?select=*,profiles(name,email,phone)&order=id.desc&limit=300");
+  if (!r.ok) { $("cnList").innerHTML = `<div class="empty">تعذّر تحميل الطلبات (${r.status}). شغّل connectors.sql في Supabase.</div>`; return; }
+  cnRows = await r.json(); cnDraw();
+};
+$("cnTabs").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) { cnTab = b.dataset.c; $("cnTabs").querySelectorAll("[data-c]").forEach(x => x.classList.toggle("on", x === b)); cnDraw(); } });
+$("cnReload").addEventListener("click", loadCn);
+$("cnList").addEventListener("click", async e => {
+  const b = e.target.closest("[data-cst]"); if (!b) return;
+  const c = b.closest(".cnc"), id = +c.dataset.id, st = b.dataset.cst, note = c.querySelector(".note").value.trim() || null;
+  c.querySelectorAll("button").forEach(x => x.disabled = true);
+  const r = await api("/rest/v1/connector_requests?id=eq." + id, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ status: st, admin_note: note }) });
+  if (!r.ok) { c.querySelector(".err").textContent = "ما تم: http " + r.status; c.querySelectorAll("button").forEach(x => x.disabled = false); return; }
+  const row = cnRows.find(x => x.id === id); row.status = st; row.admin_note = note;
+  const ph = row.phone || row.profiles?.phone;
+  if (st === "done" && ph) window.open(`https://wa.me/${waNum(ph)}?text=${encodeURIComponent(`هلا ${row.profiles?.name || ""} 👋\nطلبك لربط ${row.app_name} في سهيل صار جاهز ✅${note ? "\n" + note : ""}\nافتح المنصة ← الموصلات.\n${CONFIG.site}`)}`, "_blank", "noopener");
+  cnDraw();
 });
 const rpc = async (fn, args) => { const r = await api("/rest/v1/rpc/" + fn, { method: "POST", body: JSON.stringify(args || {}) }); return r.ok ? r.json() : "http " + r.status; };
 const fmtN = n => Number(n || 0).toLocaleString("en-US");
@@ -315,7 +362,7 @@ $("list").addEventListener("click", async e => {
   const r = await api("/rest/v1/rpc/is_admin", { method: "POST", body: "{}" });
   const adm = r.ok && (await r.json()) === true;
   if (!adm) { gate(`الحساب <b dir="ltr">${esc(c.email)}</b> ما عنده صلاحية الإدارة.<br><small>أضف إيميلك في جدول admins (آخر سطر في pay.sql).</small>`); return; }
-  $("gate").hidden = true; $("main").hidden = false; load(); loadStats(); meNow();
+  $("gate").hidden = true; $("main").hidden = false; load(); loadStats(); meNow(); loadCn();
   setInterval(() => { if (!document.hidden && tab === "pending") load(); }, 60000);
 })();
 }
