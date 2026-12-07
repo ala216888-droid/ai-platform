@@ -1959,7 +1959,7 @@ Authorization: Bearer sk_suhayl_••••
       <form class="cn-form" id="cnForm" hidden>
         <p class="cn-ft"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5" /> <path d="M15 8V2" /> <path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" /> <path d="M9 8V2" /></svg>موصل مخصص</p>
         <label>اسم التطبيق أو المنصة <i>*</i><input id="ccName" maxlength="80" required placeholder="مثال: سلة، زد، نون، Shopify، Notion…"></label>
-        <label>الرابط <small>(اختياري — موقع التطبيق أو رابط MCP إذا عندك)</small><input id="ccUrl" type="url" dir="ltr" maxlength="300" placeholder="https://"></label>
+        <label>رابط الموقع <small>(موقعك، أو أي موقع يعجبك وتبي تستلهم منه — الذكاء يقرأه مباشرة)</small><input id="ccUrl" type="url" dir="ltr" maxlength="300" placeholder="https://"></label>
         <label>وش تبي المساعد يسوي فيه؟ <small>(اختياري)</small><textarea id="ccUse" rows="3" maxlength="500" placeholder="مثال: يضيف منتجاتي، يرد على الطلبات، يطلع لي تقرير المبيعات…"></textarea></label>
         <div class="cn-fb"><button type="button" class="cn-cancel" id="ccCancel">إلغاء</button><button type="submit" class="cn-go"><svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></svg>أرسل الطلب</button></div>
       </form>
@@ -3680,7 +3680,7 @@ if (CONFIG.trialEnabled) {
           if (ids.length) { for (const id of ids.slice(0, visMax())) { const d = await idb.get(id).catch(() => null); if (d) imgs.push(await shrink(d, 1024)); } img = imgs[0] || null; imgCtx = !!img; break; }
         }
       }
-      const r = await fetch(URL_, { method: "POST", headers: HDR, body: JSON.stringify({ phone, mode, tier: mode === "deep" ? "deep" : tier, stream: true, ...(cur && cur.agent && AG[cur.agent] ? { agent: cur.agent } : {}), messages: msgs, first: firstU && !win.includes(firstU) ? firstU.content.slice(0, 1500) : undefined, knowledge: fullKnow() || undefined, image: img || undefined, images: imgs.length > 1 ? imgs : undefined, image_ctx: imgCtx || undefined }) });
+      const r = await fetch(URL_, { method: "POST", headers: HDR, body: JSON.stringify({ phone, mode, tier: mode === "deep" ? "deep" : tier, stream: true, ...(cur && cur.agent && AG[cur.agent] ? { agent: cur.agent } : {}), ...(() => { const st = ccLoad().filter(c => c.u && c.st !== "rejected").slice(0, 3).map(c => ({ n: c.n, u: c.u })); return st.length ? { sites: st } : {}; })(), messages: msgs, first: firstU && !win.includes(firstU) ? firstU.content.slice(0, 1500) : undefined, knowledge: fullKnow() || undefined, image: img || undefined, images: imgs.length > 1 ? imgs : undefined, image_ctx: imgCtx || undefined }) });
       let j, streamed = false;
       if (r.ok && /ndjson/.test(r.headers.get("content-type") || "") && r.body) {
         // الرد يطلع وهو يُكتب
@@ -5515,7 +5515,7 @@ if (CONFIG.trialEnabled) {
   const ccDraw = () => {
     const l = ccLoad(); $("cnMine").hidden = !l.length;
     const ST = { new: ["wait", "قيد المراجعة"], working: ["wait", "نشتغل عليه"], done: ["ok", "جاهز"], rejected: ["no", "ما نقدر نضيفه"] };
-    $("cnMineList").innerHTML = l.map(c => { const st = ST[c.st] || ST.new; return `<div class="cn-c mine"><span class="cn-ic">${IC.plug}</span><span class="cn-t"><b>${esc(c.n)}</b><small>${c.note ? esc(c.note.slice(0, 90)) : c.u ? esc(c.u.replace(/^https?:\/\//, "").slice(0, 40)) : "موصل مخصص"}</small></span><span class="cn-b ${st[0]}">${st[0] === "wait" ? IC.clock : ""}${st[1]}</span></div>`; }).join("");
+    $("cnMineList").innerHTML = l.map(c => { const st = c.u && c.st !== "rejected" ? ["ok", "متصل — يقرأ الموقع"] : ST[c.st] || ST.new; return `<div class="cn-c mine"><span class="cn-ic">${IC.plug}</span><span class="cn-t"><b>${esc(c.n)}</b><small>${c.note ? esc(c.note.slice(0, 90)) : c.u ? esc(c.u.replace(/^https?:\/\//, "").slice(0, 40)) : "موصل مخصص"}</small></span><span class="cn-b ${st[0]}">${st[0] === "wait" ? IC.clock : ""}${st[1]}</span></div>`; }).join("");
   };
   // حالة الطلبات من قاعدة البيانات (الإدارة تغيّرها من لوحة الإدارة)
   const ccSync = async () => {
@@ -5542,7 +5542,7 @@ if (CONFIG.trialEnabled) {
     const l = ccLoad(); if (!l.some(c => c.n === n)) l.unshift({ n, u }); try { localStorage.setItem("ai_custom_cn", JSON.stringify(l.slice(0, 20))); } catch (er) {}
     fetch(CONFIG.supabaseUrl + "/rest/v1/connector_requests", { method: "POST", headers: { ...HDR, Prefer: "return=minimal" },
       body: JSON.stringify({ app_name: n, url: u || null, use_case: use || null, phone: phone || null }) }).catch(() => {});
-    ccClose(); ccDraw(); toast(`وصلنا طلبك لربط ${n} — نبلغك أول ما يجهز`, "ok");
+    ccClose(); ccDraw(); toast(u ? `تم ربط ${n} — اسأل عنه أو قل «ابي موقع زيه» في المحادثة` : `وصلنا طلبك لربط ${n} — نبلغك أول ما يجهز`, "ok");
   });
   ccDraw();
   /* ---------- التفاعل ---------- */
