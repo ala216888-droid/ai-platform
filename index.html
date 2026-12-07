@@ -838,7 +838,7 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .cn-b.ok{color:#6EE7B7;background:rgba(16,185,129,.12)}.cn-b.no{color:#FCA5A5;background:rgba(239,68,68,.12)}
 .sty{margin-top:12px}.sty-h{margin:0 0 8px;font-weight:700;font-size:14px}.sty-h small{color:var(--mute);font-weight:500;font-size:12.5px;margin-inline-start:6px}
 .sty-g{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.sty-c{position:relative;flex:none;width:122px;display:grid;gap:5px;padding:5px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:600 11.5px inherit;font-family:inherit;cursor:pointer;text-align:center}.sty-c .th{display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#111;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s}.sty-c:hover .th{transform:translateY(-2px) scale(1.02)}.sty-c .th svg{width:100%;height:100%;display:block}.sty-c.auto .th{display:grid;place-items:center;background:linear-gradient(135deg,#1D4ED8,#38BDF8)}.sty-c.auto b{color:#fff;font-size:22px}
-.ap-box{position:relative}.ap-drop{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:inherit;border:2px dashed #60A5FA;background:rgba(15,30,70,.92);backdrop-filter:blur(6px);color:#BFDBFE;pointer-events:none;text-align:center}.ap-drop span{font-size:22px;color:#60A5FA}.ap-drop span svg{width:24px;height:24px}.ap-drop b{font-size:14px;color:#fff}.ap-drop small{font-size:11.5px;color:#93C5FD}.ap-box.dropping .ap-drop{display:flex}.sty-c.add .th{display:grid;place-items:center;background:rgba(56,189,248,.06);border:1.5px dashed rgba(56,189,248,.55);box-shadow:none}.sty-c.add b{color:#38BDF8;font-size:30px;font-weight:300}.sty-c .sty-x{position:absolute;top:8px;inset-inline-end:8px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-style:normal;font-size:13px;line-height:17px;text-align:center}.sty-c .sty-x:hover{background:#EF4444}.sty-c.on{border-color:#38BDF8;background:rgba(56,189,248,.12);box-shadow:0 0 0 1px #38BDF8 inset}.sty-c em{position:absolute;top:8px;inset-inline-start:8px;font-style:normal;font-size:9.5px;padding:1px 5px;border-radius:5px;background:#38BDF8;color:#04101F;font-weight:800}
+.ap-box{position:relative}.md a{color:#38BDF8;text-decoration:underline;text-underline-offset:3px;word-break:break-all}.md a:hover{color:#7DD3FC}.ap-drop{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:inherit;border:2px dashed #60A5FA;background:rgba(15,30,70,.92);backdrop-filter:blur(6px);color:#BFDBFE;pointer-events:none;text-align:center}.ap-drop span{font-size:22px;color:#60A5FA}.ap-drop span svg{width:24px;height:24px}.ap-drop b{font-size:14px;color:#fff}.ap-drop small{font-size:11.5px;color:#93C5FD}.ap-box.dropping .ap-drop{display:flex}.sty-c.add .th{display:grid;place-items:center;background:rgba(56,189,248,.06);border:1.5px dashed rgba(56,189,248,.55);box-shadow:none}.sty-c.add b{color:#38BDF8;font-size:30px;font-weight:300}.sty-c .sty-x{position:absolute;top:8px;inset-inline-end:8px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-style:normal;font-size:13px;line-height:17px;text-align:center}.sty-c .sty-x:hover{background:#EF4444}.sty-c.on{border-color:#38BDF8;background:rgba(56,189,248,.12);box-shadow:0 0 0 1px #38BDF8 inset}.sty-c em{position:absolute;top:8px;inset-inline-start:8px;font-style:normal;font-size:9.5px;padding:1px 5px;border-radius:5px;background:#38BDF8;color:#04101F;font-weight:800}
 .styof-c{padding:14px;border-radius:18px;border:1px solid rgba(56,189,248,.3);background:rgba(56,189,248,.05);max-width:620px}.styof-c>b{font-size:15px}.styof-c>p{margin:4px 0 10px;color:var(--mute);font-size:13px}.sty-g.w{flex-wrap:wrap;overflow:visible}.sty-g.w .sty-c{width:132px}.styof:not(.all) .sty-c.more{display:none}
 .acts .mredo{color:#7DD3FC}
 .agw{display:grid;justify-items:center;gap:10px;text-align:center}.agw .ai{width:64px;height:64px;border-radius:20px;display:grid;place-items:center}.agw .ai .lu{width:32px;height:32px}
@@ -3082,10 +3082,18 @@ if (CONFIG.trialEnabled) {
   const plural = n => n === 1 ? "رسالة" : n === 2 ? "رسالتين" : n <= 10 ? "رسائل" : "رسالة";
 
   /* ---------- تنسيق الرد (Markdown بسيط وآمن) ---------- */
-  const inline = s => esc(s)
-    .replace(/`([^`\n]+)`/g, '<code class="ic">$1</code>')
-    .replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>")
-    .replace(/(^|[^*\w])\*(?=\S)([^*\n]+?)\*(?![*\w])/g, "$1<b>$2</b>");
+  // الروابط تصير قابلة للضغط: [نص](رابط) + الروابط العادية + الدومينات (مثل suhaylai.com)
+  const lnk = (u, t) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+  const inline = s => {
+    const codes = [];
+    let t = esc(s).replace(/`([^`\n]+)`/g, (m, c) => { codes.push(c); return `\u0001${codes.length - 1}\u0001`; });
+    t = t.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, x, u) => lnk(u, x))
+      .replace(/(^|[^"'=>\w/])((?:https?:\/\/|www\.)[^\s<]*[^\s<.,،:;!?)\]»"'*])/g, (m, p, u) => p + lnk(/^www\./i.test(u) ? "https://" + u : u, u))
+      .replace(/(^|[\s(،:«])((?:[a-z0-9-]+\.)+(?:com|net|org|sa|ae|qa|kw|om|bh|ye|eg|io|ai|app|dev|me|co|store|shop|online|site|tech)(?:\/[^\s<]*[^\s<.,،:;!?)»*])?)(?=$|[\s).,،!?»:*])/gi, (m, p, u) => p + lnk("https://" + u, u))
+      .replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>")
+      .replace(/(^|[^*\w])\*(?=\S)([^*\n]+?)\*(?![*\w])/g, "$1<b>$2</b>");
+    return t.replace(/\u0001(\d+)\u0001/g, (m, i) => `<code class="ic">${codes[+i]}</code>`);
+  };
   const blocks = text => {
     const lines = text.split("\n"); let html = "", list = null, para = [];
     const flushP = () => { if (para.length) { html += `<p>${para.map(inline).join("<br>")}</p>`; para = []; } };
