@@ -561,7 +561,7 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 .mdb:hover{color:var(--ink)}
 .ei{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-inline-end:5px;flex:none}
 .mdb.web{border:1px solid var(--line)}.mdb.web.on{color:var(--sky);border-color:var(--sky);background:rgba(56,189,248,.1)}
-.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.srcs a{display:inline-flex;align-items:center;gap:6px;max-width:230px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-size:12.5px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srcs a:hover{color:var(--ink);border-color:var(--sky)}.srcs img{width:14px;height:14px;border-radius:3px;flex:none}.srcs .lu{width:14px;height:14px;flex:none}
+.srcw{margin-top:10px}.srcw summary{list-style:none;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-size:13px;cursor:pointer;user-select:none;transition:border-color .15s,color .15s}.srcw summary::-webkit-details-marker{display:none}.srcw summary::after{content:none!important;display:none!important}.srcw summary{justify-content:flex-start;font:500 13px inherit}.srcw summary:hover{color:var(--ink);border-color:var(--sky)}.srcw summary b{font-weight:700;color:var(--ink)}.srcw .sf{display:inline-flex}.srcw .sf img{width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--bg,#0B1020);margin-inline-start:-6px}.srcw .sf img:first-child{margin-inline-start:0}.srcw .chev{width:15px;height:15px;transition:transform .2s}.srcw[open] .chev{transform:rotate(180deg)}.srcw[open] .srcs{animation:srcIn .2s ease}@keyframes srcIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.srcs a{display:inline-flex;align-items:center;gap:6px;max-width:230px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-size:12.5px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srcs a:hover{color:var(--ink);border-color:var(--sky)}.srcs img{width:14px;height:14px;border-radius:3px;flex:none}.srcs .lu{width:14px;height:14px;flex:none}
 .mdb.on{background:linear-gradient(135deg,rgba(29,78,216,.6),rgba(56,189,248,.35));color:#fff}
 .lk{width:11px;height:11px;opacity:.8}
 .lockd{opacity:.7}
@@ -3566,9 +3566,12 @@ if (CONFIG.trialEnabled) {
   };
   const actions = (d, text, i) => {
     const sr = history[i] && history[i].src;
-    if (Array.isArray(sr) && sr.length && !d.querySelector(".srcs")) {
-      const w = document.createElement("div"); w.className = "srcs";
-      w.innerHTML = sr.map(x => { let h = ""; try { h = new URL(x.url).hostname.replace(/^www\./, ""); } catch (e) { return ""; } return `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" title="${esc(x.title || h)}"><img src="https://www.google.com/s2/favicons?sz=32&domain=${encodeURIComponent(h)}" alt="" loading="lazy">${esc(x.title || h)}</a>`; }).join("");
+    if (Array.isArray(sr) && sr.length && !d.querySelector(".srcw")) {
+      // المصادر مخفية خلف زر بسهم — تنفتح لما يضغط
+      const w = document.createElement("details"); w.className = "srcw";
+      const hosts = sr.map(x => { try { return new URL(x.url).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }).filter(Boolean);
+      const fav = [...new Set(hosts)].slice(0, 4).map(h => `<img src="https://www.google.com/s2/favicons?sz=32&domain=${encodeURIComponent(h)}" alt="" loading="lazy">`).join("");
+      w.innerHTML = `<summary><span class="sf">${fav}</span>المصادر <b>${sr.length}</b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="srcs">` + sr.map(x => { let h = ""; try { h = new URL(x.url).hostname.replace(/^www\./, ""); } catch (e) { return ""; } return `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" title="${esc(x.title || h)}"><img src="https://www.google.com/s2/favicons?sz=32&domain=${encodeURIComponent(h)}" alt="" loading="lazy">${esc(x.title || h)}</a>`; }).join("") + `</div>`;
       d.querySelector(".body").appendChild(w);
     }
     const a = document.createElement("div"); a.className = "acts"; d.dataset.i = i;
