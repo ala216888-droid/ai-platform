@@ -1203,16 +1203,15 @@ html.light .pk-x{color:#0F172A;background:rgba(15,23,42,.06);border-color:rgba(1
 .sh-hang.hop{animation:shHop .7s ease}
 @keyframes shSwing{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
 @keyframes shHop{30%{transform:translateY(-16px) rotate(-8deg)}60%{transform:translateY(4px) rotate(6deg)}}
-/* الرفيق اللي يتفاعل مع الرد */
-.sh-pal{position:absolute;inset-inline-end:18px;bottom:128px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;opacity:0;transform:translateY(20px) scale(.9);transition:opacity .35s,transform .35s}
-.sh-pal.on{opacity:1;transform:none}
-.sh-pal .sh-fig{pointer-events:auto;cursor:pointer;transition:transform .3s}
-.sh-pal .sh-fig.pop{animation:shPop .45s ease}
-.sh-pal.sad .sh-fig{filter:saturate(.4) brightness(.8);transform:translateY(6px) rotate(-4deg)}
-.sh-bub{max-width:170px;padding:8px 12px;border-radius:16px 16px 16px 4px;background:#0E1A3A;border:1px solid rgba(45,212,191,.55);color:#E6FBFF;font-size:13px;line-height:1.5;text-align:center;box-shadow:0 8px 24px -8px rgba(0,0,0,.6);animation:shPop .35s ease}
-.sh-bub[hidden]{display:none}
+/* الرفيق داخل الرد */
+.sh-inl{display:flex;align-items:flex-end;gap:8px;margin-top:6px;animation:shPop .4s ease;transition:opacity .4s,transform .4s}
+.sh-inl.bye{opacity:0;transform:translateY(8px) scale(.9)}
+.sh-inl.sad .rg{filter:saturate(.45) brightness(.8)}
+.sh-say{margin-bottom:10px;padding:6px 12px;border-radius:14px 14px 14px 4px;background:#0E1A3A;border:1px solid rgba(45,212,191,.5);color:#E6FBFF;font-size:13px;white-space:nowrap}
+.sh-inl.sad .sh-say{border-color:rgba(248,113,113,.5);color:#FECACA}
+.cm.a .body:has(.sh-inl.th) .thinking{display:none}
 @keyframes shPop{0%{transform:scale(.85);opacity:.3}60%{transform:scale(1.05)}100%{transform:none;opacity:1}}
-@media (max-width:1100px){.sh-pal{display:none}}
+.sh-busy .sh-peek{transform:translateY(62px)!important}
 /* يطل من ورا خانة الكتابة */
 .sh-peek{position:absolute;inset-inline-start:34px;top:-58px;z-index:-1;pointer-events:none;transform:translateY(62px);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
 .ap-box:focus-within .sh-peek{transform:translateY(0)}
@@ -1245,8 +1244,8 @@ html.light .pk-x{color:#0F172A;background:rgba(15,23,42,.06);border-color:rgba(1
 html.light .ap-welcome h2{background:none;color:inherit}
 html.light .ap-box{background:#fff;border-color:rgba(13,148,136,.25)}
 html.light .sugg button{background:#fff}
-@media (prefers-reduced-motion:reduce){.rg,.rg *,.sh-hang,.sh-pal *{animation:none!important}}
-html.light .sh-bub{background:#fff;color:#0F172A;border-color:rgba(13,148,136,.45)}
+@media (prefers-reduced-motion:reduce){.rg,.rg *,.sh-hang{animation:none!important}}
+html.light .sh-say{background:#fff;color:#0F172A;border-color:rgba(13,148,136,.45)}
 html.light .ap-dl{color:#0F172A;background:linear-gradient(135deg,rgba(45,212,191,.16),rgba(37,99,235,.08))}html.light .ap-dl small{color:#475569}html.light .ap-dl svg{color:#0D9488}
 </style>
 <script>/* افتح المنصة مباشرة عند تحديث الصفحة بدون ما تبان الصفحة الرئيسية */
@@ -1465,7 +1464,6 @@ html.light .bx-v .pl{background:rgba(15,23,42,0.182);color:#0F172A}
 @media (pointer:coarse){html.light .ap-top{background:rgba(255,255,255,.92)!important}}
 @media (pointer:coarse){html.light html.light .ap-top{background:rgba(15,23,42,1.000)!important}}
 html.light .rg-star{background:radial-gradient(circle,rgba(15,23,42,1.000) 0,rgba(94,234,212,.6) 28%,rgba(45,212,191,0) 66%)}
-html.light .sh-bub{box-shadow:0 8px 24px -8px rgba(15,23,42,.12)}
 html.light .ap-box:focus-within{box-shadow:0 0 0 4px rgba(45,212,191,.10),0 0 40px -10px rgba(45,212,191,.35),0 10px 40px -12px rgba(15,23,42,.12)}
 html.light /* بطاقات الاقتراحات: حركة وتوهج */
 .sugg button{background:linear-gradient(160deg,rgba(15,23,42,0.052),rgba(45,212,191,.03))}
@@ -3788,7 +3786,7 @@ if (CONFIG.trialEnabled) {
   const request = async () => {
     busy = true; updateSend();
     const d = aiShell(); toBottom();
-    window.SH && SH.pal && SH.pal.think();
+    window.SH && SH.pal && SH.pal.think(d);
     if (cur && cur.agent && AG[cur.agent]) d.querySelector(".who b").textContent = AG[cur.agent].n;
     try {
       // السياق: آخر 20 رسالة + أول طلب في المحادثة + آخر صورة انذكرت (لو المستخدم يرجع يسأل عنها)
@@ -3823,7 +3821,7 @@ if (CONFIG.trialEnabled) {
           while ((i = buf.indexOf("\n")) > -1) {
             const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!line) continue;
             let o; try { o = JSON.parse(line); } catch (e) { continue; }
-            if (o.d) { if (!txt && window.SH && SH.pal) SH.pal.talk(); txt += o.d; if (!raf) raf = requestAnimationFrame(paint); }
+            if (o.d) { if (!txt && window.SH && SH.pal) SH.pal.talk(d); txt += o.d; if (!raf) raf = requestAnimationFrame(paint); }
             else if (o.step) step(o);
             else end = o;
           }
@@ -3839,13 +3837,13 @@ if (CONFIG.trialEnabled) {
         history.push({ role: "assistant", content: j.reply, ...(Array.isArray(j.src) && j.src.length ? { src: j.src.slice(0, 8) } : {}), ...(j.agSteps ? { steps: j.agSteps } : {}), ...(cur && cur.agent ? { ag: cur.agent } : {}) }); save();
         if (j.tier_fail) toast("النموذج المتقدم ما رد الحين — جاوبك المساعد العادي ورجّعنا نقاطك", "info");
         if (j.web_skip) toast("البحث يحتاج نقطة — جاوبتك بدون بحث", "info");
-        window.SH && SH.pal && SH.pal.happy();
+        window.SH && SH.pal && SH.pal.happy(d);
         if (!streamed) await typeOut(d, j.reply); d.classList.remove("busy"); actions(d, j.reply, history.length - 1); setLeft(j.remaining);
         if (viaVoice) { viaVoice = false; if (!vmReply(j.reply)) speak(j.reply, d.querySelector('[data-act="speak"]')); }
     if (j.cut && remaining > 0) { const c = document.createElement("button"); c.type = "button"; c.className = "cont"; c.dataset.cont = ""; c.textContent = "الرد انقطع — كمّل"; d.querySelector(".body").appendChild(c); }
       } else {
         d.classList.remove("busy");
-        window.SH && SH.pal && SH.pal.sad(/no_points|used_up|trial/.test(j.error || "") ? "نقاطك خلصت… اشحن ونكمل" : "");
+        window.SH && SH.pal && SH.pal.sad(d, /no_points|used_up|trial/.test(j.error || "") ? "نقاطك خلصت… اشحن ونكمل" : "");
     d.querySelector(".md").innerHTML = `<div class="cerr">${esc(j.error === "no_points" ? `نقاطك ما تكفي لهذا النموذج (يحتاج ${j.need || ""} نقطة). اشحن نقاط أو ارجع للنموذج السريع` : j.error === "tier_plan" ? "هذا النموذج غير متاح في باقتك. ارجع للنموذج السريع أو رقّ باقتك" : errs[j.error] || "تعذّر الاتصال، حاول مرة ثانية.")}${j.error === "ai_failed" || j.error === "auth" || !j.error ? '<button type="button" data-retry>إعادة المحاولة</button>' : ""}</div>`;
         authErr(j);
         if (j.error === "blocked" && history[history.length - 1]?.role === "user") { history.pop(); save(); }
@@ -3855,7 +3853,7 @@ if (CONFIG.trialEnabled) {
       }
     } catch (e) {
       d.classList.remove("busy");
-      window.SH && SH.pal && SH.pal.sad("النت فصل… جرّب مرة ثانية");
+      window.SH && SH.pal && SH.pal.sad(d, "النت فصل… جرّب مرة ثانية");
       d.querySelector(".md").innerHTML = `<div class="cerr">تعذّر الاتصال، تأكد من الإنترنت.<button type="button" data-retry>إعادة المحاولة</button></div>`;
     }
     busy = false; updateSend(); if (atBottom()) toBottom();
@@ -5981,29 +5979,23 @@ window.SH = (() => {
     html += stars.join("") + [[25, 10], [62, 4], [80, 16], [40, 2]].map((p, i) => `<i class="rg-spark" style="left:${p[0]}%;top:${p[1]}%;animation-delay:${delay + i * .7}s"></i>`).join("");
     box.innerHTML = html; return box;
   };
-  // الرفيق: يفكّر وقت ما يجهّز الرد، يشرح وهو يكتب، يفرح لما يخلص، يزعل إذا صار خطأ
+  // الرفيق داخل الرد: يفكّر مكان «يفكّر…»، ولما يخلص ينط فرحان ويختفي، وإذا صار خطأ يزعل
   const pal = (() => {
-    const main = document.querySelector(".ap-main"); if (!main) return null;
-    const el = document.createElement("div"); el.className = "sh-pal"; el.setAttribute("aria-hidden", "true");
-    el.innerHTML = '<div class="sh-bub" hidden></div><div class="sh-fig"></div>'; main.appendChild(el);
-    const bub = el.firstChild, fig = el.lastChild; let pose = "", tm = 0, bt = 0;
-    const say = (t, ms = 2600) => { clearTimeout(bt); if (!t) { bub.hidden = true; return; } bub.textContent = t; bub.hidden = false; bub.style.animation = "none"; void bub.offsetWidth; bub.style.animation = ""; if (ms) bt = setTimeout(() => { bub.hidden = true; }, ms); };
-    const set = (p, t, ms) => {
-      clearTimeout(tm); el.classList.remove("sad");
-      if (p !== pose) { fig.replaceChildren(rig(p, 118)); pose = p; fig.classList.remove("pop"); void fig.offsetWidth; fig.classList.add("pop"); }
-      say(t, ms);
+    const root = document.documentElement;
+    const put = (d, pose, h, cls, msg, ms) => {
+      if (!d) return; d.querySelectorAll(".sh-inl").forEach(x => x.remove());
+      const w = document.createElement("div"); w.className = "sh-inl " + (cls || ""); w.setAttribute("aria-hidden", "true");
+      w.appendChild(rig(pose, h));
+      if (msg) { const b = document.createElement("span"); b.className = "sh-say"; b.textContent = msg; w.appendChild(b); }
+      (d.querySelector(".body") || d).appendChild(w);
+      if (ms) setTimeout(() => { w.classList.add("bye"); setTimeout(() => w.remove(), 450); }, ms);
     };
-    const LINES = ["هلا! وش نسوي اليوم؟", "اسألني أي شي", "أقدر أصمّم، أكتب، وأسوي مقاطع", "جرّب تكلمني بلهجتك"];
-    fig.addEventListener("click", () => { set("wave", LINES[Math.random() * LINES.length | 0]); tm = setTimeout(() => set("present"), 3200); });
-    const thread = document.getElementById("apThread");
-    const vis = () => el.classList.toggle("on", !!thread && !!thread.querySelector(".cm"));
-    if (thread) new MutationObserver(vis).observe(thread, { childList: true });
     return {
-      think() { el.classList.add("on"); set("think", "أفكّر…", 0); },
-      talk() { if (pose !== "present") set("present", ""); else say(""); },
-      happy() { set("happy", "خلصت! ✨"); tm = setTimeout(() => set("present"), 2600); },
-      sad(t) { set("back", t || "صار خطأ… جرّب مرة ثانية", 3400); el.classList.add("sad"); tm = setTimeout(() => set("present"), 3600); },
-      idle() { set("present"); }
+      think(d) { root.classList.add("sh-busy"); put(d, "think", 86, "th", "أفكّر…"); },
+      talk(d) { d && d.querySelectorAll(".sh-inl.th").forEach(x => x.remove()); },
+      happy(d) { root.classList.remove("sh-busy"); put(d, "happy", 60, "ok", "خلصت! ✨", 2800); },
+      sad(d, t) { root.classList.remove("sh-busy"); put(d, "back", 80, "sad", t || "صار خطأ… جرّب مرة ثانية", 4200); },
+      idle() { root.classList.remove("sh-busy"); }
     };
   })();
   const mount = () => {
