@@ -1665,9 +1665,9 @@ section{padding:110px 0 30px}
 @keyframes nh-tw{50%{opacity:.25}}
 .nh /* الختام */
 .n-end{position:relative;margin:170px 16px 0;padding:80px 20px 0;border-radius:44px 44px 0 0;background:var(--nacc);color:#04100E;text-align:center}
-.nh .n-endtop{position:absolute;top:-112px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
-.nh .n-ask{display:inline-flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(12,18,17,.85);border:1px solid var(--nline);color:#fff;font-size:14px}
-.nh .n-ask a{padding:7px 14px;border-radius:999px;background:var(--nacc);color:#04100E;font-weight:700}
+.nh .n-endtop{position:absolute;top:-112px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:flex;flex-direction:column;align-items:center;gap:6px}
+.nh .n-ask{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(12,18,17,.85);border:1px solid var(--nline);color:#fff;font-size:14px}
+.nh .n-ask a{white-space:nowrap;line-height:1.4;padding:7px 14px;border-radius:999px;background:var(--nacc);color:#04100E;font-weight:700}
 .nh .n-end h2{font-size:clamp(34px,5vw,64px);color:#04100E}
 .nh .n-end .n-hl{background:#04100E;color:var(--nacc)}
 .nh .n-end .n-go{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0 70px}
